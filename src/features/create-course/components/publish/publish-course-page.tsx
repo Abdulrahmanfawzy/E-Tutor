@@ -16,23 +16,27 @@ import {
   createPublishCourseSchema,
   type PublishCourseFormValues,
 } from "../../schemas/course-schema";
-
-import { instructors } from "../../data/course-options";
-
-import type { Instructor } from "../../types/course-types";
-
 import { useCourseCreation } from "../../context/course-creation-context";
+import {
+  useAddCourseInstructor,
+  useCourseInstructors,
+  useRemoveCourseInstructor,
+  useUpdateCourseMessages,
+} from "../../hooks/use-publish-course";
+
+function getErrorMessage(error: unknown, fallback: string): string {
+  return error instanceof Error ? error.message : fallback;
+}
 
 export default function PublishCoursePage() {
   const t = useTranslations("createCourse");
   const router = useRouter();
 
   const {
+    courseId,
     publishInformation,
-    selectedInstructorIds,
     isDraftHydrated,
     setPublishInformation,
-    setSelectedInstructorIds,
   } = useCourseCreation();
 
   const [feedback, setFeedback] = useState("");
@@ -40,13 +44,12 @@ export default function PublishCoursePage() {
 
   const publishCourseSchema = useMemo(() => createPublishCourseSchema(t), [t]);
 
-  const selectedInstructors = useMemo(
-    () =>
-      instructors.filter((instructor) =>
-        selectedInstructorIds.includes(instructor.id),
-      ),
-    [selectedInstructorIds],
-  );
+  const instructorsQuery = useCourseInstructors(courseId);
+  const updateMessagesMutation = useUpdateCourseMessages();
+  const addInstructorMutation = useAddCourseInstructor();
+  const removeInstructorMutation = useRemoveCourseInstructor();
+
+  const instructors = instructorsQuery.data ?? [];
 
   const { control, handleSubmit, reset } = useForm<PublishCourseFormValues>({
     resolver: zodResolver(publishCourseSchema),
@@ -62,46 +65,99 @@ export default function PublishCoursePage() {
     }
   }, [isDraftHydrated, publishInformation, reset]);
 
-  const handleSave = handleSubmit((values) => {
+  const saveMessages = async (values: PublishCourseFormValues) => {
+    if (!courseId) {
+      throw new Error(t("publish.courseRequired"));
+    }
+
     setPublishInformation(values);
-    setPreview(null);
-    setFeedback(t("publish.feedback.saved"));
-  });
 
-  const handleSaveAndPreview = handleSubmit((values) => {
-    setPublishInformation(values);
-    setPreview(values);
-    setFeedback(t("publish.feedback.previewGenerated"));
-  });
+    const savedMessages = await updateMessagesMutation.mutateAsync({
+      courseId,
+      payload: {
+        welcome_message: values.welcomeMessage,
+        congratulation_message: values.congratulationsMessage,
+      },
+    });
 
-  const handleReview = (values: PublishCourseFormValues) => {
-    setPublishInformation(values);
-    setPreview(null);
-
-    setFeedback(
-      t("publish.feedback.submitted", {
-        count:
-          values.welcomeMessage.length + values.congratulationsMessage.length,
-      }),
-    );
-
-    // UI-only: connect the actual publish/review API here later.
+    setPublishInformation({
+      welcomeMessage: savedMessages.welcome_message,
+      congratulationsMessage: savedMessages.congratulation_message,
+    });
   };
 
-  const addInstructor = (instructor: Instructor) => {
-    setSelectedInstructorIds((current) =>
-      current.includes(instructor.id) ? current : [...current, instructor.id],
-    );
+  const handleSave = handleSubmit(async (values) => {
+    try {
+      await saveMessages(values);
+      setPreview(null);
+      setFeedback(t("publish.feedback.saved"));
+    } catch (error) {
+      setFeedback(getErrorMessage(error, t("publish.feedback.saveFailed")));
+    }
+  });
+
+  const handleSaveAndPreview = handleSubmit(async (values) => {
+    try {
+      await saveMessages(values);
+      setPreview(values);
+      setFeedback(t("publish.feedback.previewGenerated"));
+    } catch (error) {
+      setFeedback(getErrorMessage(error, t("publish.feedback.saveFailed")));
+    }
+  });
+
+  const handleReview = handleSubmit(async (values) => {
+    try {
+      await saveMessages(values);
+      setPreview(null);
+      setFeedback(t("publish.feedback.reviewEndpointMissing"));
+    } catch (error) {
+      setFeedback(getErrorMessage(error, t("publish.feedback.saveFailed")));
+    }
+  });
+
+  const addInstructor = async (username: string) => {
+    if (!courseId) {
+      setFeedback(t("publish.courseRequired"));
+      return;
+    }
+
+    try {
+      await addInstructorMutation.mutateAsync({ courseId, username });
+      setFeedback(t("publish.feedback.instructorAdded"));
+    } catch (error) {
+      setFeedback(
+        getErrorMessage(error, t("publish.feedback.instructorAddFailed")),
+      );
+    }
   };
 
-  const removeInstructor = (instructorId: string) => {
-    setSelectedInstructorIds((current) =>
-      current.filter((id) => id !== instructorId),
-    );
+  const removeInstructor = async (instructorId: number) => {
+    if (!courseId) {
+      setFeedback(t("publish.courseRequired"));
+      return;
+    }
+
+    try {
+      await removeInstructorMutation.mutateAsync({
+        courseId,
+        coInstructorId: instructorId,
+      });
+      setFeedback(t("publish.feedback.instructorRemoved"));
+    } catch (error) {
+      setFeedback(
+        getErrorMessage(error, t("publish.feedback.instructorRemoveFailed")),
+      );
+    }
   };
 
   const handlePrevious = () => {
-    router.push("/instructor/create-course/curriculum");
+    if (!courseId) {
+      router.push("/instructor/create-course");
+      return;
+    }
+
+    router.push(`/instructor/create-course/curriculum?courseId=${courseId}`);
   };
 
   return (
@@ -109,18 +165,20 @@ export default function PublishCoursePage() {
       <PublishCourseHeader
         onSave={handleSave}
         onSaveAndPreview={handleSaveAndPreview}
+        isSaving={updateMessagesMutation.isPending}
       />
 
-      <form
-        onSubmit={handleSubmit(handleReview)}
-        className="flex flex-1 flex-col"
-        noValidate
-      >
+      <form onSubmit={handleReview} className="flex flex-1 flex-col" noValidate>
         <div className="space-y-10 px-5 pt-10 sm:px-10">
           <CourseMessagesForm control={control} />
 
           <InstructorSelector
-            selectedInstructors={selectedInstructors}
+            instructors={instructors}
+            hasCourse={Boolean(courseId)}
+            isLoading={!isDraftHydrated || instructorsQuery.isLoading}
+            isError={instructorsQuery.isError}
+            isAdding={addInstructorMutation.isPending}
+            isRemoving={removeInstructorMutation.isPending}
             onAdd={addInstructor}
             onRemove={removeInstructor}
           />
@@ -139,7 +197,6 @@ export default function PublishCoursePage() {
                   <h3 className="text-sm font-medium text-gray-900">
                     {t("publish.preview.welcome")}
                   </h3>
-
                   <p className="mt-2 whitespace-pre-wrap text-sm text-gray-600">
                     {preview.welcomeMessage || t("publish.preview.noWelcome")}
                   </p>
@@ -149,7 +206,6 @@ export default function PublishCoursePage() {
                   <h3 className="text-sm font-medium text-gray-900">
                     {t("publish.preview.congratulations")}
                   </h3>
-
                   <p className="mt-2 whitespace-pre-wrap text-sm text-gray-600">
                     {preview.congratulationsMessage ||
                       t("publish.preview.noCongratulations")}
@@ -170,7 +226,10 @@ export default function PublishCoursePage() {
           </p>
         )}
 
-        <PublishCourseFooter onPreviousStep={handlePrevious} />
+        <PublishCourseFooter
+          onPreviousStep={handlePrevious}
+          isSubmitting={updateMessagesMutation.isPending}
+        />
       </form>
     </main>
   );

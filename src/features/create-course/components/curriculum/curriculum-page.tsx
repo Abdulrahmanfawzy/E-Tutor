@@ -1,47 +1,63 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
+
 import { X } from "lucide-react";
 
 import CurriculumFooter from "./curriculum-footer";
 import CurriculumHeader from "./curriculum-header";
 import CurriculumSection from "./curriculum-section";
 
-import { getInitialCurriculum } from "../../data/course-options";
-import { contentTypeKeys } from "../../data/content-types";
+import { useCurriculum } from "../../hooks/use-curriculum";
 
-import type {
-  CurriculumSection as CurriculumSectionType,
-  LectureContentType,
-} from "../../types/course-types";
+import type { ApiCurriculumSection } from "../../types/curriculum-api.types";
 
-import { useCourseCreation } from "../../context/course-creation-context";
-
-function createId(prefix: string) {
-  return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+interface CurriculumPageProps {
+  courseId: number;
+  initialCurriculum: ApiCurriculumSection[];
 }
 
-export default function CurriculumPage() {
+interface DraggedItem {
+  type: "section" | "lecture";
+  id: number;
+  sectionId?: number;
+}
+
+export default function CurriculumPage({
+  courseId,
+  initialCurriculum,
+}: CurriculumPageProps) {
   const t = useTranslations("createCourse");
   const router = useRouter();
 
-  const { curriculum, isDraftHydrated, setCurriculum } = useCourseCreation();
+  const {
+    sections,
+    createSection,
+    renameSection,
+    deleteSection,
+    reorderSections,
+    createLecture,
+    updateLecture,
+    deleteLecture,
+    reorderLectures,
+    uploadVideo,
+    deleteVideo,
+    attachFile,
+    deleteAttachment,
+    addCaption,
+    deleteCaptions,
 
-  const initialSections = useMemo(() => getInitialCurriculum(t), [t]);
-
-  const sections = curriculum ?? initialSections;
+    saveNotes,
+  } = useCurriculum(courseId, initialCurriculum);
 
   const [feedback, setFeedback] = useState("");
+  const [feedbackError, setFeedbackError] = useState(false);
+
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
 
-  // Initialize curriculum only when no saved curriculum exists.
-  useEffect(() => {
-    if (isDraftHydrated && curriculum === null) {
-      setCurriculum(initialSections);
-    }
-  }, [isDraftHydrated, curriculum, initialSections, setCurriculum]);
+  const [draggedItem, setDraggedItem] = useState<DraggedItem | null>(null);
 
   const totalLectures = useMemo(
     () =>
@@ -49,129 +65,382 @@ export default function CurriculumPage() {
     [sections],
   );
 
-  const updateSection = (
-    sectionId: string,
-    updater: (section: CurriculumSectionType) => CurriculumSectionType,
+  const getErrorMessage = (error: unknown) =>
+    error instanceof Error ? error.message : "An unexpected error occurred.";
+
+  const runAction = async (
+    action: Promise<unknown>,
+    successMessage: string,
   ) => {
-    setCurriculum((current) =>
-      (current ?? initialSections).map((section) =>
-        section.id === sectionId ? updater(section) : section,
-      ),
+    setFeedback("");
+    setFeedbackError(false);
+
+    try {
+      await action;
+      setFeedback(successMessage);
+    } catch (error) {
+      setFeedback(getErrorMessage(error));
+      setFeedbackError(true);
+
+      throw error;
+    }
+  };
+
+  const startSectionDrag = (
+    event: React.DragEvent<HTMLButtonElement>,
+    sectionId: number,
+  ) => {
+    event.stopPropagation();
+
+    setDraggedItem({
+      type: "section",
+      id: sectionId,
+    });
+
+    event.dataTransfer.effectAllowed = "move";
+
+    event.dataTransfer.setData("text/plain", `section:${sectionId}`);
+  };
+
+  const startLectureDrag = (
+    event: React.DragEvent<HTMLButtonElement>,
+    sectionId: number,
+    lectureId: number,
+  ) => {
+    event.stopPropagation();
+
+    setDraggedItem({
+      type: "lecture",
+      id: lectureId,
+      sectionId,
+    });
+
+    event.dataTransfer.effectAllowed = "move";
+
+    event.dataTransfer.setData("text/plain", `lecture:${lectureId}`);
+  };
+
+  const handleDragOver = (event: React.DragEvent<HTMLElement>) => {
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "move";
+  };
+
+  const finishDrag = () => {
+    setDraggedItem(null);
+  };
+
+  // Reordering sections
+
+  const reorderSectionTo = (targetSectionId: number) => {
+    if (
+      !draggedItem ||
+      draggedItem.type !== "section" ||
+      draggedItem.id === targetSectionId
+    ) {
+      finishDrag();
+      return;
+    }
+
+    const fromIndex = sections.findIndex(
+      (section) => section.id === draggedItem.id,
     );
-  };
 
-  const addSection = () => {
-    setCurriculum((current) => [
-      ...(current ?? initialSections),
-      {
-        id: createId("section"),
-        title: t("curriculum.defaultSectionName"),
-        lectures: [],
-      },
-    ]);
-
-    setFeedback(t("curriculum.feedback.sectionAdded"));
-  };
-
-  const deleteSection = (sectionId: string) => {
-    setCurriculum((current) =>
-      (current ?? initialSections).filter(
-        (section) => section.id !== sectionId,
-      ),
+    const toIndex = sections.findIndex(
+      (section) => section.id === targetSectionId,
     );
 
-    setFeedback(t("curriculum.feedback.sectionRemoved"));
+    if (fromIndex === -1 || toIndex === -1) {
+      finishDrag();
+      return;
+    }
+
+    const reordered = [...sections];
+
+    const [movedSection] = reordered.splice(fromIndex, 1);
+
+    reordered.splice(toIndex, 0, movedSection);
+
+    void runAction(
+      reorderSections.mutateAsync(reordered.map((section) => section.id)),
+      "Sections reordered successfully.",
+    ).catch(() => undefined);
+
+    finishDrag();
   };
 
-  const addLecture = (sectionId: string) => {
-    updateSection(sectionId, (section) => ({
+  // Reordering / moving lectures
+
+  const reorderLectureTo = (
+    targetSectionId: number,
+    targetLectureId?: number,
+  ) => {
+    if (!draggedItem || draggedItem.type !== "lecture") {
+      finishDrag();
+      return;
+    }
+
+    const sourceSectionId = draggedItem.sectionId;
+
+    if (!sourceSectionId) {
+      finishDrag();
+      return;
+    }
+
+    if (draggedItem.id === targetLectureId) {
+      finishDrag();
+      return;
+    }
+
+    const updatedSections = sections.map((section) => ({
       ...section,
-      lectures: [
-        ...section.lectures,
-        {
-          id: createId("lecture"),
+      lectures: [...section.lectures],
+    }));
+
+    const sourceSection = updatedSections.find(
+      (section) => section.id === sourceSectionId,
+    );
+
+    const targetSection = updatedSections.find(
+      (section) => section.id === targetSectionId,
+    );
+
+    if (!sourceSection || !targetSection) {
+      finishDrag();
+      return;
+    }
+
+    const sourceIndex = sourceSection.lectures.findIndex(
+      (lecture) => lecture.id === draggedItem.id,
+    );
+
+    if (sourceIndex === -1) {
+      finishDrag();
+      return;
+    }
+
+    const [movingLecture] = sourceSection.lectures.splice(sourceIndex, 1);
+
+    let targetIndex = targetSection.lectures.length;
+
+    if (targetLectureId !== undefined) {
+      const foundIndex = targetSection.lectures.findIndex(
+        (lecture) => lecture.id === targetLectureId,
+      );
+
+      if (foundIndex !== -1) {
+        targetIndex = foundIndex;
+      }
+    }
+
+    targetSection.lectures.splice(targetIndex, 0, movingLecture);
+
+    const payload = updatedSections.map((section) => ({
+      id: section.id,
+      lecture_ids: section.lectures.map((lecture) => lecture.id),
+    }));
+
+    void runAction(
+      reorderLectures.mutateAsync({
+        sections: payload,
+      }),
+      "Lectures reordered successfully.",
+    ).catch(() => undefined);
+
+    finishDrag();
+  };
+
+  const handleSectionDrop = (
+    event: React.DragEvent<HTMLElement>,
+    sectionId: number,
+  ) => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (!draggedItem) return;
+
+    if (draggedItem.type === "section") {
+      reorderSectionTo(sectionId);
+      return;
+    }
+
+    reorderLectureTo(sectionId);
+  };
+
+  const handleLectureDrop = (
+    event: React.DragEvent<HTMLElement>,
+    sectionId: number,
+    lectureId: number,
+  ) => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (!draggedItem || draggedItem.type !== "lecture") {
+      return;
+    }
+
+    reorderLectureTo(sectionId, lectureId);
+  };
+
+  // Section actions
+
+  const handleAddSection = () => {
+    void runAction(
+      createSection.mutateAsync(t("curriculum.defaultSectionName")),
+      t("curriculum.feedback.sectionAdded"),
+    ).catch(() => undefined);
+  };
+
+  const handleRenameSection = (sectionId: number, title: string) => {
+    return runAction(
+      renameSection.mutateAsync({
+        sectionId,
+        title,
+      }),
+      "Section renamed successfully.",
+    );
+  };
+
+  const handleDeleteSection = (sectionId: number) => {
+    return runAction(
+      deleteSection.mutateAsync(sectionId),
+      t("curriculum.feedback.sectionRemoved"),
+    );
+  };
+
+  // Lecture actions
+
+  const handleAddLecture = (sectionId: number) => {
+    return runAction(
+      createLecture.mutateAsync({
+        sectionId,
+        payload: {
           title: t("curriculum.defaultLectureName"),
         },
-      ],
-    }));
-
-    setFeedback(t("curriculum.feedback.lectureAdded"));
-  };
-
-  const deleteLecture = (sectionId: string, lectureId: string) => {
-    updateSection(sectionId, (section) => ({
-      ...section,
-      lectures: section.lectures.filter((lecture) => lecture.id !== lectureId),
-    }));
-
-    setFeedback(t("curriculum.feedback.lectureRemoved"));
-  };
-
-  const renameLecture = (
-    sectionId: string,
-    lectureId: string,
-    title: string,
-  ) => {
-    updateSection(sectionId, (section) => ({
-      ...section,
-      lectures: section.lectures.map((lecture) =>
-        lecture.id === lectureId ? { ...lecture, title } : lecture,
-      ),
-    }));
-  };
-
-  const updateLectureContent = (
-    sectionId: string,
-    lectureId: string,
-    contentType: LectureContentType,
-    value: string,
-    fileName?: string,
-  ) => {
-    updateSection(sectionId, (section) => ({
-      ...section,
-      lectures: section.lectures.map((lecture) => {
-        if (lecture.id !== lectureId) {
-          return lecture;
-        }
-
-        switch (contentType) {
-          case "Captions":
-            return {
-              ...lecture,
-              captions: value,
-            };
-
-          case "Description":
-            return {
-              ...lecture,
-              description: value,
-            };
-
-          case "Lecture Notes":
-            return {
-              ...lecture,
-              lectureNotes: value,
-              lectureNotesFileName: fileName ?? "",
-            };
-
-          case "Video":
-          case "Attach File":
-            return {
-              ...lecture,
-              contentType,
-              contentValue: value,
-            };
-
-          default:
-            return lecture;
-        }
       }),
-    }));
+      t("curriculum.feedback.lectureAdded"),
+    );
+  };
+
+  const handleRenameLecture = (lectureId: number, title: string) => {
+    return runAction(
+      updateLecture.mutateAsync({
+        lectureId,
+        payload: { title },
+      }),
+      "Lecture renamed successfully.",
+    );
+  };
+
+  const handleDeleteLecture = (lectureId: number) => {
+    return runAction(
+      deleteLecture.mutateAsync(lectureId),
+      t("curriculum.feedback.lectureRemoved"),
+    );
+  };
+
+  const handleUpdateLecture = (
+    lectureId: number,
+    payload: {
+      description?: string;
+      is_preview?: boolean;
+    },
+  ) => {
+    return runAction(
+      updateLecture.mutateAsync({
+        lectureId,
+        payload,
+      }),
+      "Lecture updated successfully.",
+    );
+  };
+
+  // Lecture content actions
+
+  const handleUploadVideo = (
+    lectureId: number,
+    file: File,
+    durationSeconds: number,
+  ) => {
+    return runAction(
+      uploadVideo.mutateAsync({
+        lectureId,
+        file,
+        durationSeconds,
+      }),
+      "Video uploaded successfully.",
+    );
+  };
+
+  const handleDeleteVideo = (lectureId: number) => {
+    return runAction(
+      deleteVideo.mutateAsync(lectureId),
+      "Video deleted successfully.",
+    );
+  };
+
+  const handleAttachFile = (lectureId: number, file: File) => {
+    return runAction(
+      attachFile.mutateAsync({
+        lectureId,
+        file,
+      }),
+      "Attachment uploaded successfully.",
+    );
+  };
+
+  const handleDeleteAttachment = (lectureId: number, attachmentId: number) => {
+    return runAction(
+      deleteAttachment.mutateAsync({
+        lectureId,
+        attachmentId,
+      }),
+      "Attachment deleted successfully.",
+    );
+  };
+
+  const handleAddCaption = (
+    lectureId: number,
+    file: File,
+    language: string,
+  ) => {
+    return runAction(
+      addCaption.mutateAsync({
+        lectureId,
+        file,
+        language,
+      }),
+      "Caption uploaded successfully.",
+    );
+  };
+
+  const handleDeleteCaptions = (lectureId: number) => {
+    return runAction(
+      deleteCaptions.mutateAsync(lectureId),
+      "Captions removed successfully.",
+    );
+  };
+
+  const handleSaveNotes = (
+    lectureId: number,
+    notes: string,
+    file?: File,
+    removeFile?: boolean,
+  ) => {
+    return runAction(
+      saveNotes.mutateAsync({
+        lectureId,
+        notes,
+        file,
+        removeFile,
+      }),
+      "Lecture notes saved successfully.",
+    );
   };
 
   const handleSave = () => {
     setIsPreviewOpen(false);
-    setFeedback(t("curriculum.feedback.saved"));
+    setFeedback("Curriculum changes are saved automatically.");
+    setFeedbackError(false);
   };
 
   const handlePreview = () => {
@@ -180,12 +449,11 @@ export default function CurriculumPage() {
   };
 
   const handlePrevious = () => {
-    router.push("/instructor/create-course/advanced");
+    router.push(`/instructor/create-course/advanced?courseId=${courseId}`);
   };
 
   const handleNext = () => {
-    // Curriculum is already stored in the shared provider.
-    router.push("/instructor/create-course/publish");
+    router.push(`/instructor/create-course/publish?courseId=${courseId}`);
   };
 
   return (
@@ -203,33 +471,46 @@ export default function CurriculumPage() {
                 key={section.id}
                 section={section}
                 index={index}
-                onRename={(title) =>
-                  updateSection(section.id, (current) => ({
-                    ...current,
-                    title,
-                  }))
-                }
-                onDelete={() => deleteSection(section.id)}
-                onAddLecture={() => addLecture(section.id)}
+                onRename={(title) => handleRenameSection(section.id, title)}
+                onDelete={() => handleDeleteSection(section.id)}
+                onAddLecture={() => handleAddLecture(section.id)}
                 onRenameLecture={(lectureId, title) =>
-                  renameLecture(section.id, lectureId, title)
+                  handleRenameLecture(lectureId, title)
                 }
-                onDeleteLecture={(lectureId) =>
-                  deleteLecture(section.id, lectureId)
+                onDeleteLecture={(lectureId) => handleDeleteLecture(lectureId)}
+                onUpdateLecture={(lectureId, payload) =>
+                  handleUpdateLecture(lectureId, payload)
                 }
-                onUpdateLectureContent={(
-                  lectureId,
-                  contentType,
-                  value,
-                  fileName,
-                ) =>
-                  updateLectureContent(
-                    section.id,
-                    lectureId,
-                    contentType,
-                    value,
-                    fileName,
-                  )
+                onUploadVideo={(lectureId, file, duration) =>
+                  handleUploadVideo(lectureId, file, duration)
+                }
+                onDeleteVideo={(lectureId) => handleDeleteVideo(lectureId)}
+                onAttachFile={(lectureId, file) =>
+                  handleAttachFile(lectureId, file)
+                }
+                onDeleteAttachment={(lectureId, attachmentId) =>
+                  handleDeleteAttachment(lectureId, attachmentId)
+                }
+                onAddCaption={(lectureId, file, language) =>
+                  handleAddCaption(lectureId, file, language)
+                }
+                onDeleteCaptions={(lectureId) =>
+                  handleDeleteCaptions(lectureId)
+                }
+                onSaveNotes={(lectureId, notes, file, removeFile) =>
+                  handleSaveNotes(lectureId, notes, file, removeFile)
+                }
+                onStartSectionDrag={(event) =>
+                  startSectionDrag(event, section.id)
+                }
+                onStartLectureDrag={(event, lectureId) =>
+                  startLectureDrag(event, section.id, lectureId)
+                }
+                onDragEnd={finishDrag}
+                onDragOver={handleDragOver}
+                onDropSection={(event) => handleSectionDrop(event, section.id)}
+                onDropLecture={(event, lectureId) =>
+                  handleLectureDrop(event, section.id, lectureId)
                 }
               />
             ))}
@@ -237,8 +518,9 @@ export default function CurriculumPage() {
 
           <button
             type="button"
-            onClick={addSection}
-            className="flex min-h-[42px] w-full items-center justify-center bg-orange-50 px-4 text-sm font-semibold text-orange-500 transition-colors hover:bg-orange-100"
+            onClick={handleAddSection}
+            disabled={createSection.isPending}
+            className="flex min-h-10.5 w-full items-center justify-center bg-orange-50 px-4 text-sm font-semibold text-orange-500 transition-colors hover:bg-orange-100 disabled:opacity-50"
           >
             {t("curriculum.addSections")}
           </button>
@@ -246,9 +528,11 @@ export default function CurriculumPage() {
 
         {feedback && (
           <p
-            role="status"
+            role={feedbackError ? "alert" : "status"}
             aria-live="polite"
-            className="px-5 pt-4 text-sm text-gray-600 sm:px-8"
+            className={`px-5 pt-4 text-sm sm:px-8 ${
+              feedbackError ? "text-red-600" : "text-gray-600"
+            }`}
           >
             {feedback}
           </p>
@@ -314,64 +598,37 @@ export default function CurriculumPage() {
                     <ul className="mt-3 space-y-3">
                       {section.lectures.map((lecture) => (
                         <li key={lecture.id} className="text-sm text-gray-600">
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span>{lecture.title}</span>
+                          <span>{lecture.title}</span>
 
-                            {lecture.contentType && (
-                              <span className="text-xs text-orange-500">
-                                {t(contentTypeKeys[lecture.contentType])}
-                              </span>
-                            )}
-                          </div>
-
-                          {lecture.contentType === "Video" &&
-                            lecture.contentValue && (
-                              <p className="mt-1 break-all text-xs text-gray-500">
-                                {lecture.contentValue}
-                              </p>
-                            )}
-
-                          {lecture.contentType === "Attach File" &&
-                            lecture.contentValue && (
-                              <p className="mt-1 text-xs text-gray-500">
-                                {lecture.contentValue}
-                              </p>
-                            )}
-
-                          {lecture.captions && (
-                            <p className="mt-2 whitespace-pre-wrap text-xs text-gray-500">
-                              <span className="font-medium">
-                                {t("curriculum.preview.captions")}{" "}
-                              </span>
-                              {lecture.captions}
+                          {lecture.video && (
+                            <p className="mt-1 text-xs text-gray-500">
+                              {lecture.video.name}
                             </p>
                           )}
 
                           {lecture.description && (
                             <p className="mt-2 whitespace-pre-wrap text-xs text-gray-500">
-                              <span className="font-medium">
-                                {t("curriculum.preview.description")}{" "}
-                              </span>
                               {lecture.description}
                             </p>
                           )}
 
-                          {(lecture.lectureNotes ||
-                            lecture.lectureNotesFileName) && (
-                            <div className="mt-2 text-xs text-gray-500">
-                              <span className="font-medium">
-                                {t("curriculum.preview.lectureNotes")}{" "}
-                              </span>
-
-                              {lecture.lectureNotes}
-
-                              {lecture.lectureNotesFileName && (
-                                <p className="mt-1 text-orange-500">
-                                  {lecture.lectureNotesFileName}
-                                </p>
-                              )}
-                            </div>
+                          {lecture.is_preview && (
+                            <p className="mt-1 text-xs text-orange-500">
+                              Free preview
+                            </p>
                           )}
+
+                          {lecture.attachments.map((attachment) => (
+                            <a
+                              key={attachment.id}
+                              href={attachment.file_url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="mt-2 block text-xs text-orange-500"
+                            >
+                              {attachment.title}
+                            </a>
+                          ))}
                         </li>
                       ))}
                     </ul>

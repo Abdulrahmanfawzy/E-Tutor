@@ -277,7 +277,11 @@
     }
   },
   "dashboard": {
-    "periods": { "today": "Today", "week": "This week", "month": "This month" },
+    "periods": {
+      "today": "Today",
+      "week": "This week",
+      "month": "This month"
+    },
     "sidebar": {
       "dashboard": "Dashboard",
       "createCourse": "Create New Course",
@@ -303,12 +307,12 @@
       "terms": "Terms & Condition"
     },
     "cards": {
-  "recentActivity": "Recent Activity",
-  "revenue": "Revenue",
-  "profileView": "Profile View",
-  "courseRating": "Overall Course Rating",
-  "courseOverview": "Course Overview"
-}
+      "recentActivity": "Recent Activity",
+      "revenue": "Revenue",
+      "profileView": "Profile View",
+      "courseRating": "Overall Course Rating",
+      "courseOverview": "Course Overview"
+    }
   },
   "messages": {
     "sidebar": {
@@ -363,7 +367,6 @@
       "removeNamed": "Remove {name}",
       "deleteNamed": "Delete {name}",
       "editNamed": "Edit {name}"
-      
     },
     "metadata": {
       "advancedTitle": "Create Course | Eduguard",
@@ -566,12 +569,26 @@
         "noCongratulations": "No congratulations message added."
       },
       "feedback": {
-        "saved": "Course changes saved locally (demo).",
+        "saved": "Course messages saved.",
         "previewGenerated": "Preview generated from the current form values.",
-        "submitted": "Course submitted for review (demo). {count} message characters saved."
+        "saveFailed": "Unable to save course messages.",
+        "instructorAdded": "Co-instructor added.",
+        "instructorAddFailed": "Unable to add the co-instructor.",
+        "instructorRemoved": "Co-instructor removed.",
+        "instructorRemoveFailed": "Unable to remove the co-instructor.",
+        "reviewEndpointMissing": "Messages were saved, but review submission is not connected because its API method and URL were not provided."
       },
       "prevStep": "Prev Step",
-      "submitForReview": "Submit For Review"
+      "submitForReview": "Submit For Review",
+      "ownerRole": "Course owner",
+      "coInstructorRole": "Co-instructor",
+      "courseRequired": "Create or save the course before managing instructors or messages.",
+      "alreadyAssigned": "This instructor is already assigned to the course.",
+      "maxCoInstructors": "You can add up to 4 co-instructors to this course.",
+      "addInstructorAction": "Add instructor",
+      "addingInstructor": "Adding...",
+      "loadingInstructors": "Loading instructors...",
+      "failedToLoadInstructors": "Unable to load the course instructors."
     },
     "instructorRoles": {
       "uiUxDesigner": "UI/UX Designer",
@@ -594,8 +611,8 @@
       "invalidFile": "Please select a valid file.",
       "maxCharacters": "Maximum {max} characters.",
       "descriptionTooLong": "Description is too long.",
-      "welcomeMax": "Welcome message cannot exceed 500 characters.",
-      "congratulationsMax": "Congratulations message cannot exceed 500 characters.",
+      "welcomeMax": "Welcome message cannot exceed 2000 characters.",
+      "congratulationsMax": "Congratulations message cannot exceed 2000 characters.",
       "nameRequired": "Please enter a name.",
       "nameMax": "Names cannot exceed 80 characters."
     }
@@ -768,72 +785,85 @@
     }
   },
   "instructorEarning": {
-  "stats": {
-    "totalRevenue": "Total Revenue",
-    "currentBalance": "Current Balance",
-    "totalWithdrawals": "Total Withdrawals",
-    "todayRevenue": "Today Revenue"
-  },
-  "statistic": {
-    "title": "Statistic",
-    "revenue": "Revenue"
-  },
-  "cards": {
-    "title": "Cards",
-    "expires": "Expires",
-    "cardName": "Card name",
-    "addNewCard": "Add new card",
-    "previous": "Previous card",
-    "next": "Next card",
-    "options": "Card options",
-    "copy": "Copy card number"
-  },
-  "withdraw": {
-    "title": "Withdraw your money",
-    "paymentMethod": "Payment method:",
-    "paypalNote": "You will be redirected to the PayPal site after reviewing your order.",
-    "currentBalance": "Current Balance",
-    "withdrawMoney": "Withdraw Money"
-  },
-  "history": {
-    "title": "Withdraw History",
-    "date": "Date",
-    "method": "Method",
-    "amount": "Amount",
-    "status": "Status",
-    "cancelWithdraw": "Cancel Withdraw",
-    "options": "Options",
-    "statuses": {
-      "pending": "Pending",
-      "completed": "Completed",
-      "canceled": "Canceled"
+    "stats": {
+      "totalRevenue": "Total Revenue",
+      "currentBalance": "Current Balance",
+      "totalWithdrawals": "Total Withdrawals",
+      "todayRevenue": "Today Revenue"
+    },
+    "statistic": {
+      "title": "Statistic",
+      "revenue": "Revenue"
+    },
+    "cards": {
+      "title": "Cards",
+      "expires": "Expires",
+      "cardName": "Card name",
+      "addNewCard": "Add new card",
+      "previous": "Previous card",
+      "next": "Next card",
+      "options": "Card options",
+      "copy": "Copy card number"
+    },
+    "withdraw": {
+      "title": "Withdraw your money",
+      "paymentMethod": "Payment method:",
+      "paypalNote": "You will be redirected to the PayPal site after reviewing your order.",
+      "currentBalance": "Current Balance",
+      "withdrawMoney": "Withdraw Money"
+    },
+    "history": {
+      "title": "Withdraw History",
+      "date": "Date",
+      "method": "Method",
+      "amount": "Amount",
+      "status": "Status",
+      "cancelWithdraw": "Cancel Withdraw",
+      "options": "Options",
+      "statuses": {
+        "pending": "Pending",
+        "completed": "Completed",
+        "canceled": "Canceled"
+      }
+    },
+    "addCard": {
+      "title": "New Payment Card",
+      "name": "Name",
+      "namePlaceholder": "Name on card",
+      "cardNumber": "Card Number",
+      "cardNumberPlaceholder": "Label",
+      "expiry": "MM / YY",
+      "cvc": "CVC",
+      "cvcPlaceholder": "Security Code",
+      "cancel": "Cancel",
+      "submit": "Add Card"
     }
   },
-  "addCard": {
-  "title": "New Payment Card",
-  "name": "Name",
-  "namePlaceholder": "Name on card",
-  "cardNumber": "Card Number",
-  "cardNumberPlaceholder": "Label",
-  "expiry": "MM / YY",
-  "cvc": "CVC",
-  "cvcPlaceholder": "Security Code",
-  "cancel": "Cancel",
-  "submit": "Add Card"
-}
-},
-"studentCourses": {
-  "title": "Courses ({count})",
-  "filters": {
-    "search": "Search",
-    "searchPlaceholder": "Search in your courses...",
-    "sortBy": "Sort by",
-    "status": "Status",
-    "teacher": "Teacher"
-  },
-  "sort": { "latest": "Latest", "oldest": "Oldest", "progress": "Progress" },
-  "status": { "all": "All Courses", "inProgress": "In progress", "completed": "Completed" },
-  "teacher": { "all": "All Teachers" },
-  "card": { "watchLecture": "Watch Lecture", "completed": "Completed" }
-}
+  "studentCourses": {
+    "title": "Courses ({count})",
+    "filters": {
+      "search": "Search",
+      "searchPlaceholder": "Search in your courses...",
+      "sortBy": "Sort by",
+      "status": "Status",
+      "teacher": "Teacher"
+    },
+    "sort": {
+      "latest": "Latest",
+      "oldest": "Oldest",
+      "progress": "Progress"
+    },
+    "status": {
+      "all": "All Courses",
+      "inProgress": "In progress",
+      "completed": "Completed"
+    },
+    "teacher": {
+      "all": "All Teachers"
+    },
+    "card": {
+      "watchLecture": "Watch Lecture",
+      "completed": "Completed"
+    }
+  }
 }

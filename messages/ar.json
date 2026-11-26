@@ -285,7 +285,11 @@
     }
   },
   "dashboard": {
-     "periods": { "today": "اليوم", "week": "هذا الأسبوع", "month": "هذا الشهر" },
+    "periods": {
+      "today": "اليوم",
+      "week": "هذا الأسبوع",
+      "month": "هذا الشهر"
+    },
     "sidebar": {
       "dashboard": "لوحة التحكم",
       "createCourse": "أنشئ دورة جديدة",
@@ -311,12 +315,12 @@
       "terms": "الشروط والأحكام"
     },
     "cards": {
-  "recentActivity": "آخر النشاطات",
-  "revenue": "الإيرادات",
-  "profileView": "مشاهدات الملف الشخصي",
-  "courseRating": "التقييم العام للكورس",
-  "courseOverview": "نظرة عامة على الكورس"
-}
+      "recentActivity": "آخر النشاطات",
+      "revenue": "الإيرادات",
+      "profileView": "مشاهدات الملف الشخصي",
+      "courseRating": "التقييم العام للكورس",
+      "courseOverview": "نظرة عامة على الكورس"
+    }
   },
   "messages": {
     "sidebar": {
@@ -371,7 +375,6 @@
       "removeNamed": "إزالة {name}",
       "deleteNamed": "حذف {name}",
       "editNamed": "تعديل {name}"
-     
     },
     "metadata": {
       "advancedTitle": "إنشاء دورة | إيدوغارد",
@@ -574,12 +577,26 @@
         "noCongratulations": "لم تتم إضافة رسالة تهنئة."
       },
       "feedback": {
-        "saved": "تم حفظ تغييرات الدورة محلياً (تجريبي).",
+        "saved": "تم حفظ رسائل الدورة.",
         "previewGenerated": "تم إنشاء المعاينة من قيم النموذج الحالية.",
-        "submitted": "تم إرسال الدورة للمراجعة (تجريبي). تم حفظ {count} حرفاً من الرسائل."
+        "saveFailed": "تعذر حفظ رسائل الدورة.",
+        "instructorAdded": "تمت إضافة المدرب المشارك.",
+        "instructorAddFailed": "تعذرت إضافة المدرب المشارك.",
+        "instructorRemoved": "تمت إزالة المدرب المشارك.",
+        "instructorRemoveFailed": "تعذرت إزالة المدرب المشارك.",
+        "reviewEndpointMissing": "تم حفظ الرسائل، لكن لم يتم ربط إرسال الدورة للمراجعة لأن طريقة الطلب ورابط الواجهة لم يردا في التوثيق."
       },
       "prevStep": "الخطوة السابقة",
-      "submitForReview": "إرسال للمراجعة"
+      "submitForReview": "إرسال للمراجعة",
+      "ownerRole": "مالك الدورة",
+      "coInstructorRole": "مدرب مشارك",
+      "courseRequired": "أنشئ الدورة أو احفظها قبل إدارة المدربين أو الرسائل.",
+      "alreadyAssigned": "هذا المدرب مضاف بالفعل إلى الدورة.",
+      "maxCoInstructors": "يمكنك إضافة 4 مدربين مشاركين كحد أقصى لهذه الدورة.",
+      "addInstructorAction": "إضافة مدرب",
+      "addingInstructor": "جارٍ الإضافة...",
+      "loadingInstructors": "جارٍ تحميل المدربين...",
+      "failedToLoadInstructors": "تعذر تحميل مدربي الدورة."
     },
     "instructorRoles": {
       "uiUxDesigner": "مصمم واجهات وتجربة المستخدم",
@@ -602,8 +619,8 @@
       "invalidFile": "يرجى اختيار ملف صالح.",
       "maxCharacters": "الحد الأقصى {max} حرفاً.",
       "descriptionTooLong": "الوصف طويل جداً.",
-      "welcomeMax": "لا يمكن أن تتجاوز رسالة الترحيب 500 حرف.",
-      "congratulationsMax": "لا يمكن أن تتجاوز رسالة التهنئة 500 حرف.",
+      "welcomeMax": "لا يمكن أن تتجاوز رسالة الترحيب 2000 حرف.",
+      "congratulationsMax": "لا يمكن أن تتجاوز رسالة التهنئة 2000 حرف.",
       "nameRequired": "يرجى إدخال اسم.",
       "nameMax": "لا يمكن أن تتجاوز الأسماء 80 حرفاً."
     }
@@ -773,77 +790,87 @@
       "createAccount": "إنشاء حساب",
       "signIn": "تسجيل الدخول"
     }
-  }
-  ,
+  },
   "instructorEarning": {
-  "stats": {
-    "totalRevenue": "إجمالي الإيرادات",
-    "currentBalance": "الرصيد الحالي",
-    "totalWithdrawals": "إجمالي السحوبات",
-    "todayRevenue": "إيرادات اليوم"
-  },
-  "statistic": {
-    "title": "الإحصائيات",
-    "revenue": "الإيرادات"
-  },
-  "cards": {
-    "title": "البطاقات",
-    "expires": "تنتهي في",
-    "cardName": "اسم البطاقة",
-    "addNewCard": "إضافة بطاقة جديدة",
-    "previous": "البطاقة السابقة",
-    "next": "البطاقة التالية",
-    "options": "خيارات البطاقة",
-"copy": "نسخ رقم البطاقة"
-  },
-  "withdraw": {
-    "title": "اسحب أموالك",
-    "paymentMethod": "طريقة الدفع:",
-    "paypalNote": "ستتم إعادة توجيهك إلى موقع PayPal بعد مراجعة طلبك.",
-    "currentBalance": "الرصيد الحالي",
-    "withdrawMoney": "سحب الأموال"
-  },
-  "history": {
-    "title": "سجل السحب",
-    "date": "التاريخ",
-    "method": "الطريقة",
-    "amount": "المبلغ",
-    "status": "الحالة",
-    "cancelWithdraw": "إلغاء السحب",
-    "options": "خيارات",
-    "statuses": {
-      "pending": "قيد الانتظار",
-      "completed": "مكتمل",
-      "canceled": "ملغي"
+    "stats": {
+      "totalRevenue": "إجمالي الإيرادات",
+      "currentBalance": "الرصيد الحالي",
+      "totalWithdrawals": "إجمالي السحوبات",
+      "todayRevenue": "إيرادات اليوم"
+    },
+    "statistic": {
+      "title": "الإحصائيات",
+      "revenue": "الإيرادات"
+    },
+    "cards": {
+      "title": "البطاقات",
+      "expires": "تنتهي في",
+      "cardName": "اسم البطاقة",
+      "addNewCard": "إضافة بطاقة جديدة",
+      "previous": "البطاقة السابقة",
+      "next": "البطاقة التالية",
+      "options": "خيارات البطاقة",
+      "copy": "نسخ رقم البطاقة"
+    },
+    "withdraw": {
+      "title": "اسحب أموالك",
+      "paymentMethod": "طريقة الدفع:",
+      "paypalNote": "ستتم إعادة توجيهك إلى موقع PayPal بعد مراجعة طلبك.",
+      "currentBalance": "الرصيد الحالي",
+      "withdrawMoney": "سحب الأموال"
+    },
+    "history": {
+      "title": "سجل السحب",
+      "date": "التاريخ",
+      "method": "الطريقة",
+      "amount": "المبلغ",
+      "status": "الحالة",
+      "cancelWithdraw": "إلغاء السحب",
+      "options": "خيارات",
+      "statuses": {
+        "pending": "قيد الانتظار",
+        "completed": "مكتمل",
+        "canceled": "ملغي"
+      }
+    },
+    "addCard": {
+      "title": "بطاقة دفع جديدة",
+      "name": "الاسم",
+      "namePlaceholder": "الاسم على البطاقة",
+      "cardNumber": "رقم البطاقة",
+      "cardNumberPlaceholder": "رقم البطاقة",
+      "expiry": "الشهر / السنة",
+      "cvc": "CVC",
+      "cvcPlaceholder": "رمز الأمان",
+      "cancel": "إلغاء",
+      "submit": "إضافة البطاقة"
     }
   },
-
-  "addCard": {
-  "title": "بطاقة دفع جديدة",
-  "name": "الاسم",
-  "namePlaceholder": "الاسم على البطاقة",
-  "cardNumber": "رقم البطاقة",
-  "cardNumberPlaceholder": "رقم البطاقة",
-  "expiry": "الشهر / السنة",
-  "cvc": "CVC",
-  "cvcPlaceholder": "رمز الأمان",
-  "cancel": "إلغاء",
-  "submit": "إضافة البطاقة"
-}
-},
-"studentCourses": {
-  "title": "الكورسات ({count})",
-  "filters": {
-    "search": "بحث",
-    "searchPlaceholder": "ابحث في كورساتك...",
-    "sortBy": "ترتيب حسب",
-    "status": "الحالة",
-    "teacher": "المدرّس"
-  },
-  "sort": { "latest": "الأحدث", "oldest": "الأقدم", "progress": "التقدّم" },
-  "status": { "all": "كل الكورسات", "inProgress": "قيد التقدّم", "completed": "مكتمل" },
-  "teacher": { "all": "كل المدرّسين" },
-  "card": { "watchLecture": "شاهد المحاضرة", "completed": "مكتمل" }
-}
-
+  "studentCourses": {
+    "title": "الكورسات ({count})",
+    "filters": {
+      "search": "بحث",
+      "searchPlaceholder": "ابحث في كورساتك...",
+      "sortBy": "ترتيب حسب",
+      "status": "الحالة",
+      "teacher": "المدرّس"
+    },
+    "sort": {
+      "latest": "الأحدث",
+      "oldest": "الأقدم",
+      "progress": "التقدّم"
+    },
+    "status": {
+      "all": "كل الكورسات",
+      "inProgress": "قيد التقدّم",
+      "completed": "مكتمل"
+    },
+    "teacher": {
+      "all": "كل المدرّسين"
+    },
+    "card": {
+      "watchLecture": "شاهد المحاضرة",
+      "completed": "مكتمل"
+    }
+  }
 }

@@ -10,6 +10,9 @@ import PeriodSelect from "./period-select";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { getOverallCourseRating } from "../api/overall-course-rating-api";
+import { Rating } from "@/features/instructor-courses/types/course-analytics";
+import LoadingSkeleton from "@/components/common/loading-skeleton";
+import ErrorState from "@/components/common/error-state";
 
 function Stars({ count, size = 14 }: { count: number; size?: number }) {
   return (
@@ -29,28 +32,35 @@ function Stars({ count, size = 14 }: { count: number; size?: number }) {
   );
 }
 
-export default function CourseRating() {
+type CourseRatingProps = {
+  chartData?: Rating;
+};
+
+export default function CourseRating({chartData}:CourseRatingProps) {
   const [period, setPeriod] = useState("year");
 
-  const { data, error, isLoading } = useQuery({
+  const { data, error, isLoading ,refetch} = useQuery({
     queryKey: ["overall-course-rating", period],
     queryFn: () => getOverallCourseRating(period),
+    enabled: !chartData,
   });
 
-  const rating = data?.data;
+  const rating =chartData ?? data?.data;
 
-  if (isLoading) return <p>Loading rating...</p>;
-  if (error) return <p>Failed to load rating.</p>;
+  if (!chartData && isLoading) return <LoadingSkeleton/> ;
+  if (!chartData && error) return <ErrorState onRetry={refetch} /> ;
 
   return (
     <DashboardCard
       title="Overall Course Rating"
       action={
-        <PeriodSelect
-          defaultValue="year"
-          onChange={setPeriod}
-        />
-      }
+  !chartData ? (
+    <PeriodSelect
+      defaultValue="year"
+      onChange={setPeriod}
+    />
+  ) : undefined
+}
     >
       <div className="flex flex-col gap-6">
         <div className="flex items-center gap-6">

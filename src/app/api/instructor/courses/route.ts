@@ -1,3 +1,4 @@
+import { getAccessToken } from "@/features/auth/hooks/get-access-token";
 import { InstructorCoursesResponse } from "@/features/instructor-courses/types/instructor-courses";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -15,12 +16,22 @@ export async function GET(request: NextRequest) {
 
   
   try {
+      const accessToken = await getAccessToken();
+    
+        if (!accessToken) {
+          return NextResponse.json(
+            { message: "Unauthorized" },
+            { status: 401 }
+          );
+        }
+
+
   const response = await fetch(
     `${process.env.API}api/v1/instructor/courses?${params.toString()}`,
     {
       headers: {
         Accept: "application/json",
-        Authorization: `Bearer ${process.env.TOKEN}`,
+        Authorization: `Bearer ${accessToken }`,
       },
       cache: "no-store",
     }
@@ -28,9 +39,7 @@ export async function GET(request: NextRequest) {
 
   const data = await response.json();
 
-  console.log("Courses status:", response.status);
-  console.log("Courses response:", data);
-
+  
   return NextResponse.json(data, { status: response.status });
 } catch (error) {
   console.error("Courses route error:", error);

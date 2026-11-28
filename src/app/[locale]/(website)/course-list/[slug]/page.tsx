@@ -6,6 +6,7 @@ import { getCourseBySlug } from "@/features/single-course/api/course-details.api
 import {
   mapCourseDetails,
   mapCourseCurriculum, mapCoursePreviewContent,
+  mapCourseInstructors,
 } from "@/features/single-course/utils/course-details.mapper";
 
 export const instant = false;
@@ -45,11 +46,14 @@ export default async function CoursePage({
   const course = mapCourseDetails(apiCourse);
   const curriculum = mapCourseCurriculum(apiCourse.curriculum);
   const previewContent = mapCoursePreviewContent(apiCourse);
+  const instructors = mapCourseInstructors(apiCourse.instructors);
+
   return (
     <CourseDetails
       course={course}
       curriculum={curriculum}
       previewContent={previewContent}
+      instructors={instructors}
     />
   );
 }

@@ -1,8 +1,9 @@
 
 import type { Course } from "../types/course";
 import type { Curriculum } from "../types/curriculum";
-import { CourseApiCurriculum, CourseDetailsApiData } from "../types/course-details.types";
+import { CourseApiCurriculum, CourseApiInstructorDetails, CourseDetailsApiData } from "../types/course-details.types";
 import { CoursePreviewContent } from "../types/course-preview-content";
+import { CourseInstructor } from "../types/instructor";
 
 
 export function mapCourseDetails(
@@ -191,4 +192,20 @@ export function mapCoursePreviewContent(
 
         requirements: apiCourse.outcomes.requirement,
     };
+}
+// ============================= Instructor ======================
+
+export function mapCourseInstructors(
+    apiInstructors: CourseApiInstructorDetails[]
+): CourseInstructor[] {
+    return apiInstructors.map((instructor) => ({
+        id: String(instructor.id),
+        name: instructor.name,
+        title: instructor.headline,
+        image: instructor.avatar_url,
+        rating: instructor.rating,
+        studentsCount: instructor.students_count,
+        coursesCount: instructor.courses_count,
+        description: instructor.bio ?? "",
+    }));
 }

@@ -1,9 +1,12 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 
-import { getCartAction } from "../actions/cart.action";
+import {
+    addCourseToCartAction,
+    getCartAction,
+} from "../actions/cart.action";
 import type { CartData } from "../types/cart-api.types";
 
 export const cartQueryKey = ["cart"] as const;
@@ -22,9 +25,22 @@ export function useCart() {
     return {
         ...query,
         isAuthenticated: status === "authenticated",
+        isAuthLoading: status === "loading",
         isCourseInCart: (courseId: number | string) =>
             query.data?.items.some(
                 (item) => String(item.course.id) === String(courseId),
             ) ?? false,
     };
+}
+
+/** Adds a course to the cart and immediately refreshes the cached cart. */
+export function useAddToCart() {
+    const queryClient = useQueryClient();
+
+    return useMutation<CartData, Error, number>({
+        mutationFn: (courseId) => addCourseToCartAction(courseId),
+        onSuccess: (cart) => {
+            queryClient.setQueryData(cartQueryKey, cart);
+        },
+    });
 }

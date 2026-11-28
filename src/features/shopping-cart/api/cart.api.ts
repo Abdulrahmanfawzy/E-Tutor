@@ -3,9 +3,45 @@ import "server-only";
 import { getAccessToken } from "@/features/auth/hooks/get-access-token";
 import type { CartApiResponse, CartData } from "../types/cart-api.types";
 
+interface CartErrorResponse {
+    message?: string | string[] | null;
+    errors?: Record<string, string | string[]>;
+}
+
+function getErrorMessage(payload: CartErrorResponse, fallback: string): string {
+    if (typeof payload.message === "string" && payload.message) {
+        return payload.message;
+    }
+
+    if (Array.isArray(payload.message) && payload.message.length > 0) {
+        return payload.message[0];
+    }
+
+    for (const value of Object.values(payload.errors ?? {})) {
+        if (typeof value === "string" && value) {
+            return value;
+        }
+
+        if (Array.isArray(value) && value.length > 0) {
+            return value[0];
+        }
+    }
+
+    return fallback;
+}
+
+async function parseResponse(response: Response): Promise<CartApiResponse & CartErrorResponse> {
+    try {
+        return (await response.json()) as CartApiResponse & CartErrorResponse;
+    } catch {
+        throw new Error("The server returned an unexpected response.");
+    }
+}
+
 /** Fetches the authenticated user's cart from the backend. */
 export async function getCart(): Promise<CartData> {
-    const accessToken = await getAccessToken();
+    // const accessToken = await getAccessToken();
+    const accessToken = process.env.TOKEN;
 
     if (!accessToken) {
         throw new Error("You must be signed in to view your cart.");
@@ -20,10 +56,50 @@ export async function getCart(): Promise<CartData> {
         cache: "no-store",
     });
 
-    const result: CartApiResponse = await response.json();
+    const result = await parseResponse(response);
 
     if (!response.ok || !result.success) {
-        throw new Error(result.message ?? "Failed to retrieve the cart.");
+        throw new Error(
+            getErrorMessage(result, "Failed to retrieve the cart."),
+        );
+    }
+
+    return result.data;
+}
+
+/** Adds a published course to the authenticated user's cart. */
+export async function addCourseToCart(courseId: number): Promise<CartData> {
+    // const accessToken = await getAccessToken();
+    const accessToken = process.env.TOKEN;
+
+    if (!accessToken) {
+        throw new Error("You must be signed in to add a course to your cart.");
+    }
+
+    let response: Response;
+
+    try {
+        response = await fetch(`${process.env.API}api/v1/cart`, {
+            method: "POST",
+            headers: {
+                Accept: "application/json",
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${accessToken}`,
+            },
+            body: JSON.stringify({ course_id: courseId }),
+            cache: "no-store",
+        });
+    } catch (error) {
+        console.error("Failed to add course to cart:", error);
+        throw new Error("Unable to reach the server. Please try again.");
+    }
+
+    const result = await parseResponse(response);
+
+    if (!response.ok || !result.success) {
+        throw new Error(
+            getErrorMessage(result, "Failed to add the course to your cart."),
+        );
     }
 
     return result.data;

@@ -24,10 +24,11 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { useCart } from "@/features/shopping-cart/hooks/use-cart";
+import { useAddToCart, useCart } from "@/features/shopping-cart/hooks/use-cart";
 import Image from "next/image";
 import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
+import { toast } from "sonner";
 interface CoursePurchaseCardProps {
   course: Course;
   slug: string;
@@ -59,14 +60,35 @@ export function CoursePurchaseCard({
   const discount = course.discountPercentage;
   const router = useRouter()
   const t = useTranslations("courseDetails.coursePurchaseCard");
-  const { isCourseInCart } = useCart();
-  const isAlreadyInCart = isCourseInCart(course.id);
+  const {
+    isAuthenticated,
+    isAuthLoading,
+    isLoading: isCartLoading,
+    isCourseInCart,
+  } = useCart();
+  const { mutate: addToCart, isPending: isAddingToCart } = useAddToCart();
+  const isAlreadyInCart = course.inCart || isCourseInCart(course.id);
 
   const handleAddToCart = () => {
     if (isAlreadyInCart) {
       router.push("/cart");
+      return;
     }
-    // The add-to-cart mutation will be wired once its endpoint is available.
+
+    if (isAuthLoading || isCartLoading) return;
+
+    if (!isAuthenticated) {
+      router.push("/login");
+      return;
+    }
+
+    const courseId = Number(course.id);
+    if (!Number.isFinite(courseId)) return;
+
+    addToCart(courseId, {
+      onSuccess: () => toast.success(t("addedToCart")),
+      onError: (error) => toast.error(error.message),
+    });
   };
 
   const handleCopyLink = async () => {
@@ -153,9 +175,14 @@ export function CoursePurchaseCard({
         {/* Add To Cart */}
         <Button
           onClick={handleAddToCart}
+          disabled={isAddingToCart || isAuthLoading || isCartLoading}
           className="h-9 w-full rounded-sm bg-[#FF6636] text-xs font-medium text-white hover:bg-[#e95729]"
         >
-          {isAlreadyInCart ? t("goToCart") : t("addToCart")}
+          {isAddingToCart
+            ? t("addingToCart")
+            : isAlreadyInCart
+              ? t("goToCart")
+              : t("addToCart")}
         </Button>
 
         {/* Buy Now */}

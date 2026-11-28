@@ -8,6 +8,7 @@ import {
     applyCouponAction,
     clearCartAction,
     getCartAction,
+    removeCouponAction,
     removeCourseFromCartAction,
 } from "../actions/cart.action";
 import type { CartData } from "../types/cart-api.types";
@@ -54,11 +55,18 @@ export function useAddToCart() {
     );
 }
 
-/** Removes a course from the cart and updates the shared cache. */
+/** Removes a course from the cart after its exit animation finishes. */
 export function useRemoveFromCart() {
-    return useCartMutation<number>((courseId) =>
-        removeCourseFromCartAction(courseId),
-    );
+    const queryClient = useQueryClient();
+
+    return useMutation<CartData, Error, number>({
+        mutationFn: (courseId) => removeCourseFromCartAction(courseId),
+        onSuccess: async (cart) => {
+            // Let the row animate out before it unmounts from the cached cart.
+            await new Promise((resolve) => setTimeout(resolve, 260));
+            queryClient.setQueryData(cartQueryKey, cart);
+        },
+    });
 }
 
 /** Empties the cart and updates the shared cache. */
@@ -69,4 +77,9 @@ export function useClearCart() {
 /** Applies a coupon and refreshes the cart totals in the shared cache. */
 export function useApplyCoupon() {
     return useCartMutation<string>((code) => applyCouponAction(code));
+}
+
+/** Removes the applied coupon and refreshes the shared cart cache. */
+export function useRemoveCoupon() {
+    return useCartMutation<void>(() => removeCouponAction());
 }

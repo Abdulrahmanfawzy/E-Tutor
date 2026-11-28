@@ -5,6 +5,7 @@ import {
     applyCoupon,
     clearCart,
     getCart,
+    removeCoupon,
     removeCourseFromCart,
 } from "../api/cart.api";
 import type { CartData } from "../types/cart-api.types";
@@ -29,4 +30,8 @@ export async function clearCartAction(): Promise<CartData> {
 
 export async function applyCouponAction(code: string): Promise<CartData> {
     return applyCoupon(code);
+}
+
+export async function removeCouponAction(): Promise<CartData> {
+    return removeCoupon();
 }

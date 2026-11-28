@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
@@ -18,13 +19,19 @@ export default function CartContent() {
     const { data: cart, isLoading, isError } = useCart();
     const { mutate: removeCourse } = useRemoveFromCart();
     const { mutate: clearCart, isPending: isClearing } = useClearCart();
+    const [removingIds, setRemovingIds] = useState<number[]>([]);
 
     const courses = (cart?.items ?? []).map(mapCartItemToCourse);
 
     const handleRemoveCourse = (courseId: number) => {
+        if (removingIds.includes(courseId)) return;
+
+        setRemovingIds((prev) => [...prev, courseId]);
         removeCourse(courseId, {
             onSuccess: () => toast.success(t("courseRemoved")),
             onError: (error) => toast.error(error.message),
+            onSettled: () =>
+                setRemovingIds((prev) => prev.filter((id) => id !== courseId)),
         });
     };
 
@@ -61,6 +68,7 @@ export default function CartContent() {
                         onMoveToWishlist={handleMoveToWishlist}
                         onClearCart={handleClearCart}
                         isClearing={isClearing}
+                        removingIds={removingIds}
                     />
 
                     <CartSummary

@@ -1,6 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { useTranslations } from "next-intl";
+import { Loader2, X } from "lucide-react";
+import { toast } from "sonner";
 
+import { useRemoveCoupon } from "../hooks/use-cart";
 import type { CartApiCoupon, CartApiSummary } from "../types/cart-api.types";
 import { CartCourse } from "../types/cart.types";
 import CouponForm from "./coupon-form";
@@ -32,6 +35,15 @@ export default function CartSummary({
 
     const formatPrice = (price: number) => `$${price.toFixed(2)} USD`;
     const t = useTranslations("ShoppingCart");
+    const { mutate: removeCoupon, isPending: isRemovingCoupon } =
+        useRemoveCoupon();
+
+    const handleRemoveCoupon = () => {
+        removeCoupon(undefined, {
+            onSuccess: () => toast.success(t("couponRemoved")),
+            onError: (error) => toast.error(error.message),
+        });
+    };
 
     return (
         <aside className="h-fit w-full space-y-4">
@@ -54,9 +66,24 @@ export default function CartSummary({
                 {coupon && (
                     <div className="flex justify-between text-xs text-gray-500">
                         <span>{t("appliedCoupon")}</span>
-                        <span className="font-medium text-[#FF6636]">
-                            {coupon.code}
-                        </span>
+                        <div className="flex items-center gap-2">
+                            <span className="font-medium text-[#FF6636]">
+                                {coupon.code}
+                            </span>
+
+                            <button
+                                onClick={handleRemoveCoupon}
+                                disabled={isRemovingCoupon}
+                                aria-label={t("removeCoupon")}
+                                className="text-gray-400 hover:text-red-500 disabled:cursor-wait disabled:opacity-60"
+                            >
+                                {isRemovingCoupon ? (
+                                    <Loader2 size={13} className="animate-spin" />
+                                ) : (
+                                    <X size={13} />
+                                )}
+                            </button>
+                        </div>
                     </div>
                 )}
 

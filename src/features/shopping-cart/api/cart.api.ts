@@ -212,3 +212,36 @@ export async function applyCoupon(code: string): Promise<CartData> {
 
     return result.data;
 }
+
+/** Removes the coupon currently applied to the cart. */
+export async function removeCoupon(): Promise<CartData> {
+    const accessToken = process.env.TOKEN;
+
+    if (!accessToken) {
+        throw new Error("You must be signed in to remove a coupon.");
+    }
+
+    let response: Response;
+
+    try {
+        response = await fetch(`${process.env.API}api/v1/cart/coupon`, {
+            method: "DELETE",
+            headers: {
+                Accept: "application/json",
+                Authorization: `Bearer ${accessToken}`,
+            },
+            cache: "no-store",
+        });
+    } catch (error) {
+        console.error("Failed to remove coupon:", error);
+        throw new Error("Unable to reach the server. Please try again.");
+    }
+
+    const result = await parseResponse(response);
+
+    if (!response.ok || !result.success) {
+        throw new Error(getErrorMessage(result, "Failed to remove the coupon."));
+    }
+
+    return result.data;
+}

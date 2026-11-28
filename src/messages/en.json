@@ -820,6 +820,8 @@
     "applying": "Applying...",
     "couponApplied": "Coupon applied successfully.",
     "couponTooLong": "Coupon code must be 50 characters or fewer.",
+    "removeCoupon": "Remove coupon",
+    "couponRemoved": "Coupon removed successfully.",
     "subtotal": "Subtotal",
     "couponDiscount": "Coupon Discount",
     "taxes": "Taxes",

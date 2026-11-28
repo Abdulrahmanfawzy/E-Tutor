@@ -2,6 +2,7 @@
 import type { Course } from "../types/course";
 import type { Curriculum } from "../types/curriculum";
 import { CourseApiCurriculum, CourseDetailsApiData } from "../types/course-details.types";
+import { CoursePreviewContent } from "../types/course-preview-content";
 
 
 export function mapCourseDetails(
@@ -144,7 +145,7 @@ function formatDuration(seconds: number): string {
 
     return `${minutes}m`;
 }
-
+// ============================= curriculum ======================
 export function mapCourseCurriculum(
     apiCurriculum: CourseApiCurriculum
 ): Curriculum {
@@ -171,5 +172,23 @@ export function mapCourseCurriculum(
         })),
 
         totalDuration: formatDuration(apiCurriculum.duration_seconds),
+    };
+}
+// ============================= overview ======================
+
+export function mapCoursePreviewContent(
+    apiCourse: CourseDetailsApiData
+): CoursePreviewContent {
+    return {
+        description: apiCourse.description
+            .split(/\n\s*\n/)
+            .map((paragraph) => paragraph.trim())
+            .filter(Boolean),
+
+        learningOutcomes: apiCourse.outcomes.learn,
+
+        targetAudience: apiCourse.outcomes.audience,
+
+        requirements: apiCourse.outcomes.requirement,
     };
 }

@@ -51,7 +51,7 @@ export function CoursePreview({
                         className="absolute left-1/2 top-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-lg transition-transform hover:scale-110 disabled:cursor-default"
                     >
                         <Play
-                            className="ms-1 size-5 fill-orange-500 text-orange-500"
+                            className="ms-1 size-5 fill-orange-500 text-orange-500 cursor-pointer"
                         />
                     </button>
                 </>

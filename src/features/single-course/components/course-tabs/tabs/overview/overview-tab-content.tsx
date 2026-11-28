@@ -1,15 +1,12 @@
 "use client";
 
-import { coursePreviewMock } from "@/features/single-course/data/course-preview-mock";
-import { useLocale } from "next-intl";
 import { CoursePreviewContent } from "./course-preview-content";
+import type { CoursePreviewContent as CoursePreviewContentType } from "@/features/single-course/types/course-preview-content";
 
+interface OverviewTabContentProps {
+    content: CoursePreviewContentType;
+}
 
-
-export function OverviewTabContent() {
-    const locale = useLocale();
-
-    const content = coursePreviewMock[locale === "ar" ? "ar" : "en"];
-
+export function OverviewTabContent({ content }: OverviewTabContentProps) {
     return <CoursePreviewContent content={content} />;
 }

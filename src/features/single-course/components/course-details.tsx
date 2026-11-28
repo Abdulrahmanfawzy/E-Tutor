@@ -6,13 +6,15 @@ import { CourseHeader } from "./course-header";
 import { CoursePreview } from "./course-preview";
 import { CoursePurchaseCard } from "./course-purchase-card";
 import { CourseTabsContent } from "./course-tabs/tabs/course-tabs-content";
+import { CoursePreviewContent } from "../types/course-preview-content";
 
 interface CourseDetailsProps {
     course: Course;
     curriculum: Curriculum;
+    previewContent: CoursePreviewContent;
 }
 
-export function CourseDetails({ course, curriculum }: CourseDetailsProps) {
+export function CourseDetails({ course, curriculum, previewContent }: CourseDetailsProps) {
     const [activeVideoUrl, setActiveVideoUrl] = useState(
         course.previewVideo
     );
@@ -37,6 +39,7 @@ export function CourseDetails({ course, curriculum }: CourseDetailsProps) {
                         <CourseTabsContent
                             curriculum={curriculum}
                             onPreviewClick={setActiveVideoUrl}
+                            previewContent={previewContent}
                         />
                     </div>
 

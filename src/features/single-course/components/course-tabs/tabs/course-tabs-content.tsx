@@ -6,16 +6,18 @@ import { InstructorTabContent } from "./instructor/instructor-tab-content";
 import { OverviewTabContent } from "./overview/overview-tab-content";
 import { ReviewsTabContent } from "./review/review-tab-content";
 import { Tabs } from "@/components/common/tabs";
+import { CoursePreviewContent } from "@/features/single-course/types/course-preview-content";
 
 interface CourseTabsContentProps {
 
   curriculum: Curriculum;
   onPreviewClick: (videoUrl: string) => void;
+  previewContent: CoursePreviewContent;
 
 }
 
 export function CourseTabsContent({
-  curriculum, onPreviewClick
+  curriculum, onPreviewClick, previewContent
 }: CourseTabsContentProps) {
   const t = useTranslations("courseDetails.tabs");
   const tabs = [
@@ -23,7 +25,7 @@ export function CourseTabsContent({
       id: "overview",
       label: t("overview"),
       content: (
-        <OverviewTabContent />
+        <OverviewTabContent content={previewContent} />
       ),
     },
 

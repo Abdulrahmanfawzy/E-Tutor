@@ -10,7 +10,7 @@ import { CoursePreviewContent } from "@/features/single-course/types/course-prev
 import { CourseInstructor } from "@/features/single-course/types/instructor";
 
 interface CourseTabsContentProps {
-
+  slug: string;
   curriculum: Curriculum;
   onPreviewClick: (videoUrl: string) => void;
   previewContent: CoursePreviewContent;
@@ -19,7 +19,7 @@ interface CourseTabsContentProps {
 }
 
 export function CourseTabsContent({
-  curriculum, onPreviewClick, previewContent, instructors
+  slug, curriculum, onPreviewClick, previewContent, instructors
 }: CourseTabsContentProps) {
   const t = useTranslations("courseDetails.tabs");
   const tabs = [
@@ -51,7 +51,7 @@ export function CourseTabsContent({
       id: "reviews",
       label: t("reviews"),
       content: (
-        <ReviewsTabContent />
+        <ReviewsTabContent slug={slug} />
       ),
     },
   ];

@@ -39,6 +39,7 @@ export function CourseDetails({ course, curriculum, previewContent, instructors 
                         />
                         {/* Tabs Below Video */}
                         <CourseTabsContent
+                            slug={course.slug}
                             curriculum={curriculum}
                             onPreviewClick={setActiveVideoUrl}
                             previewContent={previewContent}

@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { useCart } from "@/features/shopping-cart/hooks/use-cart";
 import Image from "next/image";
 import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
@@ -58,6 +59,16 @@ export function CoursePurchaseCard({
   const discount = course.discountPercentage;
   const router = useRouter()
   const t = useTranslations("courseDetails.coursePurchaseCard");
+  const { isCourseInCart } = useCart();
+  const isAlreadyInCart = isCourseInCart(course.id);
+
+  const handleAddToCart = () => {
+    if (isAlreadyInCart) {
+      router.push("/cart");
+    }
+    // The add-to-cart mutation will be wired once its endpoint is available.
+  };
+
   const handleCopyLink = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
@@ -141,9 +152,10 @@ export function CoursePurchaseCard({
 
         {/* Add To Cart */}
         <Button
+          onClick={handleAddToCart}
           className="h-9 w-full rounded-sm bg-[#FF6636] text-xs font-medium text-white hover:bg-[#e95729]"
         >
-          {t("addToCart")}
+          {isAlreadyInCart ? t("goToCart") : t("addToCart")}
         </Button>
 
         {/* Buy Now */}

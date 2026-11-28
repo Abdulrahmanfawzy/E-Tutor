@@ -970,18 +970,6 @@
     "internship": "تدريب"
   }
 }
-},
-"jobDetails": {
-  "notFound": "الوظيفة غير موجودة",
-  "whoWeAre": "من نحن",
-  "requirements": "المتطلبات",
-  "benefits": "المزايا",
-  "salary": "الراتب",
-  "jobNature": "طبيعة الوظيفة",
-  "jobType": "نوع الوظيفة",
-  "location": "الموقع",
-  "vacancies": "الشواغر",
-  "deadline": "آخر موعد للتقديم",
-  "applyNow": "قدّم الآن"
 }
+
 }

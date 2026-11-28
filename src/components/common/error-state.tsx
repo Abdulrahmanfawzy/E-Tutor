@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 interface ErrorStateProps {
   title?: string;
   message?: string;
-  onRetry: () => void;
+  onRetry?: () => void;
 }
 
 export default function ErrorState({

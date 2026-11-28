@@ -1055,6 +1055,12 @@
     "emptyDescription": "جرّب تغيير البحث أو الفلاتر.",
     "clearFilters": "مسح جميع الفلاتر",
     "students": "طالب",
-    "viewCourseDetails": "عرض تفاصيل الدورة {title}"
+    "viewCourseDetails": "عرض تفاصيل الدورة {title}",
+    "relatedCourses": {
+      "title": "كورسات ذات صلة",
+      "viewAll": "عرض الكل",
+      "error": "حدث خطأ أثناء تحميل الكورسات.",
+      "empty": "لا توجد كورسات ذات صلة."
+    }
   }
 }

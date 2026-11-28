@@ -8,6 +8,7 @@ import { CoursePurchaseCard } from "./course-purchase-card";
 import { CourseTabsContent } from "./course-tabs/tabs/course-tabs-content";
 import { CoursePreviewContent } from "../types/course-preview-content";
 import { CourseInstructor } from "../types/instructor";
+import RelatedCourses from "./related-courses/related-courses";
 
 interface CourseDetailsProps {
     course: Course;
@@ -45,12 +46,15 @@ export function CourseDetails({ course, curriculum, previewContent, instructors 
                             previewContent={previewContent}
                             instructors={instructors}
                         />
+
                     </div>
 
                     <aside className="mt-6 min-w-0 lg:absolute lg:top-14 lg:end-8 lg:mt-0 lg:z-20 lg:w-[25rem] xl:end-[calc((100%-81.25rem)/2)]">
                         <CoursePurchaseCard course={course} slug={course.slug} />
                     </aside>
+
                 </div>
+                <RelatedCourses slug={course.slug} />
             </section>
         </main>
     );

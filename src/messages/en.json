@@ -401,5 +401,213 @@
       "watchLecture": "Watch Lecture",
       "completed": "Completed"
     }
+  },
+  "courseCategories": {
+    "bestSellingTitle": "Best selling courses in {category}",
+    "popularTools": "Popular tools",
+    "popularKeywords": "Popular keywords:",
+    "popularInstructorsTitle": "Popular instructors in {category}",
+    "courseCount": "{count} courses",
+    "students": "students",
+    "previousTools": "Previous tools",
+    "nextTools": "Next tools",
+    "viewCourseDetails": "View course details for {title}",
+    "loadError": "Unable to load category data. Please try again."
+  },
+  "ShoppingCart": {
+    "home": "Home",
+    "pageTitle": "Shopping Cart",
+    "breadcrumbHome": "Home",
+    "breadcrumbCart": "Shopping Cart",
+    "cartTitle": "Shopping Cart",
+    "course": "Course",
+    "prices": "Prices",
+    "action": "Action",
+    "courseBy": "Course by:",
+    "review": "Review",
+    "moveToWishlist": "Move To Wishlist",
+    "removeCourse": "Remove course",
+    "emptyCart": "Your cart is empty",
+    "subtotal": "Subtotal",
+    "couponDiscount": "Coupon Discount",
+    "taxes": "Taxes",
+    "total": "Total:",
+    "proceedToCheckout": "Proceed To Checkout",
+    "applyCoupon": "Apply coupon code",
+    "couponPlaceholder": "Coupon code",
+    "apply": "Apply",
+    "navbar": {
+      "browse": "Browse",
+      "searchPlaceholder": "What do you want to learn...",
+      "notifications": "Notifications",
+      "wishlist": "Wishlist",
+      "cart": "Shopping Cart",
+      "createAccount": "Create Account",
+      "signIn": "Sign In"
+    }
+  },
+  "instructorEarning": {
+  "stats": {
+    "totalRevenue": "Total Revenue",
+    "currentBalance": "Current Balance",
+    "totalWithdrawals": "Total Withdrawals",
+    "todayRevenue": "Today Revenue"
+  },
+  "statistic": {
+    "title": "Statistic",
+    "revenue": "Revenue"
+  },
+  "cards": {
+    "title": "Cards",
+    "expires": "Expires",
+    "cardName": "Card name",
+    "addNewCard": "Add new card",
+    "previous": "Previous card",
+    "next": "Next card",
+    "options": "Card options",
+    "copy": "Copy card number"
+  },
+  "withdraw": {
+    "title": "Withdraw your money",
+    "paymentMethod": "Payment method:",
+    "paypalNote": "You will be redirected to the PayPal site after reviewing your order.",
+    "currentBalance": "Current Balance",
+    "withdrawMoney": "Withdraw Money"
+  },
+  "history": {
+    "title": "Withdraw History",
+    "date": "Date",
+    "method": "Method",
+    "amount": "Amount",
+    "status": "Status",
+    "cancelWithdraw": "Cancel Withdraw",
+    "options": "Options",
+    "statuses": {
+      "pending": "Pending",
+      "completed": "Completed",
+      "canceled": "Canceled"
+    }
+  },
+  "addCard": {
+  "title": "New Payment Card",
+  "name": "Name",
+  "namePlaceholder": "Name on card",
+  "cardNumber": "Card Number",
+  "cardNumberPlaceholder": "Label",
+  "expiry": "MM / YY",
+  "cvc": "CVC",
+  "cvcPlaceholder": "Security Code",
+  "cancel": "Cancel",
+  "submit": "Add Card"
+}
+},
+"studentCourses": {
+  "title": "Courses ({count})",
+  "filters": {
+    "search": "Search",
+    "searchPlaceholder": "Search in your courses...",
+    "sortBy": "Sort by",
+    "status": "Status",
+    "teacher": "Teacher"
+  },
+  "sort": { "latest": "Latest", "oldest": "Oldest", "progress": "Progress" },
+  "status": { "all": "All Courses", "inProgress": "In progress", "completed": "Completed" },
+  "teacher": { "all": "All Teachers" },
+  "card": { "watchLecture": "Watch Lecture", "completed": "Completed" }
+},
+  "courseListing": {
+    "searchPlaceholder": "Search courses...",
+    "searchLabel": "Search courses",
+    "clearSearch": "Clear",
+    "sortBy": "Sort by:",
+    "sortOptions": {
+      "trending": "Trending",
+      "popular": "Most Popular",
+      "rating": "Highest Rated",
+      "newest": "Newest",
+      "price_asc": "Price: Low to High",
+      "price_desc": "Price: High to Low"
+    },
+    "filtersButton": "Filters",
+    "filtersLoading": "Loading course filters...",
+    "facetLoadError": "Course filters couldn't be loaded.",
+    "filters": {
+      "category": "Category",
+      "categories": {
+        "development": "Development",
+        "business": "Business",
+        "finance-accounting": "Finance & Accounting",
+        "it-software": "IT & Software",
+        "office-productivity": "Office Productivity",
+        "personal-development": "Personal Development",
+        "design": "Design",
+        "marketing": "Marketing",
+        "lifestyle": "Lifestyle",
+        "photography-video": "Photography & Video",
+        "music": "Music",
+        "health-fitness": "Health & Fitness"
+      },
+      "subcategories": {
+        "web-development": "Web Development",
+        "data-science": "Data Science",
+        "mobile-development": "Mobile Development",
+        "software-testing": "Software Testing",
+        "software-engineering": "Software Engineering",
+        "software-development-tools": "Software Development Tools",
+        "no-code-development": "No-Code Development"
+      },
+      "tools": "Tools",
+      "toolOptions": {
+        "html-5": "HTML 5",
+        "css-3": "CSS 3",
+        "react": "React",
+        "webflow": "Webflow",
+        "node-js": "Node.js",
+        "laravel": "Laravel",
+        "sass": "Sass",
+        "wordpress": "WordPress"
+      },
+      "rating": "Rating",
+      "ratingOptions": {
+        "5": "5 Star",
+        "4": "4 Star & up",
+        "3": "3 Star & up",
+        "2": "2 Star & up",
+        "1": "1 Star & up"
+      },
+      "courseLevel": "Course Level",
+      "levels": {
+        "All": "All levels",
+        "Beginner": "Beginner",
+        "Intermediate": "Intermediate",
+        "Expert": "Expert"
+      },
+      "price": "Price",
+      "minimumPrice": "Minimum price",
+      "maximumPrice": "Maximum price",
+      "paid": "Paid",
+      "free": "Free",
+      "duration": "Duration",
+      "durations": {
+        "6-12 Months": "6-12 Months",
+        "3-6 Months": "3-6 Months",
+        "1-3 Months": "1-3 Months",
+        "1-4 Weeks": "1-4 Weeks",
+        "1-7 Days": "1-7 Days"
+      }
+    },
+    "suggestionsTitle": "Suggestions:",
+    "suggestionsError": "Suggestions couldn't be loaded.",
+    "suggestionRetry": "Try again",
+    "noSuggestions": "No suggestions found.",
+    "resultsFound": "results found",
+    "forSearch": "for \"{search}\"",
+    "loadError": "Courses couldn't be loaded. Check your connection and try again.",
+    "retry": "Retry",
+    "emptyTitle": "No courses found",
+    "emptyDescription": "Try changing your search or filters.",
+    "clearFilters": "Clear all filters",
+    "students": "Students",
+    "viewCourseDetails": "View course details for {title}"
   }
 }

@@ -1,11 +1,22 @@
 import "server-only";
 
-import { getServerSession } from "next-auth";
+import { headers } from "next/headers";
+import { getToken } from "next-auth/jwt";
+import type { NextApiRequest } from "next";
 
-import { authOptions } from "@/lib/auth";
-
+/** Reads the backend access token from the encrypted NextAuth JWT on the server. */
 export async function getAccessToken(): Promise<string | null> {
-  const session = await getServerSession(authOptions);
+  const secret = process.env.NEXTAUTH_SECRET;
 
-  return session?.user?.accessToken ?? null;
+  if (!secret) {
+    throw new Error("NEXTAUTH_SECRET must be set to read the NextAuth token.");
+  }
+
+  const request = {
+    headers: await headers(),
+  } as unknown as NextApiRequest;
+
+  const token = await getToken({ req: request, secret });
+
+  return typeof token?.accessToken === "string" ? token.accessToken : null;
 }

@@ -847,6 +847,75 @@
       "completed": "مكتمل"
     }
   },
+  "sort": { "latest": "الأحدث", "oldest": "الأقدم", "progress": "التقدّم" },
+  "status": { "all": "كل الكورسات", "inProgress": "قيد التقدّم", "completed": "مكتمل" },
+  "teacher": { "all": "كل المدرّسين" },
+  "card": { "watchLecture": "شاهد المحاضرة", "completed": "مكتمل" }
+,"topbar": {
+  "greeting": "صباح الخير",
+  "settings": "الإعدادات",
+  "search": "بحث ...."
+},
+"settings": {
+  "accountSettings": "إعدادات الحساب",
+  "fullName": "الاسم الكامل",
+  "firstName": "الاسم الأول",
+  "lastName": "اسم العائلة",
+  "username": "اسم المستخدم",
+  "phoneNumber": "رقم الهاتف",
+  "phonePlaceholder": "رقم هاتفك...",
+  "title": "المسمى",
+  "titlePlaceholder": "مسماك الوظيفي أو مهنتك أو نبذة قصيرة عنك",
+  "biography": "النبذة التعريفية",
+  "biographyPlaceholder": "اكتب نبذة عنك...",
+  "uploadPhoto": "رفع صورة",
+  "imageHint": "يجب ألا يزيد حجم الصورة عن 1 ميجابايت، ويجب أن تكون نسبتها 1:1",
+  "saveChanges": "حفظ التغييرات",
+  "deleteAccount": "حذف الحساب"
+},
+"socialProfile": {
+  "title": "الحسابات الاجتماعية",
+  "personalWebsite": "الموقع الشخصي",
+  "websitePlaceholder": "الموقع الشخصي أو رابط معرض أعمالك...",
+  "usernamePlaceholder": "اسم المستخدم",
+  "phonePlaceholder": "رقم الهاتف",
+  "linkedin": "لينكدإن",
+  "instagram": "إنستغرام",
+  "facebook": "فيسبوك",
+  "youtube": "يوتيوب",
+  "whatsapp": "واتساب",
+  "twitter": "تويتر",
+  "saveChanges": "حفظ التغييرات"
+},
+"changePassword": {
+  "title": "تغيير كلمة المرور",
+  "currentPassword": "كلمة المرور الحالية",
+  "newPassword": "كلمة المرور الجديدة",
+  "confirmPassword": "تأكيد كلمة المرور",
+  "passwordPlaceholder": "كلمة المرور",
+  "confirmPlaceholder": "أكّد كلمة المرور الجديدة",
+  "showPassword": "إظهار كلمة المرور",
+  "hidePassword": "إخفاء كلمة المرور",
+  "errCurrent": "أدخل كلمة المرور الحالية.",
+  "errNew": "أدخل كلمة المرور الجديدة.",
+  "errMismatch": "كلمتا المرور غير متطابقتين.",
+  "success": "تم تغيير كلمة المرور بنجاح.",
+  "saving": "جار الحفظ...",
+  "saveChanges": "حفظ التغييرات"
+},
+"notifications": {
+  "title": "الإشعارات",
+  "buyCourse": "أريد أن أعرف من اشترى دورتي.",
+  "writeReview": "أريد أن أعرف من كتب تقييمًا على دوراتي.",
+  "commentLecture": "أريد أن أعرف من علّق على محاضرتي.",
+  "downloadNotes": "أريد أن أعرف من حمّل ملاحظات محاضرتي.",
+  "replyComment": "أريد أن أعرف من ردّ على تعليقي.",
+  "profileVisits": "أريد أن أعرف يوميًا عدد الأشخاص الذين زاروا ملفي الشخصي.",
+  "downloadAttachment": "أريد أن أعرف من حمّل الملف المرفق بمحاضرتي.",
+  "saved": "تم حفظ تفضيلات الإشعارات.",
+  "saving": "جار الحفظ...",
+  "saveChanges": "حفظ التغييرات"
+},
   "courseListing": {
     "searchPlaceholder": "ابحث عن الدورات...",
     "searchLabel": "البحث عن الدورات",

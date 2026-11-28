@@ -8,20 +8,26 @@ import {
     applyCouponAction,
     clearCartAction,
     getCartAction,
+    mergeGuestCartAction,
     removeCouponAction,
     removeCourseFromCartAction,
 } from "../actions/cart.action";
-import type { CartData } from "../types/cart-api.types";
+import type { CartData, CartMergeData } from "../types/cart-api.types";
+import { clearGuestCart } from "../utils/guest-cart";
 
 export const cartQueryKey = ["cart"] as const;
 
-function useCartMutation<TVariables>(mutationFn: (variables: TVariables) => Promise<CartData>) {
+function useCartMutation<TVariables, TData extends CartData = CartData>(
+    mutationFn: (variables: TVariables) => Promise<TData>,
+    onMutated?: (cart: TData) => void,
+) {
     const queryClient = useQueryClient();
 
-    return useMutation<CartData, Error, TVariables>({
+    return useMutation<TData, Error, TVariables>({
         mutationFn,
         onSuccess: (cart) => {
             queryClient.setQueryData(cartQueryKey, cart);
+            onMutated?.(cart);
         },
     });
 }
@@ -82,4 +88,12 @@ export function useApplyCoupon() {
 /** Removes the applied coupon and refreshes the shared cart cache. */
 export function useRemoveCoupon() {
     return useCartMutation<void>(() => removeCouponAction());
+}
+
+/** Merges the localStorage guest cart after sign-in, then clears it. */
+export function useMergeGuestCart() {
+    return useCartMutation<number[], CartMergeData>(
+        (courseIds) => mergeGuestCartAction(courseIds),
+        () => clearGuestCart(),
+    );
 }

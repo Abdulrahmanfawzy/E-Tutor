@@ -1,6 +1,11 @@
 import "server-only";
 
-import type { CartApiResponse, CartData } from "../types/cart-api.types";
+import type {
+    CartApiResponse,
+    CartData,
+    CartMergeData,
+} from "../types/cart-api.types";
+import { normalizeCourseIds } from "../utils/guest-cart";
 
 interface CartErrorResponse {
     message?: string | string[] | null;
@@ -29,9 +34,12 @@ function getErrorMessage(payload: CartErrorResponse, fallback: string): string {
     return fallback;
 }
 
-async function parseResponse(response: Response): Promise<CartApiResponse & CartErrorResponse> {
+async function parseResponse<TData = CartData>(
+    response: Response,
+): Promise<CartApiResponse<TData> & CartErrorResponse> {
     try {
-        return (await response.json()) as CartApiResponse & CartErrorResponse;
+        return (await response.json()) as CartApiResponse<TData> &
+            CartErrorResponse;
     } catch {
         throw new Error("The server returned an unexpected response.");
     }
@@ -241,6 +249,42 @@ export async function removeCoupon(): Promise<CartData> {
 
     if (!response.ok || !result.success) {
         throw new Error(getErrorMessage(result, "Failed to remove the coupon."));
+    }
+
+    return result.data;
+}
+
+/** Merges the guest cart ids into the signed-in user's cart. */
+export async function mergeGuestCart(courseIds: number[]): Promise<CartMergeData> {
+    const ids = normalizeCourseIds(courseIds);
+    const accessToken = process.env.TOKEN;
+
+    if (!accessToken) {
+        throw new Error("You must be signed in to merge your cart.");
+    }
+
+    let response: Response;
+
+    try {
+        response = await fetch(`${process.env.API}api/v1/cart/merge`, {
+            method: "POST",
+            headers: {
+                Accept: "application/json",
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${accessToken}`,
+            },
+            body: JSON.stringify({ course_ids: ids }),
+            cache: "no-store",
+        });
+    } catch (error) {
+        console.error("Failed to merge guest cart:", error);
+        throw new Error("Unable to reach the server. Please try again.");
+    }
+
+    const result = await parseResponse<CartMergeData>(response);
+
+    if (!response.ok || !result.success) {
+        throw new Error(getErrorMessage(result, "Failed to merge your cart."));
     }
 
     return result.data;

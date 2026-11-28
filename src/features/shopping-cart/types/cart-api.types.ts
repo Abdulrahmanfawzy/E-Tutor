@@ -67,8 +67,17 @@ export interface CartData {
     summary: CartApiSummary;
 }
 
-export interface CartApiResponse {
+export interface CartMergeResult {
+    added: number[];
+    skipped: Array<{ course_id: number; reason: string }>;
+}
+
+export interface CartMergeData extends CartData {
+    merge: CartMergeResult;
+}
+
+export interface CartApiResponse<TData = CartData> {
     success: boolean;
     message: string | null;
-    data: CartData;
+    data: TData;
 }

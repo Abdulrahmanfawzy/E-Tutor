@@ -25,6 +25,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { useAddToCart, useCart } from "@/features/shopping-cart/hooks/use-cart";
+import { addGuestCourse } from "@/features/shopping-cart/utils/guest-cart";
 import Image from "next/image";
 import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
@@ -81,13 +82,15 @@ export function CoursePurchaseCard({
 
     if (isAuthLoading || isCartLoading) return;
 
+    const courseId = Number(course.id);
+    if (!Number.isInteger(courseId) || courseId <= 0) return;
+
     if (!isAuthenticated) {
+      addGuestCourse(courseId);
+      toast.success(t("savedToGuestCart"));
       router.push("/login");
       return;
     }
-
-    const courseId = Number(course.id);
-    if (!Number.isFinite(courseId)) return;
 
     addToCart(courseId, {
       onSuccess: () => toast.success(t("addedToCart")),

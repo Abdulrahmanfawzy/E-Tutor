@@ -62,3 +62,18 @@ export function SaveButton({
     </button>
   );
 }
+export function DeleteButton({
+  children = "Delete Account",
+  className = "",
+  ...props
+}: ButtonHTMLAttributes<HTMLButtonElement>) {
+  return (
+    <button
+      type="button"
+     className={`h-10 bg-[#FF6636] px-6 text-sm font-semibold text-white transition hover:bg-[#e85a2c] disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
+      {...props}
+    >
+      {children}
+    </button>
+  );
+}

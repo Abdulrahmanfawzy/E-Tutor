@@ -2,8 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { Upload, User } from "lucide-react";
-import { Card, CardTitle, Field, TextInput, SaveButton } from "@/components/ui/form";
-import { getProfile, updateProfile, type Profile } from "../instructor/settings/profile"
+import { Card, CardTitle, Field, TextInput, SaveButton, DeleteButton } from "@/components/ui/form";
+import DeleteAccountModal from "./settings/delete-account-modal";
+import { getProfile, Profile, updateProfile } from "./settings/profile";
+
 
 export default function AccountSettings() {
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -22,6 +24,7 @@ export default function AccountSettings() {
   });
   const [avatarFile, setAvatarFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
+  const [showDelete, setShowDelete] = useState(false);
 
   // helper: put profile data into the form
   const fillForm = (p: Profile) =>
@@ -51,7 +54,8 @@ export default function AccountSettings() {
       setSaved(false);
       setForm((f) => ({ ...f, [key]: e.target.value }));
     };
-
+    //del
+//update
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setSaving(true);
@@ -124,7 +128,10 @@ export default function AccountSettings() {
           {error && <p className="text-sm text-red-500">{error}</p>}
           {saved && <p className="text-sm text-green-600">Changes saved.</p>}
 
-          <SaveButton />
+          <div className="flex items-center gap-4">
+  <SaveButton />
+  <DeleteButton  onClick={() => setShowDelete(true)} />
+</div>
         </div>
 
         {/* Photo upload */}
@@ -157,6 +164,7 @@ export default function AccountSettings() {
           </p>
         </div>
       </form>
+       <DeleteAccountModal open={showDelete} onClose={() => setShowDelete(false)} />
     </Card>
   );
 }

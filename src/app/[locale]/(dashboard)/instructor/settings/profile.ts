@@ -188,7 +188,7 @@ export class ApiError extends Error {
     this.errors = errors;
   }
 }
-
+// change the password 
 export async function changePassword(values: ChangePasswordInput): Promise<void> {
   const res = await fetchWithTimeout(`${BASE_URL}/api/v1/account/password`, {
     method: "PUT",
@@ -203,4 +203,31 @@ export async function changePassword(values: ChangePasswordInput): Promise<void>
       json.errors
     );
   }
+}
+// delete the account
+
+// delete account
+export interface DeleteAccountResult {
+  message: string;
+  grace_period_days: number;
+  deletion_date: string;
+}
+
+export async function deleteAccount(password: string, reason?: string): Promise<DeleteAccountResult> {
+  const res = await fetchWithTimeout(`${BASE_URL}/api/v1/account`, {
+    method: "DELETE",
+    headers: { ...authHeaders(), "Content-Type": "application/json" },
+    body: JSON.stringify({ password, reason }),
+  });
+  const json: ApiResponse<{ grace_period_days: number; deletion_date: string }> =
+    await res.json().catch(() => ({} as never));
+
+  if (!res.ok || !json.success) {
+    throw new ApiError(
+      json.message ?? `Failed to delete account (${res.status})`,
+      json.errors
+    );
+  }
+
+  return { message: json.message ?? "", ...json.data };
 }

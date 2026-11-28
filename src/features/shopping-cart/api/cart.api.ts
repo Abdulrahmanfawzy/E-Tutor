@@ -177,3 +177,38 @@ export async function clearCart(): Promise<CartData> {
 
     return result.data;
 }
+
+/** Applies a coupon code and returns the cart with recalculated totals. */
+export async function applyCoupon(code: string): Promise<CartData> {
+    const accessToken = process.env.TOKEN;
+
+    if (!accessToken) {
+        throw new Error("You must be signed in to apply a coupon.");
+    }
+
+    let response: Response;
+
+    try {
+        response = await fetch(`${process.env.API}api/v1/cart/coupon`, {
+            method: "POST",
+            headers: {
+                Accept: "application/json",
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${accessToken}`,
+            },
+            body: JSON.stringify({ code }),
+            cache: "no-store",
+        });
+    } catch (error) {
+        console.error("Failed to apply coupon:", error);
+        throw new Error("Unable to reach the server. Please try again.");
+    }
+
+    const result = await parseResponse(response);
+
+    if (!response.ok || !result.success) {
+        throw new Error(getErrorMessage(result, "Failed to apply the coupon."));
+    }
+
+    return result.data;
+}

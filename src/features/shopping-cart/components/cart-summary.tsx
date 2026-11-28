@@ -1,13 +1,14 @@
 import { Button } from "@/components/ui/button";
 import { useTranslations } from "next-intl";
 
-import type { CartApiSummary } from "../types/cart-api.types";
+import type { CartApiCoupon, CartApiSummary } from "../types/cart-api.types";
 import { CartCourse } from "../types/cart.types";
 import CouponForm from "./coupon-form";
 
 interface CartSummaryProps {
     courses: CartCourse[];
     summary?: CartApiSummary;
+    coupon?: CartApiCoupon | null;
     discountPercentage?: number;
     tax?: number;
 }
@@ -15,6 +16,7 @@ interface CartSummaryProps {
 export default function CartSummary({
     courses,
     summary,
+    coupon,
     discountPercentage = 8,
     tax = 17.99,
 }: CartSummaryProps) {
@@ -48,6 +50,15 @@ export default function CartSummary({
                         {summary ? formatPrice(discount) : `${discountPercentage}%`}
                     </span>
                 </div>
+
+                {coupon && (
+                    <div className="flex justify-between text-xs text-gray-500">
+                        <span>{t("appliedCoupon")}</span>
+                        <span className="font-medium text-[#FF6636]">
+                            {coupon.code}
+                        </span>
+                    </div>
+                )}
 
                 <div className="flex justify-between text-xs text-gray-500">
                     <span>{t("taxes")}</span>

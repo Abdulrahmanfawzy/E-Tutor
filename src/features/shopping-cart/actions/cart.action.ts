@@ -2,6 +2,7 @@
 
 import {
     addCourseToCart,
+    applyCoupon,
     clearCart,
     getCart,
     removeCourseFromCart,
@@ -24,4 +25,8 @@ export async function removeCourseFromCartAction(
 
 export async function clearCartAction(): Promise<CartData> {
     return clearCart();
+}
+
+export async function applyCouponAction(code: string): Promise<CartData> {
+    return applyCoupon(code);
 }

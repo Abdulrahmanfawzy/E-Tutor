@@ -5,6 +5,7 @@ import { useSession } from "next-auth/react";
 
 import {
     addCourseToCartAction,
+    applyCouponAction,
     clearCartAction,
     getCartAction,
     removeCourseFromCartAction,
@@ -63,4 +64,9 @@ export function useRemoveFromCart() {
 /** Empties the cart and updates the shared cache. */
 export function useClearCart() {
     return useCartMutation<void>(() => clearCartAction());
+}
+
+/** Applies a coupon and refreshes the cart totals in the shared cache. */
+export function useApplyCoupon() {
+    return useCartMutation<string>((code) => applyCouponAction(code));
 }

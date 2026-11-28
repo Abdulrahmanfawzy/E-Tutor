@@ -3,7 +3,6 @@
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
-import { Button } from "@/components/ui/button";
 import {
     useCart,
     useClearCart,
@@ -11,12 +10,13 @@ import {
 } from "../hooks/use-cart";
 import { mapCartItemToCourse } from "../utils/cart.mapper";
 import CartItemsList from "./cart-items-list";
+import CartSkeleton from "./cart-skeleton";
 import CartSummary from "./cart-summary";
 
 export default function CartContent() {
     const t = useTranslations("ShoppingCart");
     const { data: cart, isLoading, isError } = useCart();
-    const { mutate: removeCourse, isPending: isRemoving } = useRemoveFromCart();
+    const { mutate: removeCourse } = useRemoveFromCart();
     const { mutate: clearCart, isPending: isClearing } = useClearCart();
 
     const courses = (cart?.items ?? []).map(mapCartItemToCourse);
@@ -41,27 +41,14 @@ export default function CartContent() {
 
     return (
         <section className="mx-auto w-full max-w-[1180px] px-4 py-8">
-            <div className="mb-4 flex items-center justify-between gap-3">
-                <h2 className="text-lg font-semibold text-gray-900">
-                    {t("cartTitle")} ({cart?.summary.items_count ?? courses.length})
-                </h2>
-
-                {courses.length > 0 && (
-                    <Button
-                        variant="outline"
-                        onClick={handleClearCart}
-                        disabled={isClearing || isRemoving}
-                        className="h-8 rounded-sm px-3 text-[10px] font-normal cursor-pointer text-gray-600 hover:text-[#FF6636]"
-                    >
-                        {isClearing ? t("clearingCart") : t("clearCart")}
-                    </Button>
-                )}
-            </div>
+            <h2 className="mb-4 text-lg font-semibold text-gray-900">
+                {t("cartTitle")} ({cart?.summary.items_count ?? courses.length})
+            </h2>
 
             {isLoading ? (
-                <p className="py-12 text-center text-sm text-gray-500">
-                    {t("loadingCart")}
-                </p>
+                <div aria-busy="true">
+                    <CartSkeleton />
+                </div>
             ) : isError ? (
                 <p className="py-12 text-center text-sm text-red-500">
                     {t("cartError")}
@@ -72,9 +59,15 @@ export default function CartContent() {
                         courses={courses}
                         onRemove={handleRemoveCourse}
                         onMoveToWishlist={handleMoveToWishlist}
+                        onClearCart={handleClearCart}
+                        isClearing={isClearing}
                     />
 
-                    <CartSummary courses={courses} summary={cart?.summary} />
+                    <CartSummary
+                        courses={courses}
+                        summary={cart?.summary}
+                        coupon={cart?.coupon}
+                    />
                 </div>
             )}
         </section>

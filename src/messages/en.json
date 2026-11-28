@@ -1084,6 +1084,7 @@
     "relatedCourses": {
       "title": "Related Courses",
       "viewAll": "View All",
+      "viewLess": "View Less",
       "error": "Failed to load related courses.",
       "empty": "No related courses found."
     }

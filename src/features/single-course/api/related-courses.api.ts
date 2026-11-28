@@ -8,28 +8,35 @@ import type {
 export async function getRelatedCourses(
     slug: string
 ): Promise<RelatedCourseApi[]> {
-    const response = await fetch(
-        `${process.env.API}api/v1/courses/${encodeURIComponent(slug)}/related`,
-        {
-            method: "GET",
-            headers: {
-                Accept: "application/json",
-            },
-            cache: "no-store",
-        }
-    );
-
-    if (!response.ok) {
-        throw new Error(
-            `Failed to fetch related courses: ${response.status}`
+    try {
+        const response = await fetch(
+            `${process.env.API}api/v1/courses/${encodeURIComponent(slug)}/related`,
+            {
+                method: "GET",
+                headers: {
+                    Accept: "application/json",
+                },
+                cache: "no-store",
+            }
         );
+
+        if (!response.ok) {
+            console.error(
+                `Failed to fetch related courses: ${response.status}`
+            );
+            return [];
+        }
+
+        const result: RelatedCoursesApiResponse = await response.json();
+
+        if (!result.success || !Array.isArray(result.data)) {
+            console.error("Invalid related courses response.");
+            return [];
+        }
+
+        return result.data;
+    } catch (error) {
+        console.error("Failed to fetch related courses:", error);
+        return [];
     }
-
-    const result: RelatedCoursesApiResponse = await response.json();
-
-    if (!result.success || !Array.isArray(result.data)) {
-        throw new Error("Invalid related courses response.");
-    }
-
-    return result.data;
 }

@@ -1,11 +1,14 @@
 "use client";
 
-import Link from "next/link";
+
 import { useTranslations } from "next-intl";
 
 import CourseCard from "@/components/common/course-card";
 import useGetRelatedCourses from "../../hooks/use-get-related-courses";
 import { mapRelatedCourses } from "../../utils/related-courses.mapper";
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
+import { useState } from "react";
 
 interface RelatedCoursesProps {
     slug: string;
@@ -14,7 +17,10 @@ interface RelatedCoursesProps {
 export default function RelatedCourses({
     slug,
 }: RelatedCoursesProps) {
-    const t = useTranslations("courseDetails.relatedCourses");
+    const t = useTranslations("courseListing.relatedCourses");
+
+    //-==================  Control all courses are visible= ===================
+    const [showAll, setShowAll] = useState(false);
 
     const {
         data,
@@ -22,25 +28,38 @@ export default function RelatedCourses({
         isError,
     } = useGetRelatedCourses(slug);
 
-    const courses = data ? mapRelatedCourses(data).slice(0, 5) : [];
+    const courses = data ? mapRelatedCourses(data) : [];
+    //======================= Show only 5 courses initially ====================
+    const visibleCourses = showAll
+        ? courses
+        : courses.slice(0, 5);
 
     return (
-        <section className="space-y-6">
-            {/* Section Header */}
+        <section className="space-y-6  my-6 mx-auto  w-full max-w-320">
+            {/*================ Section Header============ */}
             <div className="flex items-center justify-between gap-4">
                 <h2 className="text-xl font-semibold text-gray-900">
                     {t("title")}
                 </h2>
 
-                <Link
-                    href="/course-list"
-                    className="text-sm font-medium text-primary hover:underline"
-                >
-                    {t("viewAll")}
-                </Link>
+                {courses.length > 5 && (
+                    <Button
+                        variant="primary-soft"
+                        onClick={() => setShowAll((prev) => !prev)}
+                        aria-expanded={showAll}
+                        className="text-sm font-medium text-orange-400"
+                    >
+                        {showAll ? t("viewLess") : t("viewAll")}
+
+                        <ArrowRight
+                            className={`transition-transform duration-300 ease-in-out ${showAll ? "rotate-180" : "rotate-0"
+                                }`}
+                        />
+                    </Button>
+                )}
             </div>
 
-            {/* Loading State */}
+            {/* ================ Loading State ========== */}
             {isLoading && (
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
                     {Array.from({ length: 5 }).map((_, index) => (
@@ -57,24 +76,24 @@ export default function RelatedCourses({
                 </div>
             )}
 
-            {/* Error State */}
+            {/*============ Error State============== */}
             {isError && (
                 <p className="text-sm text-red-500">
                     {t("error")}
                 </p>
             )}
 
-            {/* Empty State */}
+            {/* ============ Empty State============= */}
             {!isLoading && !isError && courses.length === 0 && (
                 <p className="text-sm text-gray-500">
                     {t("empty")}
                 </p>
             )}
 
-            {/* Related Courses */}
+            {/*============ Related Courses=========== */}
             {!isLoading && !isError && courses.length > 0 && (
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
-                    {courses.map((course) => (
+                    {visibleCourses.map((course) => (
                         <CourseCard
                             key={course.id}
                             course={course}

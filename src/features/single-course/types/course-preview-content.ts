@@ -1,5 +1,5 @@
 export interface CoursePreviewContent {
-    description: string[];
+    description: string;
 
     learningOutcomes: string[];
 

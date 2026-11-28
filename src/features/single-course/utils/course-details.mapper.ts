@@ -181,10 +181,7 @@ export function mapCoursePreviewContent(
     apiCourse: CourseDetailsApiData
 ): CoursePreviewContent {
     return {
-        description: apiCourse.description
-            .split(/\n\s*\n/)
-            .map((paragraph) => paragraph.trim())
-            .filter(Boolean),
+        description: apiCourse.description,
 
         learningOutcomes: apiCourse.outcomes.learn,
 

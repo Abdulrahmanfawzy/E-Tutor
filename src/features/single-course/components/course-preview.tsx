@@ -19,7 +19,7 @@ export function CoursePreview({
     }, [videoUrl])
 
     return (
-        <div className="relative aspect-video w-full overflow-hidden rounded-sm bg-muted">
+        <div className="relative -mt-8 aspect-video w-full overflow-hidden rounded-sm bg-muted">
             {isPlaying && videoUrl ? (
                 <iframe
                     src={videoUrl}

@@ -835,5 +835,70 @@
   "status": { "all": "All Courses", "inProgress": "In progress", "completed": "Completed" },
   "teacher": { "all": "All Teachers" },
   "card": { "watchLecture": "Watch Lecture", "completed": "Completed" }
+},
+"topbar": {
+  "greeting": "Good Morning",
+  "settings": "Settings",
+  "search": "Search ...."
+},
+"settings": {
+  "accountSettings": "Account Settings",
+  "fullName": "Full name",
+  "firstName": "First name",
+  "lastName": "Last name",
+  "username": "Username",
+  "phoneNumber": "Phone Number",
+  "phonePlaceholder": "Your Phone number...",
+  "title": "Title",
+  "titlePlaceholder": "Your title, profession or small biography",
+  "biography": "Biography",
+  "biographyPlaceholder": "Write a short biography...",
+  "uploadPhoto": "Upload Photo",
+  "imageHint": "Image size should be under 1MB and image ratio needs to be 1:1",
+  "saveChanges": "Save Changes",
+  "deleteAccount": "Delete Account"
+},
+"socialProfile": {
+  "title": "Social Profile",
+  "personalWebsite": "Personal Website",
+  "websitePlaceholder": "Personal website or portfolio url...",
+  "usernamePlaceholder": "Username",
+  "phonePlaceholder": "Phone number",
+  "linkedin": "LinkedIn",
+  "instagram": "Instagram",
+  "facebook": "Facebook",
+  "youtube": "Youtube",
+  "whatsapp": "Whatsapp",
+  "twitter": "Twitter"
+  ,"saveChanges": "Save Changes"
+},
+"changePassword": {
+  "title": "Change password",
+  "currentPassword": "Current Password",
+  "newPassword": "New Password",
+  "confirmPassword": "Confirm Password",
+  "passwordPlaceholder": "Password",
+  "confirmPlaceholder": "Confirm new password",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "errCurrent": "Enter your current password.",
+  "errNew": "Enter a new password.",
+  "errMismatch": "Passwords do not match.",
+  "success": "Password changed successfully.",
+  "saving": "Saving...",
+  "saveChanges": "Save Changes"
+},
+"notifications": {
+  "title": "Notifications",
+  "buyCourse": "I want to know who buy my course.",
+  "writeReview": "I want to know who write a review on my courses.",
+  "commentLecture": "I want to know who commented on my lecture.",
+  "downloadNotes": "I want to know who download my lecture notes.",
+  "replyComment": "I want to know who replied on my comment.",
+  "profileVisits": "I want to know daily how many people visited my profile.",
+  "downloadAttachment": "I want to know who download my lecture attach file.",
+  "saved": "Notification preferences saved.",
+  "saving": "Saving...",
+  "saveChanges": "Save Changes"
 }
 }

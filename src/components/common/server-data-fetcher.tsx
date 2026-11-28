@@ -6,19 +6,36 @@ interface ServerDataFetcherProps<T> {
   errorFallback?: (error: unknown) => ReactNode;
 }
 
+type FetchResult<T> =
+  | { success: true; payload: T }
+  | { success: false; error: unknown };
+
 export default async function ServerDataFetcher<T>({
   fetcherFn,
   children,
   errorFallback,
 }: ServerDataFetcherProps<T>) {
+  let result: FetchResult<T>;
+
   try {
-    const payload = await fetcherFn();
-    return <>{children(payload)}</>;
+    result = {
+      success: true,
+      payload: await fetcherFn(),
+    };
   } catch (error) {
+    result = {
+      success: false,
+      error,
+    };
+  }
+
+  if (!result.success) {
     if (errorFallback) {
-      return <>{errorFallback(error)}</>;
+      return <>{errorFallback(result.error)}</>;
     }
 
-    throw error;
+    throw result.error;
   }
+
+  return <>{children(result.payload)}</>;
 }

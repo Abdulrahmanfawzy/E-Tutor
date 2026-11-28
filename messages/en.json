@@ -959,18 +959,5 @@
     "internship": "Internship"
   }
 }
-},
-"jobDetails": {
-  "notFound": "Job not found",
-  "whoWeAre": "Who we are",
-  "requirements": "Requirements",
-  "benefits": "Benefits",
-  "salary": "Salary",
-  "jobNature": "Job Nature",
-  "jobType": "Job Type",
-  "location": "Location",
-  "vacancies": "Vacancies",
-  "deadline": "Application Deadline",
-  "applyNow": "Apply Now"
 }
 }

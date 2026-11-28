@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function JobDetailsPage({ params }: Props) {
   const { slug } = await params;
   const job = await getJobDetails(slug);
-  if (!job) notFound(); // after this line, TypeScript knows job is not null
+  if (!job) notFound(); 
 
   const t = await getTranslations("career.jobDetails");
   const tp = await getTranslations("career.positions");

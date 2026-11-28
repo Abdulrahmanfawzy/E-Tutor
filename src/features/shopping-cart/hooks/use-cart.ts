@@ -5,11 +5,24 @@ import { useSession } from "next-auth/react";
 
 import {
     addCourseToCartAction,
+    clearCartAction,
     getCartAction,
+    removeCourseFromCartAction,
 } from "../actions/cart.action";
 import type { CartData } from "../types/cart-api.types";
 
 export const cartQueryKey = ["cart"] as const;
+
+function useCartMutation<TVariables>(mutationFn: (variables: TVariables) => Promise<CartData>) {
+    const queryClient = useQueryClient();
+
+    return useMutation<CartData, Error, TVariables>({
+        mutationFn,
+        onSuccess: (cart) => {
+            queryClient.setQueryData(cartQueryKey, cart);
+        },
+    });
+}
 
 /** Keeps the authenticated user's cart cached on the client. */
 export function useCart() {
@@ -35,12 +48,19 @@ export function useCart() {
 
 /** Adds a course to the cart and immediately refreshes the cached cart. */
 export function useAddToCart() {
-    const queryClient = useQueryClient();
+    return useCartMutation<number>((courseId) =>
+        addCourseToCartAction(courseId),
+    );
+}
 
-    return useMutation<CartData, Error, number>({
-        mutationFn: (courseId) => addCourseToCartAction(courseId),
-        onSuccess: (cart) => {
-            queryClient.setQueryData(cartQueryKey, cart);
-        },
-    });
+/** Removes a course from the cart and updates the shared cache. */
+export function useRemoveFromCart() {
+    return useCartMutation<number>((courseId) =>
+        removeCourseFromCartAction(courseId),
+    );
+}
+
+/** Empties the cart and updates the shared cache. */
+export function useClearCart() {
+    return useCartMutation<void>(() => clearCartAction());
 }

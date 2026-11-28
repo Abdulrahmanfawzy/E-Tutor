@@ -1,6 +1,5 @@
 import "server-only";
 
-import { getAccessToken } from "@/features/auth/hooks/get-access-token";
 import type { CartApiResponse, CartData } from "../types/cart-api.types";
 
 interface CartErrorResponse {
@@ -41,7 +40,9 @@ async function parseResponse(response: Response): Promise<CartApiResponse & Cart
 /** Fetches the authenticated user's cart from the backend. */
 export async function getCart(): Promise<CartData> {
     // const accessToken = await getAccessToken();
+
     const accessToken = process.env.TOKEN;
+    // console.log('access token => ', accessToken1)
 
     if (!accessToken) {
         throw new Error("You must be signed in to view your cart.");
@@ -69,8 +70,9 @@ export async function getCart(): Promise<CartData> {
 
 /** Adds a published course to the authenticated user's cart. */
 export async function addCourseToCart(courseId: number): Promise<CartData> {
-    // const accessToken = await getAccessToken();
+    // const accessToken1 = await getAccessToken();
     const accessToken = process.env.TOKEN;
+
 
     if (!accessToken) {
         throw new Error("You must be signed in to add a course to your cart.");
@@ -100,6 +102,77 @@ export async function addCourseToCart(courseId: number): Promise<CartData> {
         throw new Error(
             getErrorMessage(result, "Failed to add the course to your cart."),
         );
+    }
+
+    return result.data;
+}
+
+/** Removes a course from the cart using its numeric course id. */
+export async function removeCourseFromCart(courseId: number): Promise<CartData> {
+    const accessToken = process.env.TOKEN;
+
+    if (!accessToken) {
+        throw new Error("You must be signed in to update your cart.");
+    }
+
+    let response: Response;
+
+    try {
+        response = await fetch(
+            `${process.env.API}api/v1/cart/${encodeURIComponent(String(courseId))}`,
+            {
+                method: "DELETE",
+                headers: {
+                    Accept: "application/json",
+                    Authorization: `Bearer ${accessToken}`,
+                },
+                cache: "no-store",
+            },
+        );
+    } catch (error) {
+        console.error("Failed to remove course from cart:", error);
+        throw new Error("Unable to reach the server. Please try again.");
+    }
+
+    const result = await parseResponse(response);
+
+    if (!response.ok || !result.success) {
+        throw new Error(
+            getErrorMessage(result, "Failed to remove the course from your cart."),
+        );
+    }
+
+    return result.data;
+}
+
+/** Empties the cart and drops the applied coupon. */
+export async function clearCart(): Promise<CartData> {
+    const accessToken = process.env.TOKEN;
+
+    if (!accessToken) {
+        throw new Error("You must be signed in to clear your cart.");
+    }
+
+    let response: Response;
+
+    try {
+        response = await fetch(`${process.env.API}api/v1/cart`, {
+            method: "DELETE",
+            headers: {
+                Accept: "application/json",
+                Authorization: `Bearer ${accessToken}`,
+            },
+            cache: "no-store",
+        });
+    } catch (error) {
+        console.error("Failed to clear cart:", error);
+        throw new Error("Unable to reach the server. Please try again.");
+    }
+
+    const result = await parseResponse(response);
+
+    if (!response.ok || !result.success) {
+        throw new Error(getErrorMessage(result, "Failed to clear your cart."));
     }
 
     return result.data;

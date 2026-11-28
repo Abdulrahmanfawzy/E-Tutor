@@ -67,7 +67,11 @@ export function CoursePurchaseCard({
     isCourseInCart,
   } = useCart();
   const { mutate: addToCart, isPending: isAddingToCart } = useAddToCart();
-  const isAlreadyInCart = course.inCart || isCourseInCart(course.id);
+  // Once the cart cache is ready it is the source of truth (also after removals).
+  const cartIsReady = isAuthenticated && !isAuthLoading && !isCartLoading;
+  const isAlreadyInCart = cartIsReady
+    ? isCourseInCart(course.id)
+    : course.inCart;
 
   const handleAddToCart = () => {
     if (isAlreadyInCart) {

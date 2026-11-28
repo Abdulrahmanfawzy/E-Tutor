@@ -3,12 +3,12 @@ import { Geist, Geist_Mono, Inter } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
-
-import LanguageSwitcher from "@/components/common/language-switcher";
 import { QueryProvider } from "@/components/providers/query-providers";
 import { routing } from "@/i18n/routing";
 
 import "../globals.css";
+import { Toaster } from "@/components/ui/sonner";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -46,7 +46,10 @@ export async function generateMetadata({
     notFound();
   }
 
-  const t = await getTranslations({ locale, namespace: "metadata" });
+  const t = await getTranslations({
+    locale,
+    namespace: "metadata",
+  });
 
   return {
     title: t("siteTitle"),
@@ -69,13 +72,13 @@ export default async function LocaleLayout({
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${inter.className} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>
           <QueryProvider>
-            <LanguageSwitcher />
             {children}
+            <Toaster richColors position="top-right" />
           </QueryProvider>
         </NextIntlClientProvider>
       </body>

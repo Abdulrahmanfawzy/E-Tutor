@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import type { GallerySection } from "@/app/[locale]/(website)/career/types";
 
 // Layout slots only (position/size)
@@ -13,20 +14,16 @@ const slots = [
 ];
 
 export default function Gallery({ data }: { data?: GallerySection }) {
+  const t = useTranslations("career.gallery");
   const images = data?.images ?? [];
 
   return (
     <div className="bg-white">
       <section className="container grid items-center gap-10 py-20 px-20 md:grid-cols-[1fr_2fr]">
         <div className="max-w-xs">
-          <p className="text-label-sm uppercase text-orange-400">{data?.title}</p>
-          <h2 className="mt-2 text-heading-6 text-gray-900">
-            We&apos;ve been here almost 17 years
-          </h2>
-          <p className="mt-4 text-sm text-gray-600">
-            Fusce lobortis leo augue, sit amet tristique nisi commodo in. Aliquam ac libero quis
-            tellus venenatis imperdiet. Sed sed lacus dui. Curabitur in urna ligula.
-          </p>
+          <p className="text-label-sm uppercase text-orange-400">{t("title")}</p>
+          <h2 className="mt-2 text-heading-6 text-gray-900">{t("heading")}</h2>
+          <p className="mt-4 text-sm text-gray-600">{t("body")}</p>
         </div>
 
         {images.length > 0 && (

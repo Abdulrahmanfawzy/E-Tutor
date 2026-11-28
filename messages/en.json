@@ -900,5 +900,77 @@
   "saved": "Notification preferences saved.",
   "saving": "Saving...",
   "saveChanges": "Save Changes"
+},
+"career": {
+  "title": "Career",
+  "breadcrumb": {
+    "home": "Home",
+    "career": "Career"
+  },
+  "hero": {
+  "title": "Join the most incredible & creative team.",
+  "body": "Proin gravida enim augue, dapibus ultrices eros feugiat et. Pellentesque bibendum orci felis, sit amet efficitur felis lacinia ac. Mauris gravida justo ac nunc consectetur.",
+  "cta": "View Open Positions",
+  "imageAlt": "Team member"
+},
+  "whyJoin": {
+  "title": "Why we always looking for Talented people",
+  "body": "Praesent eget eros aliquam, pulvinar ligula in, tincidunt felis.",
+  "items": {
+    "one": "Fusce eget lorem a nisi tristique imperdiet. Duis tincidunt ullamcorper.",
+    "two": "Duis fermentum vehicula metus non gravida. In ac lorem porttitor, cursus est et.",
+    "three": "Mauris tincidunt, est tincidunt cursus viverra, ex nunc ullamcorper nibh.",
+    "four": "Nam sit amet placerat lacus. In ac lorem porttitor, cursus est et."
+  },
+  "imageAlt": "Our team"
+},"perks": {
+      "title": "Our Perks & Benefits",
+      "items": {
+        "handshake": "Healthy Food & Snacks",
+        "airplane": "Vacation Fund",
+        "graduation-cap": "Personal Development",
+        "heartbeat": "Health Coverage",
+        "bus": "Commuter Benefits",
+        "users": "Family Flexibility",
+        "laptop": "Latest Equipment",
+        "trophy": "Performance Bonus"
+      }
+    },
+"gallery": {
+  "title": "Our Gallery",
+  "heading": "We've been here almost 17 years",
+  "body": "Fusce lobortis leo augue, sit amet tristique nisi commodo in. Aliquam ac libero quis tellus venenatis imperdiet. Sed sed lacus dui. Curabitur in urna ligula."
+},
+"partners": {
+      "title": "We Just keep growing with 6.3k Companies",
+      "body": "Nullam egestas tellus at enim ornare tristique. Class aptent taciti sociosqu ad litora torquent per conubia nostra."
+    },
+    "positions": {
+  "title": "Our all open positions",
+  "vacancies": "{count, plural, one {# Vacancy} other {# Vacancies}}",
+  "deadline": "Deadline",
+  "apply": "Apply Now",
+  "viewDetails": "View Details",
+  "types": {
+    "full-time": "Full Time",
+    "part-time": "Part Time",
+    "remote": "Remote",
+    "contract": "Contract",
+    "internship": "Internship"
+  }
+}
+},
+"jobDetails": {
+  "notFound": "Job not found",
+  "whoWeAre": "Who we are",
+  "requirements": "Requirements",
+  "benefits": "Benefits",
+  "salary": "Salary",
+  "jobNature": "Job Nature",
+  "jobType": "Job Type",
+  "location": "Location",
+  "vacancies": "Vacancies",
+  "deadline": "Application Deadline",
+  "applyNow": "Apply Now"
 }
 }

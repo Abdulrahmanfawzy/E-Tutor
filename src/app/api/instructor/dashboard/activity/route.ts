@@ -1,22 +1,21 @@
-import { NextRequest, NextResponse } from "next/server";
 import { getAccessToken } from "@/features/auth/hooks/get-access-token";
+import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(request: NextRequest) {
   try {
-    const filter = request.nextUrl.searchParams.get("filter") || "week";
-    const limit = request.nextUrl.searchParams.get("limit") || "4";
-
     const accessToken = await getAccessToken();
 
     if (!accessToken) {
-      return NextResponse.json(
-        { message: "Unauthorized" },
-        { status: 401 }
-      );
+      return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
 
+    const params = new URLSearchParams({
+      filter: request.nextUrl.searchParams.get("filter") || "week",
+      limit: request.nextUrl.searchParams.get("limit") || "4",
+    });
+
     const response = await fetch(
-      `${process.env.API}api/v1/instructor/dashboard/activity?filter=${filter}&limit=${limit}`,
+      `${process.env.API}api/v1/instructor/dashboard/activity?${params.toString()}`,
       {
         headers: {
           Accept: "application/json",
@@ -27,11 +26,9 @@ export async function GET(request: NextRequest) {
     );
 
     const data = await response.json();
-
     return NextResponse.json(data, { status: response.status });
   } catch (error) {
     console.error("Dashboard activity error:", error);
-
     return NextResponse.json(
       { message: "Failed to fetch dashboard activity" },
       { status: 500 }

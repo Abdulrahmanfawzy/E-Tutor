@@ -39,6 +39,6 @@ export async function getJobDetails(slug: string): Promise<Job | null> {
   const json: JobApiResponse = await res.json();
 
   if (!json.success) return null;
-console.log(json.data)
+
   return json.data;
 }

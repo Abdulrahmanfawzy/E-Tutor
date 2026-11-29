@@ -1,44 +1,49 @@
-import { Handshake, Plane, GraduationCap, HeartPulse, Bus, Users, Laptop, Trophy, Gift, type LucideIcon } from "lucide-react";
-import type { PerksSection } from "@/app/[locale]/(website)/career/types";
+import { useTranslations } from "next-intl";
+import {
+  HeartPulse,
+  GraduationCap,
+  Plane,
+  Handshake,
+  Trophy,
+  Laptop,
+  Users,
+  Bus,
+  type LucideIcon,
+} from "lucide-react";
 
-const iconMap: Record<string, LucideIcon> = {
-  handshake: Handshake,
-  airplane: Plane,
-  "graduation-cap": GraduationCap,
-  heartbeat: HeartPulse,
-  bus: Bus,
-  users: Users,
-  laptop: Laptop,
-  trophy: Trophy,
-};
+type Perk = { key: string; Icon: LucideIcon; bg: string; color: string };
 
-const palette = [
-  { bg: "bg-orange-50", color: "text-orange-400" },
-  { bg: "bg-purple-50", color: "text-purple-400" },
-  { bg: "bg-green-50", color: "text-green-400" },
-  { bg: "bg-amber-50", color: "text-amber-400" },
+// Order matches your design: row 1 then row 2
+const PERKS: Perk[] = [
+  { key: "heartbeat", Icon: HeartPulse, bg: "bg-orange-50", color: "text-orange-400" },
+  { key: "graduation-cap", Icon: GraduationCap, bg: "bg-green-50", color: "text-green-500" },
+  { key: "airplane", Icon: Plane, bg: "bg-indigo-50", color: "text-indigo-500" },
+  { key: "handshake", Icon: Handshake, bg: "bg-red-50", color: "text-red-400" },
+  { key: "trophy", Icon: Trophy, bg: "bg-orange-50", color: "text-orange-400" },
+  { key: "laptop", Icon: Laptop, bg: "bg-green-50", color: "text-green-500" },
+  { key: "users", Icon: Users, bg: "bg-indigo-50", color: "text-indigo-500" },
+  { key: "bus", Icon: Bus, bg: "bg-red-50", color: "text-red-400" },
 ];
 
-export default function PerksBenefits({ data }: { data?: PerksSection }) {
+export default function Perks() {
+  const t = useTranslations("career.perks");
+
   return (
-    <div className="bg-white">
-      <section className="container py-16 px-30">
-        <h2 className="text-center text-heading-6 text-gray-900">{data?.title}</h2>
+    <section className="bg-white">
+      <div className="container py-16 px-20">
+        <h2 className="text-center text-heading-6 text-gray-900">{t("title")}</h2>
+
         <div className="mt-10 grid grid-cols-2 gap-6 md:grid-cols-4">
-          {data?.items.map(({ title, icon }, i) => {
-            const Icon = iconMap[icon] ?? Gift;
-            const { bg, color } = palette[i % palette.length];
-            return (
-              <div key={title} className={`${bg} flex flex-col gap-6 p-6`}>
-                <span className={`flex h-12 w-12 items-center justify-center bg-white ${color}`}>
-                  <Icon size={22} />
-                </span>
-                <p className="text-sm font-medium text-gray-900">{title}</p>
-              </div>
-            );
-          })}
+          {PERKS.map(({ key, Icon, bg, color }) => (
+            <div key={key} className={`flex h-44 flex-col justify-between p-6 ${bg}`}>
+              <span className="flex h-14 w-14 items-center justify-center self-end bg-white">
+                <Icon size={24} className={color} />
+              </span>
+              <p className="text-sm font-medium text-gray-900">{t(`items.${key}`)}</p>
+            </div>
+          ))}
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }

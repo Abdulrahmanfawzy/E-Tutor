@@ -8,7 +8,7 @@ interface ReviewItemProps {
 }
 
 export function ReviewItem({ review }: ReviewItemProps) {
-  const { authorName, authorAvatarUrl, postedAt, rating, comment } = review;
+  const { authorName, authorAvatarUrl, postedAt, rating, comment, courseTitle } = review;
 
   return (
     <article className="flex gap-3 border-b border-slate-100 py-5 first:pt-0">
@@ -23,6 +23,7 @@ export function ReviewItem({ review }: ReviewItemProps) {
           <span aria-hidden className="size-1 rounded-full bg-slate-400" />
           <time className="text-slate-400">{postedAt}</time>
         </header>
+        {courseTitle && <p className="text-[11px] text-slate-500">Course: {courseTitle}</p>}
         <StarRating rating={rating} />
         <p className="text-xs leading-relaxed text-slate-600">{comment}</p>
       </div>

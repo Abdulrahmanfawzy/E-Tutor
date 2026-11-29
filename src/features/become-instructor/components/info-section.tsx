@@ -4,10 +4,12 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 import type { InfoSectionProps } from "../types/instructor.types";
+
 import { MoveRight } from "lucide-react";
 
+import { InstructorApplicationTrigger } from "./instructor-application-dialog";
+
 const sizeStyles = {
- 
   sm: "[--height-scale:0.5]",
   default: "[--height-scale:1]",
   lg: "[--height-scale:1.15]",
@@ -51,12 +53,20 @@ export function InfoSection({
             {title}
           </h2>
 
-          <p className="mb-8 text-gray-600 text-sm lg:text-[18px] ">{description}</p>
+          <p className="mb-8 text-gray-600 text-sm lg:text-[18px]">
+            {description}
+          </p>
 
           {/* Optional Button */}
           {button && (
             <div className="mt-4">
-              <Button {...button.props}>{button.label}</Button>
+              {button.action === "openInstructorApplication" ? (
+                <InstructorApplicationTrigger {...(button.props ?? {})}>
+                  {button.label}
+                </InstructorApplicationTrigger>
+              ) : (
+                <Button {...button.props}>{button.label}</Button>
+              )}
             </div>
           )}
 

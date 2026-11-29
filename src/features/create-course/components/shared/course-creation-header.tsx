@@ -3,11 +3,13 @@
 import { useTranslations } from "next-intl";
 
 import { courseSteps } from "./course-steps";
+import { useCourseCreation } from "../../context/course-creation-context";
 import { Link, usePathname } from "@/i18n/navigation";
 
 export default function CourseCreationHeader() {
   const pathname = usePathname();
   const t = useTranslations("createCourse");
+  const { courseId } = useCourseCreation();
 
   return (
     <header>
@@ -18,11 +20,15 @@ export default function CourseCreationHeader() {
         {courseSteps.map((step) => {
           const Icon = step.icon;
           const isActive = pathname === step.href;
+          const href =
+            courseId && step.id !== "basic-information"
+              ? `${step.href}?courseId=${courseId}`
+              : step.href;
 
           return (
             <Link
               key={step.id}
-              href={step.href}
+              href={href}
               aria-current={isActive ? "step" : undefined}
               className={`relative flex min-h-16 items-center justify-center gap-2 px-3 py-4 text-sm md:justify-start md:px-5 lg:px-8 ${
                 isActive ? "text-gray-900" : "text-gray-600"

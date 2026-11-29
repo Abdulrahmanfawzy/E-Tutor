@@ -17,15 +17,17 @@ export function InstructorHeader({ instructor }: InstructorHeaderProps) {
     <Card className="flex flex-col gap-6 rounded-sm border-orange-100 p-6 shadow-sm sm:flex-row sm:items-start sm:justify-between">
       <div className="flex items-center gap-4">
         <Avatar className="size-24 bg-gradient-to-br from-fuchsia-500 to-purple-600 sm:size-28">
-          <AvatarImage src={avatarUrl} alt={name} className="object-cover" />
-          <AvatarFallback>{name[0]}</AvatarFallback>
+          {avatarUrl && <AvatarImage src={avatarUrl} alt={name} className="object-cover" />}
+          <AvatarFallback>{name[0] ?? "I"}</AvatarFallback>
         </Avatar>
         <div className="space-y-1.5">
           <div className="flex items-center gap-2">
             <h1 className="text-xl font-semibold text-slate-900">{name}</h1>
-            <Badge variant="outline" className="border-orange-300 bg-orange-50 text-[10px] font-medium text-orange-500">
-              {badge}
-            </Badge>
+            {badge && (
+              <Badge variant="outline" className="border-orange-300 bg-orange-50 text-[10px] font-medium text-orange-500">
+                {badge}
+              </Badge>
+            )}
           </div>
           <p className="text-xs text-slate-500">{headline}</p>
           <InstructorStats
@@ -38,10 +40,12 @@ export function InstructorHeader({ instructor }: InstructorHeaderProps) {
       </div>
 
       <div className="flex flex-col gap-4 sm:items-end">
-        <a href={website} className="flex items-center gap-1.5 text-xs text-violet-600 hover:underline">
-          <Globe className="size-3.5" />
-          {website}
-        </a>
+        {website && (
+          <a href={website} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-xs text-violet-600 hover:underline">
+            <Globe className="size-3.5" />
+            {website}
+          </a>
+        )}
         <SocialLinks links={socials} />
       </div>
     </Card>

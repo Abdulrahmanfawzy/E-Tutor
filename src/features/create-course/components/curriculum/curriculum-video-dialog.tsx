@@ -1,18 +1,56 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+
 import { useTranslations } from "next-intl";
+
 import { Dialog } from "@base-ui/react/dialog";
+
 import { X } from "lucide-react";
 
 interface CurriculumVideoDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onUpload: (fileName: string) => void;
+
+  onUpload: (file: File, durationSeconds: number) => Promise<void>;
 }
 
 const MAX_FILE_SIZE = 4 * 1024 * 1024 * 1024;
 const MIN_VIDEO_HEIGHT = 720;
+
+interface VideoMetadata {
+  height: number;
+  duration: number;
+}
+
+function getVideoMetadata(file: File): Promise<VideoMetadata> {
+  return new Promise((resolve, reject) => {
+    const video = document.createElement("video");
+
+    const objectUrl = URL.createObjectURL(file);
+
+    video.preload = "metadata";
+
+    video.onloadedmetadata = () => {
+      const metadata = {
+        height: video.videoHeight,
+        duration: video.duration,
+      };
+
+      URL.revokeObjectURL(objectUrl);
+
+      resolve(metadata);
+    };
+
+    video.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+
+      reject(new Error("Unable to read video metadata."));
+    };
+
+    video.src = objectUrl;
+  });
+}
 
 export default function CurriculumVideoDialog({
   open,
@@ -20,16 +58,21 @@ export default function CurriculumVideoDialog({
   onUpload,
 }: CurriculumVideoDialogProps) {
   const t = useTranslations("createCourse");
+
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [isUploaded, setIsUploaded] = useState(false);
+
+  const [durationSeconds, setDurationSeconds] = useState<number | null>(null);
+
+  const [isUploading, setIsUploading] = useState(false);
+
   const [error, setError] = useState("");
 
   useEffect(() => {
     if (open) {
       setSelectedFile(null);
-      setIsUploaded(false);
+      setDurationSeconds(null);
       setError("");
 
       if (fileInputRef.current) {
@@ -37,29 +80,6 @@ export default function CurriculumVideoDialog({
       }
     }
   }, [open]);
-
-  const validateVideoResolution = (file: File): Promise<boolean> => {
-    return new Promise((resolve) => {
-      const video = document.createElement("video");
-      const objectUrl = URL.createObjectURL(file);
-
-      video.preload = "metadata";
-
-      video.onloadedmetadata = () => {
-        const isValid = video.videoHeight >= MIN_VIDEO_HEIGHT;
-
-        URL.revokeObjectURL(objectUrl);
-        resolve(isValid);
-      };
-
-      video.onerror = () => {
-        URL.revokeObjectURL(objectUrl);
-        resolve(false);
-      };
-
-      video.src = objectUrl;
-    });
-  };
 
   const handleFileChange = async (
     event: React.ChangeEvent<HTMLInputElement>,
@@ -70,36 +90,71 @@ export default function CurriculumVideoDialog({
 
     setError("");
     setSelectedFile(null);
-    setIsUploaded(false);
+    setDurationSeconds(null);
 
-    if (!file.type.startsWith("video/")) {
+    const validExtension = /\.(mp4|mov|webm)$/i.test(file.name);
+
+    if (!validExtension) {
       setError(t("videoDialog.errors.invalidVideo"));
       event.target.value = "";
       return;
     }
 
-    if (file.size >= MAX_FILE_SIZE) {
+    if (file.size > MAX_FILE_SIZE) {
       setError(t("videoDialog.errors.videoTooLarge"));
       event.target.value = "";
       return;
     }
 
-    const hasValidResolution = await validateVideoResolution(file);
+    try {
+      const metadata = await getVideoMetadata(file);
 
-    if (!hasValidResolution) {
-      setError(t("videoDialog.errors.lowResolution"));
+      if (metadata.height < MIN_VIDEO_HEIGHT) {
+        setError(t("videoDialog.errors.lowResolution"));
+        event.target.value = "";
+        return;
+      }
+
+      const duration = Math.floor(metadata.duration);
+
+      if (!Number.isFinite(duration) || duration < 1 || duration > 86400) {
+        setError("Invalid video duration.");
+        event.target.value = "";
+        return;
+      }
+
+      setSelectedFile(file);
+      setDurationSeconds(duration);
+    } catch (error) {
+      setError(
+        error instanceof Error ? error.message : "Unable to read video.",
+      );
+
       event.target.value = "";
+    }
+  };
+
+  const handleUpload = async () => {
+    if (!selectedFile || !durationSeconds || isUploading) {
       return;
     }
 
-    setSelectedFile(file);
-  };
+    try {
+      setIsUploading(true);
+      setError("");
 
-  const handleUpload = () => {
-    if (!selectedFile || isUploaded) return;
+      await onUpload(selectedFile, durationSeconds);
 
-    onUpload(selectedFile.name);
-    setIsUploaded(true);
+      onOpenChange(false);
+    } catch (uploadError) {
+      setError(
+        uploadError instanceof Error
+          ? uploadError.message
+          : "Video upload failed.",
+      );
+    } finally {
+      setIsUploading(false);
+    }
   };
 
   return (
@@ -109,10 +164,9 @@ export default function CurriculumVideoDialog({
 
         <Dialog.Popup
           aria-describedby="lecture-video-description"
-          className="fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] max-w-[648px] -translate-x-1/2 -translate-y-1/2 bg-white shadow-xl outline-none"
+          className="fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] max-w-162 -translate-x-1/2 -translate-y-1/2 bg-white shadow-xl outline-none"
         >
-          {/* Dialog Header */}
-          <div className="flex h-[54px] items-center justify-between border-b border-gray-100 px-[22px]">
+          <div className="flex h-13.5 items-center justify-between border-b border-gray-100 px-[22px]">
             <Dialog.Title className="text-sm font-semibold text-gray-900">
               {t("videoDialog.title")}
             </Dialog.Title>
@@ -127,9 +181,8 @@ export default function CurriculumVideoDialog({
             </button>
           </div>
 
-          {/* File Upload */}
-          <div className="px-[22px] pt-6">
-            <div className="flex h-[48px] w-full border border-gray-100">
+          <div className="px-5.5 pt-6">
+            <div className="flex h-12 w-full border border-gray-100">
               <div className="flex min-w-0 flex-1 items-center overflow-hidden px-4">
                 <span
                   className={`truncate text-sm ${
@@ -143,7 +196,7 @@ export default function CurriculumVideoDialog({
               <input
                 ref={fileInputRef}
                 type="file"
-                accept="video/*"
+                accept=".mp4,.mov,.webm"
                 className="hidden"
                 onChange={handleFileChange}
               />
@@ -151,22 +204,27 @@ export default function CurriculumVideoDialog({
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="flex h-full w-[133px] shrink-0 items-center justify-center bg-gray-100 px-3 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-200"
+                className="flex h-full w-33.25 shrink-0 items-center justify-center bg-gray-100 px-3 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-200"
               >
                 {t("videoDialog.uploadFile")}
               </button>
             </div>
 
-            {/* File Requirements */}
             <Dialog.Description
               id="lecture-video-description"
-              className="mt-[16px] text-xs leading-5 text-gray-600"
+              className="mt-4 text-xs leading-5 text-gray-600"
             >
               <span className="font-semibold text-gray-900">
                 {t("videoDialog.noteLabel")}
               </span>{" "}
               {t("videoDialog.note")}
             </Dialog.Description>
+
+            {durationSeconds !== null && (
+              <p className="mt-2 text-xs text-gray-500">
+                Duration: {durationSeconds} seconds
+              </p>
+            )}
 
             {error && (
               <p role="alert" className="mt-2 text-xs text-red-500">
@@ -175,23 +233,23 @@ export default function CurriculumVideoDialog({
             )}
           </div>
 
-          {/* Dialog Footer */}
-          <div className="flex items-center justify-between gap-3 px-[22px] pb-6 pt-6">
+          <div className="flex items-center justify-between gap-3 px-5.5 pb-6 pt-6">
             <button
               type="button"
+              disabled={isUploading}
               onClick={() => onOpenChange(false)}
-              className="flex h-[48px] min-w-[102px] items-center justify-center bg-gray-50 px-5 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-100"
+              className="flex h-12 min-w-25.5 items-center justify-center bg-gray-50 px-5 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-100 disabled:opacity-50"
             >
               {t("common.cancel")}
             </button>
 
             <button
               type="button"
-              disabled={!selectedFile || isUploaded}
+              disabled={!selectedFile || !durationSeconds || isUploading}
               onClick={handleUpload}
-              className="flex h-[48px] min-w-[153px] items-center justify-center bg-orange-500 px-5 text-sm font-semibold text-white transition-colors hover:bg-orange-600 disabled:cursor-not-allowed disabled:bg-orange-200 disabled:text-white"
+              className="flex h-12 min-w-38.25 items-center justify-center bg-orange-500 px-5 text-sm font-semibold text-white transition-colors hover:bg-orange-600 disabled:cursor-not-allowed disabled:bg-orange-200 disabled:text-white"
             >
-              {t("videoDialog.uploadVideo")}
+              {isUploading ? "Uploading..." : t("videoDialog.uploadVideo")}
             </button>
           </div>
         </Dialog.Popup>

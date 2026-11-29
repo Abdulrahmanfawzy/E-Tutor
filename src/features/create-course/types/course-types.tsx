@@ -13,13 +13,6 @@ export type RepeatedFieldName =
 
 export type SubmitAction = "save" | "preview" | "next";
 
-export interface Instructor {
-  id: string;
-  username: string;
-  roleKey: string;
-  avatar: string;
-}
-
 export type LectureUploadContentType = "Video" | "Attach File";
 
 export type LectureTextContentType =
@@ -36,8 +29,6 @@ export interface CurriculumLecture {
   title: string;
   contentType?: LectureUploadContentType;
   contentValue?: string;
-
-  // Independently saved text content.
   captions?: string;
   description?: string;
   lectureNotes?: string;

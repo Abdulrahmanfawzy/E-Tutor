@@ -1,24 +1,35 @@
-
+import { getAccessToken } from "@/features/auth/hooks/get-access-token";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(request: NextRequest) {
-  const period =
-    request.nextUrl.searchParams.get("period") || "year";
+  try {
+    const accessToken = await getAccessToken();
 
-  const response = await fetch(
-    `${process.env.API}api/v1/instructor/dashboard/rating?period=${period}`,
-    {
-      headers: {
-        Accept: "application/json",
-        Authorization: `Bearer ${process.env.TOKEN}`,
-      },
-      cache: "no-store",
+    if (!accessToken) {
+      return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
-  );
 
-  const data = await response.json();
+    const period = request.nextUrl.searchParams.get("period") || "year";
+    const params = new URLSearchParams({ period });
 
-  return NextResponse.json(data, {
-    status: response.status,
-  });
+    const response = await fetch(
+      `${process.env.API}api/v1/instructor/dashboard/rating?${params.toString()}`,
+      {
+        headers: {
+          Accept: "application/json",
+          Authorization: `Bearer ${accessToken}`,
+        },
+        cache: "no-store",
+      }
+    );
+
+    const data = await response.json();
+    return NextResponse.json(data, { status: response.status });
+  } catch (error) {
+    console.error("Dashboard rating error:", error);
+    return NextResponse.json(
+      { message: "Failed to fetch dashboard rating" },
+      { status: 500 }
+    );
+  }
 }

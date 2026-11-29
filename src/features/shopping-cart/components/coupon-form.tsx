@@ -1,20 +1,44 @@
 "use client";
 
 import { useState } from "react";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { useTranslations } from "next-intl";
+import { toast } from "sonner";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { useApplyCoupon } from "../hooks/use-cart";
+
+const MAX_CODE_LENGTH = 50;
 
 export default function CouponForm() {
-    const [coupon, setCoupon] = useState("");
+    const t = useTranslations("ShoppingCart");
+    const [code, setCode] = useState("");
+    const [error, setError] = useState<string | null>(null);
+    const { mutate: applyCoupon, isPending } = useApplyCoupon();
 
     const handleApplyCoupon = () => {
-        if (!coupon.trim()) return;
+        const trimmed = code.trim();
 
-        // Coupon API will be added later
-        console.log("Applying coupon:", coupon);
+        if (!trimmed || isPending) return;
+
+        if (trimmed.length > MAX_CODE_LENGTH) {
+            setError(t("couponTooLong"));
+            return;
+        }
+
+        setError(null);
+        applyCoupon(trimmed, {
+            onSuccess: () => {
+                toast.success(t("couponApplied"));
+                setCode("");
+            },
+            onError: (error) => {
+                setError(error.message);
+                toast.error(error.message);
+            },
+        });
     };
-    const t = useTranslations("ShoppingCart");
+
     return (
         <div className="space-y-3 border-t border-gray-100 pt-4">
             <p className="text-xs font-medium text-gray-900">
@@ -23,19 +47,26 @@ export default function CouponForm() {
 
             <div className="flex">
                 <Input
-                    value={coupon}
-                    onChange={(e) => setCoupon(e.target.value)}
+                    value={code}
+                    maxLength={MAX_CODE_LENGTH}
+                    onChange={(event) => {
+                        setCode(event.target.value);
+                        if (error) setError(null);
+                    }}
                     placeholder={t("couponPlaceholder")}
                     className="h-9 rounded-sm border-gray-200 text-xs"
                 />
 
                 <Button
                     onClick={handleApplyCoupon}
-                    className="h-9 rounded-sm text-white  bg-gray-900 px-4 text-xs hover:bg-gray-700"
+                    disabled={isPending || !code.trim()}
+                    className="h-9 rounded-sm text-white bg-gray-900 px-4 text-xs hover:bg-gray-700"
                 >
-                    {t("apply")}
+                    {isPending ? t("applying") : t("apply")}
                 </Button>
             </div>
+
+            {error && <p className="text-[10px] text-red-500">{error}</p>}
         </div>
     );
 }

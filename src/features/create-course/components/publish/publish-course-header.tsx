@@ -7,11 +7,13 @@ import { Button } from "@/components/ui/button";
 interface PublishCourseHeaderProps {
   onSave: () => void;
   onSaveAndPreview: () => void;
+  isSaving?: boolean;
 }
 
 export default function PublishCourseHeader({
   onSave,
   onSaveAndPreview,
+  isSaving = false,
 }: PublishCourseHeaderProps) {
   const t = useTranslations("createCourse");
 
@@ -27,6 +29,7 @@ export default function PublishCourseHeader({
           variant="primary-soft"
           className="h-12 min-w-21 rounded-none px-6"
           onClick={onSave}
+          disabled={isSaving}
         >
           {t("common.save")}
         </Button>
@@ -36,6 +39,7 @@ export default function PublishCourseHeader({
           variant="ghost"
           className="h-12 rounded-none px-5 text-orange-400 hover:bg-orange-50 hover:text-orange-500"
           onClick={onSaveAndPreview}
+          disabled={isSaving}
         >
           {t("common.saveAndPreview")}
         </Button>

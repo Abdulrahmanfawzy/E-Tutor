@@ -2,11 +2,7 @@
 
 import { createContext, useCallback, useContext, useMemo } from "react";
 import type { ReactNode } from "react";
-
-import {
-  advanceInformationInitialValues,
-  initialInstructorIds,
-} from "../data/course-options";
+import { advanceInformationInitialValues } from "../data/course-options";
 
 import {
   defaultCourseValues,
@@ -22,20 +18,30 @@ import { useSessionStorage } from "../hooks/use-session-storage";
 const STORAGE_KEY = "e-tutor:create-course:draft:v1";
 
 interface CourseCreationDraft {
+  courseId: number | null;
+
   basicInformation: CourseFormValues;
   advanceInformation: CourseAdvanceInformationFormValues;
+
   curriculum: CurriculumSection[] | null;
+
   publishInformation: PublishCourseFormValues;
-  selectedInstructorIds: string[];
 }
 
 interface CourseCreationContextValue extends CourseCreationDraft {
   isDraftHydrated: boolean;
+
+  setCourseId: (id: number) => void;
+
   setBasicInformation: (values: CourseFormValues) => void;
+
   setAdvanceInformation: (values: CourseAdvanceInformationFormValues) => void;
+
   setCurriculum: (sections: CurriculumSection[]) => void;
+
   setPublishInformation: (values: PublishCourseFormValues) => void;
-  setSelectedInstructorIds: (ids: string[]) => void;
+
+  clearDraft: () => void;
 }
 
 interface CourseCreationProviderProps {
@@ -43,21 +49,24 @@ interface CourseCreationProviderProps {
 }
 
 const createInitialDraft = (): CourseCreationDraft => ({
+  courseId: null,
+
   basicInformation: defaultCourseValues,
+
   advanceInformation: advanceInformationInitialValues,
+
   curriculum: null,
+
   publishInformation: {
     welcomeMessage: "",
     congratulationsMessage: "",
   },
-  selectedInstructorIds: initialInstructorIds,
 });
 
-// File objects are not JSON-serializable.
-// Persist the other fields and restore files as null.
 const serializeDraft = (draft: CourseCreationDraft): string =>
   JSON.stringify({
     ...draft,
+
     advanceInformation: {
       ...draft.advanceInformation,
       thumbnail: null,
@@ -66,12 +75,19 @@ const serializeDraft = (draft: CourseCreationDraft): string =>
   });
 
 const deserializeDraft = (storedValue: string): CourseCreationDraft => {
-  const parsed = JSON.parse(storedValue) as Partial<CourseCreationDraft>;
+  const parsed = JSON.parse(storedValue) as Partial<CourseCreationDraft> & {
+    selectedInstructorIds?: unknown;
+  };
+
+  delete parsed.selectedInstructorIds;
+
   const initialDraft = createInitialDraft();
 
   return {
     ...initialDraft,
     ...parsed,
+
+    courseId: parsed.courseId ?? null,
 
     basicInformation: {
       ...initialDraft.basicInformation,
@@ -89,9 +105,6 @@ const deserializeDraft = (storedValue: string): CourseCreationDraft => {
       ...initialDraft.publishInformation,
       ...parsed.publishInformation,
     },
-
-    selectedInstructorIds:
-      parsed.selectedInstructorIds ?? initialDraft.selectedInstructorIds,
 
     curriculum: parsed.curriculum ?? initialDraft.curriculum,
   };
@@ -115,6 +128,16 @@ export function CourseCreationProvider({
       serialize: serializeDraft,
       deserialize: deserializeDraft,
     },
+  );
+
+  const setCourseId = useCallback(
+    (id: number) => {
+      setDraft((current) => ({
+        ...current,
+        courseId: id,
+      }));
+    },
+    [setDraft],
   );
 
   const setBasicInformation = useCallback(
@@ -157,34 +180,33 @@ export function CourseCreationProvider({
     [setDraft],
   );
 
-  const setSelectedInstructorIds = useCallback(
-    (ids: string[]) => {
-      setDraft((current) => ({
-        ...current,
-        selectedInstructorIds: ids,
-      }));
-    },
-    [setDraft],
-  );
+  const clearDraft = useCallback(() => {
+    setDraft(createInitialDraft());
+  }, [setDraft]);
 
   const contextValue = useMemo(
     () => ({
       ...draft,
+
       isDraftHydrated,
+
+      setCourseId,
       setBasicInformation,
       setAdvanceInformation,
       setCurriculum,
       setPublishInformation,
-      setSelectedInstructorIds,
+
+      clearDraft,
     }),
     [
       draft,
       isDraftHydrated,
+      setCourseId,
       setBasicInformation,
       setAdvanceInformation,
       setCurriculum,
       setPublishInformation,
-      setSelectedInstructorIds,
+      clearDraft,
     ],
   );
 

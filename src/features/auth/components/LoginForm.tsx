@@ -5,6 +5,8 @@ import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 import { Controller, useForm } from "react-hook-form";
+import { Link } from "@/i18n/navigation";
+import { ROUTES } from "@/lib/Routes";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -13,6 +15,7 @@ import { Separator } from "@/components/ui/separator";
 import { RegisterField } from "@/features/auth/components/RegisterField";
 import { RegisterPasswordField } from "@/features/auth/components/RegisterPasswordField";
 import { SocialSignUpButtons } from "@/features/auth/components/SocialSignUpButtons";
+import { useLogin } from "@/features/auth/hooks/use-login";
 import {
   createLoginSchema,
   type LoginFormValues,
@@ -20,7 +23,9 @@ import {
 
 export function LoginForm() {
   const t = useTranslations("auth.login");
+  const navT = useTranslations("auth.nav");
   const validation = useTranslations("auth.validation");
+  const { login, isPending } = useLogin();
   const loginSchema = useMemo(
     () =>
       createLoginSchema({
@@ -48,7 +53,7 @@ export function LoginForm() {
   return (
     <form
       noValidate
-      onSubmit={handleSubmit((valu) => console.log(valu))}
+      onSubmit={handleSubmit(login)}
       className="w-full"
     >
       <div className="space-y-3">
@@ -92,7 +97,7 @@ export function LoginForm() {
       </div>
 
       <div className="mt-3 flex items-center justify-between gap-3">
-        <div className="min-w-0">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
           <Controller
             name="RememberMe"
             control={control}
@@ -123,12 +128,19 @@ export function LoginForm() {
               {errors.RememberMe.message}
             </p>
           ) : null}
+          <Link
+            href={ROUTES.forgotPassword}
+            className="text-[12px] text-gray-500 underline-offset-2 hover:text-gray-900 hover:underline"
+          >
+            {t("forgotPassword")}
+          </Link>
         </div>
         <Button
           type="submit"
+          disabled={isPending}
           className="h-7 shrink-0 gap-2 leading-2.5  text-white py-5 rounded-sm px-10 text-[10px] font-semibold"
         >
-          {t("submit")}
+          {isPending ? t("submitting") : t("submit")}
           <ArrowRight
             aria-hidden="true"
             className="size-3 rtl:rotate-180"
@@ -145,6 +157,16 @@ export function LoginForm() {
       </div>
 
       <SocialSignUpButtons action="signIn" />
+
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-sm">
+        <span className="text-gray-500">{navT("dontHaveAccount")}</span>
+        <Link
+          href={ROUTES.register}
+          className="inline-flex h-9 items-center justify-center rounded-sm bg-[#FFEEE8] px-5 font-semibold text-[#FF6636] transition-colors hover:bg-[#FF6636] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6636]/40"
+        >
+          {navT("createAccount")}
+        </Link>
+      </div>
     </form>
   );
 }

@@ -13,10 +13,9 @@ interface LectureTabsProps {
 }
 
 const triggerClass = cn(
-  "relative -mb-px h-auto flex-none rounded-none border-0 border-b-2 border-transparent bg-transparent px-6 py-4",
-  "text-sm font-normal text-slate-500 shadow-none transition-colors hover:text-slate-900",
-  "data-[state=active]:border-orange-500 data-[state=active]:bg-transparent data-[state=active]:text-slate-900 data-[state=active]:shadow-none",
-  "dark:data-[state=active]:border-orange-500 dark:data-[state=active]:bg-transparent",
+  "relative min-h-9 flex-none rounded-md border-0 bg-transparent px-3 py-2 text-xs font-medium text-slate-500 shadow-none transition-colors hover:bg-white/70 hover:text-slate-900 sm:min-h-10 sm:px-4 sm:text-sm",
+  "data-active:bg-white data-active:text-orange-600 data-active:shadow-sm",
+  "after:hidden",
 );
 
 export function LectureTabs({ details, comments }: LectureTabsProps) {
@@ -24,8 +23,11 @@ export function LectureTabs({ details, comments }: LectureTabsProps) {
   const attachments = <AttachmentsSection attachments={details.attachments} />;
 
   return (
-    <Tabs defaultValue="description" className="gap-8">
-      <TabsList className="h-auto w-full justify-start gap-2 rounded-none border-b border-slate-200 bg-transparent p-0">
+    <Tabs defaultValue="description" className="w-full min-w-0 gap-5 sm:gap-8">
+      <TabsList
+        style={{ height: "auto" }}
+        className="flex h-auto w-full flex-wrap items-center justify-start gap-1.5 rounded-lg border border-slate-200 bg-slate-50 p-1.5 sm:gap-2"
+      >
         <TabsTrigger value="description" className={triggerClass}>Description</TabsTrigger>
         <TabsTrigger value="notes" className={triggerClass}>Lectures Notes</TabsTrigger>
         <TabsTrigger value="attachments" className={triggerClass}>
@@ -37,14 +39,14 @@ export function LectureTabs({ details, comments }: LectureTabsProps) {
         <TabsTrigger value="comments" className={triggerClass}>Comments</TabsTrigger>
       </TabsList>
 
-      <TabsContent value="description" className="space-y-10">
+      <TabsContent value="description" className="min-h-0 min-w-0 space-y-8 sm:space-y-10">
         <DescriptionSection paragraphs={details.description} />
         {notes}
         {attachments}
       </TabsContent>
-      <TabsContent value="notes">{notes}</TabsContent>
-      <TabsContent value="attachments">{attachments}</TabsContent>
-      <TabsContent value="comments">
+      <TabsContent value="notes" className="min-h-0 min-w-0">{notes}</TabsContent>
+      <TabsContent value="attachments" className="min-h-0 min-w-0">{attachments}</TabsContent>
+      <TabsContent value="comments" className="min-h-0 min-w-0">
         {comments ?? <p className="py-10 text-center text-sm text-slate-500">No comments yet.</p>}
       </TabsContent>
     </Tabs>

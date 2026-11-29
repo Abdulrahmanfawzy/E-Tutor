@@ -1,37 +1,53 @@
-import { CourseContents } from "@/features/watch-course/components/course-constants";
-import { CommentsSection } from "@/features/watch-course/components/comments";
-import { LectureMetaBar } from "@/features/watch-course/components/Lecture-Meta";
-import { LectureTabs } from "@/features/watch-course/components/Lecture-tabs";
-import { PlayerTopBar } from "@/features/watch-course/components/player-top-bar";
-import { VideoPlayer } from "@/features/watch-course/components/video-player";
-import { comments, commentsTotal } from "@/features/watch-course/constants/Comments";
-import { courseOverview, playback, sections } from "@/features/watch-course/constants/course-player";
-import { lectureDetails } from "@/features/watch-course/constants/Lecture-details";
+import { Suspense } from "react";
+import { WatchCoursePageContent } from "@/features/watch-course/components/watch-course-page-content";
 
-export default function CoursePlayerPage() {
+type SearchParams = Promise<{
+  course_slug?: string | string[];
+  slug?: string | string[];
+  courseSlug?: string | string[];
+  lecture_id?: string | string[];
+  lectureId?: string | string[];
+}>;
+
+interface CoursePlayerPageProps {
+  params: Promise<{ locale: string }>;
+  searchParams: SearchParams;
+}
+
+function firstValue(value?: string | string[]): string | undefined {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+export default function CoursePlayerPage({
+  params,
+  searchParams,
+}: CoursePlayerPageProps) {
   return (
-    <main className="min-h-screen bg-white app-container">
-      <PlayerTopBar course={courseOverview} />
+    <Suspense
+      fallback={
+        <main className="app-container px-4 py-16 text-center text-sm text-slate-500">
+          Loading course...
+        </main>
+      }
+    >
+      <CoursePlayerRouteContent params={params} searchParams={searchParams} />
+    </Suspense>
+  );
+}
 
-      <div className="mx-auto grid gap-8 p-4 lg:grid-cols-[1fr_340px] lg:py-6">
-        <section className="min-w-0 space-y-4">
-          <VideoPlayer playback={playback} />
-          <h2 className="text-xl font-semibold text-slate-900">{playback.lectureTitle}</h2>
+async function CoursePlayerRouteContent({
+  params,
+  searchParams,
+}: CoursePlayerPageProps) {
+  const [{ locale }, query] = await Promise.all([params, searchParams]);
+  const courseSlug = firstValue(query.course_slug ?? query.courseSlug ?? query.slug);
+  const lectureId = firstValue(query.lecture_id ?? query.lectureId);
 
-          <LectureMetaBar
-            watchersCount={lectureDetails.watchersCount}
-            watcherAvatars={lectureDetails.watcherAvatars}
-            lastUpdated={lectureDetails.lastUpdated}
-            commentsCount={lectureDetails.commentsCount}
-          />
-          <LectureTabs
-            details={lectureDetails}
-            comments={<CommentsSection comments={comments} totalCount={commentsTotal} />}
-          />
-        </section>
-
-        <CourseContents sections={sections} completedPercent={courseOverview.completedPercent} />
-      </div>
-    </main>
+  return (
+    <WatchCoursePageContent
+      courseSlug={courseSlug}
+      lectureId={lectureId}
+      locale={locale}
+    />
   );
 }

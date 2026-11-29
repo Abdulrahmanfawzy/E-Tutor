@@ -13,8 +13,7 @@ const messages = {
 };
 
 export default getRequestConfig(async ({ locale }) => {
-  // `locale` can be provided explicitly by awaitable next-intl APIs.
-  // Otherwise, read the locale from the root `[locale]` route segment.
+  
   if (!locale) {
     const segmentLocale = await rootParams.locale();
 

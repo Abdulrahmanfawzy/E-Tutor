@@ -33,13 +33,23 @@ export async function proxy(request: NextRequest) {
     isPathUnder(localizedPath, "/instructor") ||
     isPathUnder(localizedPath, "/instructor-message");
   const isStudentRoute = isPathUnder(localizedPath, "/student");
+  const isLoginRoute = localizedPath === "/login";
 
-  if (!isAdminRoute && !isInstructorRoute && !isStudentRoute) {
+  if (!isLoginRoute && !isAdminRoute && !isInstructorRoute && !isStudentRoute) {
     return handleLocale(request);
   }
 
   const secret = process.env.NEXTAUTH_SECRET;
   const token = secret ? await getToken({ req: request, secret }) : null;
+
+  if (isLoginRoute) {
+    if (token) {
+      const { dashboardHref } = resolveAuthDestination(token);
+      return redirectTo(request, locale, dashboardHref);
+    }
+
+    return handleLocale(request);
+  }
 
   if (!token) {
     return redirectTo(request, locale, "/login");

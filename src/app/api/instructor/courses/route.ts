@@ -1,7 +1,13 @@
 import { InstructorCoursesResponse } from "@/features/instructor-courses/types/instructor-courses";
 import { NextRequest, NextResponse } from "next/server";
+import { getAccessToken } from "@/features/auth/hooks/get-access-token";
 
 export async function GET(request: NextRequest) {
+  const accessToken = await getAccessToken();
+  if (!accessToken) {
+    return NextResponse.json({ message: "You are not signed in." }, { status: 401 });
+  }
+
   const search = request.nextUrl.searchParams.get("search") || "";
   const page = request.nextUrl.searchParams.get("page") || "1";
   const per_page = request.nextUrl.searchParams.get("per_page") || "12";
@@ -20,7 +26,7 @@ export async function GET(request: NextRequest) {
     {
       headers: {
         Accept: "application/json",
-        Authorization: `Bearer ${process.env.TOKEN}`,
+        Authorization: `Bearer ${accessToken}`,
       },
       cache: "no-store",
     }

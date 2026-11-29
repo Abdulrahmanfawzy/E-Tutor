@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getAccessToken } from "@/features/auth/hooks/get-access-token";
 
 type Props = {
   params: Promise<{
@@ -10,6 +11,11 @@ export async function PATCH(
   request: NextRequest,
   { params }: Props
 ) {
+  const accessToken = await getAccessToken();
+  if (!accessToken) {
+    return NextResponse.json({ message: "You are not signed in." }, { status: 401 });
+  }
+
   const { id } = await params;
 
   const response = await fetch(
@@ -18,7 +24,7 @@ export async function PATCH(
       method: "PATCH",
       headers: {
         Accept: "application/json",
-        Authorization: `Bearer ${process.env.TOKEN}`,
+        Authorization: `Bearer ${accessToken}`,
       },
       cache: "no-store",
     }

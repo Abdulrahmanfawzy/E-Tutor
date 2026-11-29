@@ -1,29 +1,13 @@
   import { NextRequest, NextResponse } from "next/server";
-
-// export async function GET(request: NextRequest) {
-//   const unread = request.nextUrl.searchParams.get("unread");
-
-//   const query = unread ? `?unread=${unread}` : "";
-
-//   const response = await fetch(
-//     `${process.env.API}api/v1/notifications${query}`,
-//     {
-//       headers: {
-//         Accept: "application/json",
-//         Authorization: `Bearer ${process.env.TOKEN}`,
-//       },
-//       cache: "no-store",
-//     }
-//   );
-
-//   const data = await response.json();
-
-//   return NextResponse.json(data, { status: response.status });
-// }
-
+import { getAccessToken } from "@/features/auth/hooks/get-access-token";
 
 export async function GET(request: NextRequest) {
   try {
+    const accessToken = await getAccessToken();
+    if (!accessToken) {
+      return NextResponse.json({ message: "You are not signed in." }, { status: 401 });
+    }
+
     const unread = request.nextUrl.searchParams.get("unread");
     const query = unread ? `?unread=${unread}` : "";
 
@@ -32,7 +16,7 @@ export async function GET(request: NextRequest) {
       {
         headers: {
           Accept: "application/json",
-          Authorization: `Bearer ${process.env.TOKEN}`,
+          Authorization: `Bearer ${accessToken}`,
         },
         cache: "no-store",
       }

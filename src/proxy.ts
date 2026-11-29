@@ -33,8 +33,18 @@ export async function proxy(request: NextRequest) {
     isPathUnder(localizedPath, "/instructor") ||
     isPathUnder(localizedPath, "/instructor-message");
   const isStudentRoute = isPathUnder(localizedPath, "/student");
+  // Acquisition-only pages must not be reachable by guests via direct URL.
+  const isCheckoutRoute = isPathUnder(localizedPath, "/checkout");
+  const isGiftRoute = localizedPath.includes("/gift-course");
 
-  if (!isAdminRoute && !isInstructorRoute && !isStudentRoute) {
+  const requiresSignIn =
+    isAdminRoute ||
+    isInstructorRoute ||
+    isStudentRoute ||
+    isCheckoutRoute ||
+    isGiftRoute;
+
+  if (!requiresSignIn) {
     return handleLocale(request);
   }
 
@@ -53,6 +63,11 @@ export async function proxy(request: NextRequest) {
   }
 
   if (isInstructorRoute && !isInstructor && !isAdmin) {
+    return redirectTo(request, locale, homePath);
+  }
+
+  // Student-only areas (courses, wishlist, purchase history) exclude admins.
+  if (isStudentRoute && isAdmin) {
     return redirectTo(request, locale, homePath);
   }
 

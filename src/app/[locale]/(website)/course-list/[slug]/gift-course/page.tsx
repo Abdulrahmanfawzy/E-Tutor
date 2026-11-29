@@ -10,6 +10,9 @@ import { getTranslations } from "next-intl/server";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
 
+// The shared website header reads URL data, so this route must stay dynamic.
+export const instant = false;
+
 interface GiftCoursePageProps {
     params: Promise<{
         slug: string;
@@ -71,7 +74,7 @@ export default async function GiftCoursePage({
         <main className="min-h-screen bg-white">
             <GiftCourseHeader courseTitle={course.title} slug={slug} />
 
-            <section className="mx-auto w-full max-w-[1120px] px-4 py-6 sm:px-6 lg:px-8">
+            <section className="mx-auto w-full max-w-280 px-4 py-6 sm:px-6 lg:px-8">
                 <GiftCourseCheckout
                     courseId={course.id}
                     course={toCheckoutCourse(course)}

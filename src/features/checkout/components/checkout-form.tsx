@@ -9,7 +9,6 @@ import { useTranslations } from "next-intl";
 
 import { useCheckoutFlow } from "../hooks/use-checkout-flow";
 import type { CheckoutResult } from "../types/checkout.types";
-import CheckoutCourseRow from "./checkout-course-row";
 import CheckoutSkeleton from "./checkout-skeleton";
 import CheckoutSummaryCard from "./checkout-summary-card";
 import PaymentMethods from "./payment-methods";
@@ -42,6 +41,7 @@ export default function CheckoutForm({
         isError,
         error,
         refetch,
+        savedCards,
         couponInput,
         setCouponInput,
         appliedCoupon,
@@ -117,6 +117,7 @@ export default function CheckoutForm({
                     </div>
 
                     <Button
+                        type="button"
                         onClick={applyCoupon}
                         disabled={isFetching}
                         className="h-9 rounded-sm bg-gray-900 px-4 text-xs text-white hover:bg-gray-700"
@@ -163,7 +164,7 @@ export default function CheckoutForm({
             className={
                 compact
                     ? "space-y-4"
-                    : "grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px]"
+                    : "grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]"
             }
         >
             <div className="space-y-4">
@@ -173,98 +174,9 @@ export default function CheckoutForm({
                     </p>
                 )}
 
-                <div className="overflow-hidden rounded-sm border border-gray-100 bg-white">
-                    <h2 className="border-b border-gray-100 px-4 py-3 text-sm font-semibold text-gray-900">
-                        {t("courses")} ({data.summary.items_count})
-                    </h2>
-
-                    {data.courses.length === 0 ? (
-                        <p className="px-4 py-8 text-center text-xs text-gray-400">
-                            {t("emptyOrder")}
-                        </p>
-                    ) : (
-                        <div className={compact ? "max-h-64 overflow-y-auto" : undefined}>
-                            {data.courses.map((course) => (
-                                <CheckoutCourseRow
-                                    key={course.id}
-                                    course={course}
-                                />
-                            ))}
-                        </div>
-                    )}
-                </div>
-
-                <div className="space-y-3 rounded-sm border border-gray-100 bg-white p-4">
-                    <h2 className="text-sm font-semibold text-gray-900">
-                        {t("coupon")}
-                    </h2>
-
-                    <div className="flex flex-wrap gap-2">
-                        <div className="min-w-[160px] flex-1">
-                            <Input
-                                id={`${fieldId}-coupon`}
-                                value={couponInput}
-                                onChange={(event) =>
-                                    setCouponInput(event.target.value)
-                                }
-                                placeholder={t("couponPlaceholder")}
-                                aria-invalid={Boolean(errors.coupon)}
-                                aria-describedby={
-                                    errors.coupon
-                                        ? `${fieldId}-coupon-error`
-                                        : undefined
-                                }
-                                className="h-9 rounded-sm border-gray-200 text-xs"
-                            />
-
-                            {errors.coupon && (
-                                <p
-                                    id={`${fieldId}-coupon-error`}
-                                    className="mt-1 text-[11px] text-red-500"
-                                >
-                                    {t(errors.coupon)}
-                                </p>
-                            )}
-                        </div>
-
-                        <Button
-                            type="button"
-                            onClick={applyCoupon}
-                            disabled={
-                                isFetching ||
-                                couponInput.trim() === appliedCoupon
-                            }
-                            className="h-9 rounded-sm bg-gray-900 px-4 text-xs text-white hover:bg-gray-700"
-                        >
-                            {isFetching ? (
-                                <>
-                                    <Loader2
-                                        size={13}
-                                        className="animate-spin"
-                                    />
-                                    {t("applying")}
-                                </>
-                            ) : (
-                                t("apply")
-                            )}
-                        </Button>
-
-                        {appliedCoupon && (
-                            <Button
-                                type="button"
-                                variant="outline"
-                                onClick={clearCoupon}
-                                className="h-9 rounded-sm px-3 text-xs"
-                            >
-                                {t("clear")}
-                            </Button>
-                        )}
-                    </div>
-                </div>
-
                 {data.requires_payment && (
                     <PaymentMethods
-                        savedCards={data.saved_cards}
+                        savedCards={savedCards}
                         value={payment}
                         onChange={updatePayment}
                         errors={errors}
@@ -278,6 +190,14 @@ export default function CheckoutForm({
                     data={data}
                     isPaying={isPaying}
                     error={formError}
+                    couponInput={couponInput}
+                    appliedCoupon={appliedCoupon}
+                    couponError={errors.coupon}
+                    isFetchingCoupon={isFetching}
+                    idPrefix={fieldId}
+                    onCouponInputChange={setCouponInput}
+                    onApplyCoupon={applyCoupon}
+                    onClearCoupon={clearCoupon}
                 />
             </div>
         </form>

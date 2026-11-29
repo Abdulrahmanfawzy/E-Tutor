@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { cartQueryKey } from "@/features/shopping-cart/hooks/use-cart";
 import { useRolePermissions } from "@/lib/permissions/client";
+import { paymentMethodsQueryKey } from "./use-payment-methods";
 import {
     getCheckoutSummaryAction,
     payForCheckoutAction,
@@ -48,6 +49,7 @@ export function useCheckout(onPaid?: (result: CheckoutResult) => void) {
         onSuccess: (result) => {
             queryClient.invalidateQueries({ queryKey: cartQueryKey });
             queryClient.invalidateQueries({ queryKey: ["checkout-summary"] });
+            queryClient.invalidateQueries({ queryKey: paymentMethodsQueryKey });
             onPaid?.(result);
         },
     });

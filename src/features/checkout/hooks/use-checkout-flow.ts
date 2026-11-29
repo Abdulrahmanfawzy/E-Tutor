@@ -19,6 +19,7 @@ import {
     validatePayment,
 } from "../utils/checkout-validation";
 import { useCheckout, useCheckoutSummary } from "./use-checkout";
+import { usePaymentMethods } from "./use-payment-methods";
 
 interface UseCheckoutFlowInput extends CheckoutQuery {
     onSuccess?: (result: CheckoutResult) => void;
@@ -29,6 +30,8 @@ const initialPayment: PaymentSelection = {
     savedCardId: null,
     cardToken: "",
     holderName: "",
+    expiry: "",
+    cvc: "",
     rememberCard: false,
     paypalEmail: "",
 };
@@ -59,7 +62,15 @@ export function useCheckoutFlow({
     );
 
     const summary = useCheckoutSummary(params);
+    const paymentMethods = usePaymentMethods();
     const checkout = useCheckout(onSuccess);
+
+    // The dedicated endpoint is the source of truth; the summary's embedded
+    // cards are kept only as a fallback while it loads or if it is unavailable.
+    const savedCards =
+        paymentMethods.data && paymentMethods.data.length > 0
+            ? paymentMethods.data
+            : (summary.data?.saved_cards ?? []);
 
     const applyCoupon = () => {
         const code = couponInput.trim();
@@ -101,7 +112,7 @@ export function useCheckoutFlow({
         const code = couponInput.trim();
         const validation: CheckoutFieldErrors = {
             ...validateCouponCode(code),
-            ...validatePayment(payment, data.saved_cards, data.requires_payment),
+            ...validatePayment(payment, savedCards, data.requires_payment),
         };
 
         if (Object.keys(validation).length > 0) {
@@ -115,7 +126,12 @@ export function useCheckoutFlow({
         setFormError(null);
 
         checkout.mutate(
-            buildCheckoutPayload({ courseId, couponCode: code, payment, data }),
+            buildCheckoutPayload({
+                courseId,
+                couponCode: code,
+                payment,
+                data: { ...data, saved_cards: savedCards },
+            }),
             {
                 onError: (error) => {
                     setFormError(error.message);
@@ -130,10 +146,11 @@ export function useCheckoutFlow({
         role,
         isAdmin,
         ...summary,
+        savedCards,
         couponInput,
         setCouponInput,
         appliedCoupon,
-        payment: getEffectivePayment(payment, summary.data?.saved_cards ?? []),
+        payment: getEffectivePayment(payment, savedCards),
         errors,
         formError,
         isPaying: checkout.isPending,

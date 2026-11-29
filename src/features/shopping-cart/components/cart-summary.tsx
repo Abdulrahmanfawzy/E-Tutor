@@ -1,8 +1,12 @@
+"use client";
+
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useTranslations } from "next-intl";
 import { Loader2, X } from "lucide-react";
 import { toast } from "sonner";
 
+import CheckoutDrawer from "@/features/checkout/components/checkout-drawer";
 import { useRemoveCoupon } from "../hooks/use-cart";
 import type { CartApiCoupon, CartApiSummary } from "../types/cart-api.types";
 import { CartCourse } from "../types/cart.types";
@@ -35,6 +39,7 @@ export default function CartSummary({
 
     const formatPrice = (price: number) => `$${price.toFixed(2)} USD`;
     const t = useTranslations("ShoppingCart");
+    const [isCheckoutOpen, setCheckoutOpen] = useState(false);
     const { mutate: removeCoupon, isPending: isRemovingCoupon } =
         useRemoveCoupon();
 
@@ -108,11 +113,20 @@ export default function CartSummary({
             </div>
 
             {/* Checkout */}
-            <Button className="h-11 w-full rounded-sm bg-[#FF6636] text-sm text-white hover:bg-[#E85528]">
+            <Button
+                onClick={() => setCheckoutOpen(true)}
+                disabled={courses.length === 0}
+                className="h-11 w-full rounded-sm bg-[#FF6636] text-sm text-white hover:bg-[#E85528]"
+            >
                 {t("proceedToCheckout")}
             </Button>
 
             <CouponForm />
+
+            <CheckoutDrawer
+                open={isCheckoutOpen}
+                onOpenChange={setCheckoutOpen}
+            />
         </aside>
     );
 }

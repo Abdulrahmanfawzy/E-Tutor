@@ -98,6 +98,22 @@ export function CoursePurchaseCard({
     });
   };
 
+  const handleBuyNow = () => {
+    if (isAuthLoading || isCartLoading) return;
+
+    const courseId = Number(course.id);
+    if (!Number.isInteger(courseId) || courseId <= 0) return;
+
+    if (!isAuthenticated) {
+      addGuestCourse(courseId);
+      toast.success(t("savedToGuestCart"));
+      router.push("/login");
+      return;
+    }
+
+    router.push(`/checkout?course_id=${courseId}`);
+  };
+
   const handleCopyLink = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
@@ -195,6 +211,8 @@ export function CoursePurchaseCard({
         {/* Buy Now */}
         <Button
           variant="outline"
+          onClick={handleBuyNow}
+          disabled={isAuthLoading || isCartLoading}
           className="h-9 w-full rounded-sm border-0 bg-[#FFF0EB] text-xs font-medium text-[#FF6636] hover:bg-[#ffe4da]"
         >
           {t("buyNow")}

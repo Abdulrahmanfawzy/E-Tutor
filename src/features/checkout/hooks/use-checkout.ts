@@ -1,0 +1,50 @@
+"use client";
+
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useSession } from "next-auth/react";
+
+import { cartQueryKey } from "@/features/shopping-cart/hooks/use-cart";
+import {
+    getCheckoutSummaryAction,
+    payForCheckoutAction,
+} from "../actions/checkout.action";
+import type {
+    CheckoutPayload,
+    CheckoutQuery,
+    CheckoutResult,
+    CheckoutSummaryData,
+} from "../types/checkout.types";
+
+export const checkoutSummaryQueryKey = (params: CheckoutQuery) =>
+    [
+        "checkout-summary",
+        params.courseId ?? null,
+        params.couponCode ?? null,
+        params.gift ?? false,
+    ] as const;
+
+/** Loads the summary for the cart or a single "Buy Now" course. */
+export function useCheckoutSummary(params: CheckoutQuery) {
+    const { status } = useSession();
+
+    return useQuery<CheckoutSummaryData, Error>({
+        queryKey: checkoutSummaryQueryKey(params),
+        queryFn: () => getCheckoutSummaryAction(params),
+        enabled: status === "authenticated",
+        staleTime: 15_000,
+    });
+}
+
+/** Pays for the order and refreshes the cart cache afterwards. */
+export function useCheckout(onPaid?: (result: CheckoutResult) => void) {
+    const queryClient = useQueryClient();
+
+    return useMutation<CheckoutResult, Error, CheckoutPayload>({
+        mutationFn: payForCheckoutAction,
+        onSuccess: (result) => {
+            queryClient.invalidateQueries({ queryKey: cartQueryKey });
+            queryClient.removeQueries({ queryKey: ["checkout-summary"] });
+            onPaid?.(result);
+        },
+    });
+}

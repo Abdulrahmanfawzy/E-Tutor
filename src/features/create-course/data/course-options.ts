@@ -1,7 +1,6 @@
 import type {
   CourseAdvanceInformationFormValues,
   CurriculumSection,
-  Instructor,
 } from "../types/course-types";
 
 type CourseTranslator = (key: string) => string;
@@ -79,10 +78,27 @@ export const courseLevels = [
   { labelKey: "options.levels.all-levels", value: "all-levels" },
 ];
 
-export const durationUnits = [
-  { labelKey: "options.durationUnits.day", value: "day" },
-  { labelKey: "options.durationUnits.week", value: "week" },
-  { labelKey: "options.durationUnits.month", value: "month" },
+export const durationUnits: {
+  value: string;
+  labelKey?: string;
+  label?: string;
+}[] = [
+  {
+    value: "hour",
+    label: "Hour",
+  },
+  {
+    labelKey: "options.durationUnits.day",
+    value: "day",
+  },
+  {
+    labelKey: "options.durationUnits.week",
+    value: "week",
+  },
+  {
+    labelKey: "options.durationUnits.month",
+    value: "month",
+  },
 ];
 
 export const advanceInformationInitialValues: CourseAdvanceInformationFormValues =
@@ -90,39 +106,13 @@ export const advanceInformationInitialValues: CourseAdvanceInformationFormValues
     thumbnail: null,
     trailer: null,
     courseDescription: "",
+
     whatYouWillLearn: Array.from({ length: 4 }, () => ({ value: "" })),
+
     targetAudience: Array.from({ length: 4 }, () => ({ value: "" })),
+
     courseRequirements: Array.from({ length: 4 }, () => ({ value: "" })),
   };
-
-export const instructors: Instructor[] = [
-  {
-    id: "sarah",
-    username: "Sarah Johnson",
-    roleKey: "instructorRoles.uiUxDesigner",
-    avatar: "/images/student1.jpg",
-  },
-  {
-    id: "robert",
-    username: "Robert Fox",
-    roleKey: "instructorRoles.uiUxDesigner",
-    avatar: "/images/student2.jpg",
-  },
-  {
-    id: "jenny",
-    username: "Jenny Wilson",
-    roleKey: "instructorRoles.frontendDeveloper",
-    avatar: "/images/student3.jpg",
-  },
-  {
-    id: "marvin",
-    username: "Marvin McKinney",
-    roleKey: "instructorRoles.productDesigner",
-    avatar: "/images/student4.jpg",
-  },
-];
-
-export const initialInstructorIds = ["sarah", "robert"];
 
 export const getInitialCurriculum = (
   t: CourseTranslator,

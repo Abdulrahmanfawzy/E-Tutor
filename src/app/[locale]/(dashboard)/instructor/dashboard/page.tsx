@@ -11,11 +11,15 @@ import StatsCards from "@/features/instructor-dashboard/components/stats-card";
 export default async function Page() {
   const response = await getInstructorDashboard();
 
+  if (!response?.success || !response?.data?.tiles) {
+    throw new Error(response?.message || "Dashboard data is missing");
+  }
+
   return (
   <>
   <div className="flex flex-col gap-6">
-    <StatsCards tiles={response.data.tiles}/>
-    <ProfileBanner profileCompletion={response.data.profile_completion} />
+    <StatsCards tiles={response?.data?.tiles}/>
+    <ProfileBanner profileCompletion={response?.data?.profile_completion} />
      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
         <RecentActivities />
         <RevenueChart />

@@ -1,4 +1,5 @@
-{ "NotFound": {
+{ 
+  "NotFound": {
     "title": "Page not found",
     "description": "Sorry, the page you are looking for does not exist or may have been moved.",
     "homeButton": "Go to homepage"
@@ -8,7 +9,7 @@
     "description": "An unexpected error occurred. Please try again.",
     "errorId": "Error ID",
     "retryButton": "Try again"
-{
+  },
   "Permissions": {
     "adminCheckoutNotAllowed": "This account cannot use checkout.",
     "adminGiftNotAllowed": "This account cannot gift courses.",
@@ -885,7 +886,6 @@
     "applyCoupon": "Apply coupon code",
     "couponPlaceholder": "Coupon code",
     "apply": "Apply",
-    "applying": "Applying...",
     "navbar": {
       "browse": "Browse",
       "searchPlaceholder": "What do you want to learn...",

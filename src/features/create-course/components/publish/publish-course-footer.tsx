@@ -7,10 +7,12 @@ import { ChevronLeft } from "lucide-react";
 
 interface PublishCourseFooterProps {
   onPreviousStep: () => void;
+  isSubmitting?: boolean;
 }
 
 export default function PublishCourseFooter({
   onPreviousStep,
+  isSubmitting = false,
 }: PublishCourseFooterProps) {
   const t = useTranslations("createCourse");
 
@@ -28,7 +30,8 @@ export default function PublishCourseFooter({
 
       <Button
         type="submit"
-        className="h-14 justify-center rounded-none px-8 text-base sm:min-w-[223px]"
+        disabled={isSubmitting}
+        className="h-14 justify-center rounded-none px-8 text-base sm:min-w-55.75"
       >
         {t("publish.submitForReview")}
       </Button>

@@ -1,6 +1,11 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+    type QueryClient,
+    useMutation,
+    useQuery,
+    useQueryClient,
+} from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 
 import {
@@ -17,6 +22,11 @@ import { clearGuestCart } from "../utils/guest-cart";
 
 export const cartQueryKey = ["cart"] as const;
 
+/** Cart contents change what checkout can buy, so drop cached summaries too. */
+function invalidateCheckoutSummary(queryClient: QueryClient) {
+    return queryClient.invalidateQueries({ queryKey: ["checkout-summary"] });
+}
+
 function useCartMutation<TVariables, TData extends CartData = CartData>(
     mutationFn: (variables: TVariables) => Promise<TData>,
     onMutated?: (cart: TData) => void,
@@ -27,6 +37,7 @@ function useCartMutation<TVariables, TData extends CartData = CartData>(
         mutationFn,
         onSuccess: (cart) => {
             queryClient.setQueryData(cartQueryKey, cart);
+            invalidateCheckoutSummary(queryClient);
             onMutated?.(cart);
         },
     });
@@ -71,6 +82,7 @@ export function useRemoveFromCart() {
             // Let the row animate out before it unmounts from the cached cart.
             await new Promise((resolve) => setTimeout(resolve, 260));
             queryClient.setQueryData(cartQueryKey, cart);
+            invalidateCheckoutSummary(queryClient);
         },
     });
 }

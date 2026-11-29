@@ -32,6 +32,10 @@ export function useCheckoutSummary(params: CheckoutQuery) {
         queryFn: () => getCheckoutSummaryAction(params),
         enabled: status === "authenticated",
         staleTime: 15_000,
+        // A coupon change creates a new key; keep the current total visible
+        // while the new summary loads instead of replacing the whole form.
+        placeholderData: (_previousData, previousQuery) =>
+            previousQuery?.state.data,
     });
 }
 
@@ -43,7 +47,7 @@ export function useCheckout(onPaid?: (result: CheckoutResult) => void) {
         mutationFn: payForCheckoutAction,
         onSuccess: (result) => {
             queryClient.invalidateQueries({ queryKey: cartQueryKey });
-            queryClient.removeQueries({ queryKey: ["checkout-summary"] });
+            queryClient.invalidateQueries({ queryKey: ["checkout-summary"] });
             onPaid?.(result);
         },
     });

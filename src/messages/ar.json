@@ -1145,6 +1145,7 @@
     "taxes": "الضرائب ({percent}%)",
     "total": "الإجمالي",
     "apply": "تطبيق",
+    "applying": "جارٍ التطبيق...",
     "clear": "مسح",
     "paymentMethod": "طريقة الدفع",
     "savedCard": "بطاقة محفوظة",

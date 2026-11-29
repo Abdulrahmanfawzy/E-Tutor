@@ -4,6 +4,7 @@ import { useId } from "react";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { useCheckoutFlow } from "../hooks/use-checkout-flow";
@@ -35,6 +36,7 @@ export default function CheckoutForm({
         authStatus,
         data,
         isLoading,
+        isFetching,
         isError,
         error,
         refetch,
@@ -104,9 +106,17 @@ export default function CheckoutForm({
 
                     <Button
                         onClick={applyCoupon}
+                        disabled={isFetching}
                         className="h-9 rounded-sm bg-gray-900 px-4 text-xs text-white hover:bg-gray-700"
                     >
-                        {t("apply")}
+                        {isFetching ? (
+                            <>
+                                <Loader2 size={13} className="animate-spin" />
+                                {t("applying")}
+                            </>
+                        ) : (
+                            t("apply")
+                        )}
                     </Button>
 
                     {couponInput && (
@@ -186,7 +196,6 @@ export default function CheckoutForm({
                                     setCouponInput(event.target.value)
                                 }
                                 placeholder={t("couponPlaceholder")}
-                                disabled={isPaying}
                                 aria-invalid={Boolean(errors.coupon)}
                                 aria-describedby={
                                     errors.coupon
@@ -210,12 +219,22 @@ export default function CheckoutForm({
                             type="button"
                             onClick={applyCoupon}
                             disabled={
-                                isPaying ||
+                                isFetching ||
                                 couponInput.trim() === appliedCoupon
                             }
                             className="h-9 rounded-sm bg-gray-900 px-4 text-xs text-white hover:bg-gray-700"
                         >
-                            {t("apply")}
+                            {isFetching ? (
+                                <>
+                                    <Loader2
+                                        size={13}
+                                        className="animate-spin"
+                                    />
+                                    {t("applying")}
+                                </>
+                            ) : (
+                                t("apply")
+                            )}
                         </Button>
 
                         {appliedCoupon && (
@@ -223,7 +242,6 @@ export default function CheckoutForm({
                                 type="button"
                                 variant="outline"
                                 onClick={clearCoupon}
-                                disabled={isPaying}
                                 className="h-9 rounded-sm px-3 text-xs"
                             >
                                 {t("clear")}
@@ -238,7 +256,6 @@ export default function CheckoutForm({
                         value={payment}
                         onChange={updatePayment}
                         errors={errors}
-                        disabled={isPaying}
                         idPrefix={fieldId}
                     />
                 )}

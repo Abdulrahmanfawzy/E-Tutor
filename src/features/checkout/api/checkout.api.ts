@@ -1,5 +1,6 @@
 import "server-only";
 
+import { getAccessToken } from "@/features/auth/hooks/get-access-token";
 import type {
     CheckoutApiResponse,
     CheckoutPayload,
@@ -45,20 +46,16 @@ async function parseResponse<TData>(
     }
 }
 
-function getAccessToken(): string {
-    const accessToken = process.env.TOKEN;
+/** Loads the order summary for the cart or for a single "Buy Now" course. */
+export async function getCheckoutSummary(
+    params: CheckoutQuery,
+): Promise<CheckoutSummaryData> {
+    const accessToken = await getAccessToken();
 
     if (!accessToken) {
         throw new Error("You must be signed in to check out.");
     }
 
-    return accessToken;
-}
-
-/** Loads the order summary for the cart or for a single "Buy Now" course. */
-export async function getCheckoutSummary(
-    params: CheckoutQuery,
-): Promise<CheckoutSummaryData> {
     const query = new URLSearchParams();
 
     if (params.courseId) query.set("course_id", String(params.courseId));
@@ -77,7 +74,7 @@ export async function getCheckoutSummary(
             method: "GET",
             headers: {
                 Accept: "application/json",
-                Authorization: `Bearer ${getAccessToken()}`,
+                Authorization: `Bearer ${accessToken}`,
             },
             cache: "no-store",
         });
@@ -101,6 +98,12 @@ export async function getCheckoutSummary(
 export async function payForCheckout(
     payload: CheckoutPayload,
 ): Promise<CheckoutResult> {
+    const accessToken = await getAccessToken();
+
+    if (!accessToken) {
+        throw new Error("You must be signed in to check out.");
+    }
+
     let response: Response;
 
     try {
@@ -109,7 +112,7 @@ export async function payForCheckout(
             headers: {
                 Accept: "application/json",
                 "Content-Type": "application/json",
-                Authorization: `Bearer ${getAccessToken()}`,
+                Authorization: `Bearer ${accessToken}`,
             },
             body: JSON.stringify(payload),
             cache: "no-store",

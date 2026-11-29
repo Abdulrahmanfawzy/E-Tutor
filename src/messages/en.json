@@ -842,6 +842,7 @@
     "applyCoupon": "Apply coupon code",
     "couponPlaceholder": "Coupon code",
     "apply": "Apply",
+    "applying": "Applying...",
     "navbar": {
       "browse": "Browse",
       "searchPlaceholder": "What do you want to learn...",

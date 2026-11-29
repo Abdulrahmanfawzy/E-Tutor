@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useTransition } from "react";
 import { Course } from "../types/course";
 import faceIcon from "@/assets/images/facebook.svg"
 import twiterIcon from "@/assets/images/twitter.svg"
@@ -71,7 +71,7 @@ export function CoursePurchaseCard({
     isCourseInCart,
   } = useCart();
   const { mutate: addToCart, isPending: isAddingToCart } = useAddToCart();
-  const [isBuyingNow, setIsBuyingNow] = useState(false);
+  const [isBuyingNow, startBuyNowNavigation] = useTransition();
 
   // The API marks courses the viewer already owns; never offer to buy them again.
   const isPurchased = Boolean(course.isEnrolled);
@@ -114,16 +114,19 @@ export function CoursePurchaseCard({
     const courseId = Number(course.id);
     if (!Number.isInteger(courseId) || courseId <= 0) return;
 
-    setIsBuyingNow(true);
+    startBuyNowNavigation(() => {
+      if (!isAuthenticated) {
+        addGuestCourse(courseId);
+        toast.success(t("savedToGuestCart"));
+        router.push("/login");
+        return;
+      }
 
-    if (!isAuthenticated) {
-      addGuestCourse(courseId);
-      toast.success(t("savedToGuestCart"));
-      router.push("/login");
-      return;
-    }
-
-    router.push(`/checkout?course_id=${courseId}`);
+      router.push({
+        pathname: "/checkout",
+        query: { course_id: courseId },
+      });
+    });
   };
 
   const handleCopyLink = async () => {

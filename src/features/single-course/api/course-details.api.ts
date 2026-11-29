@@ -2,6 +2,7 @@
 import "server-only";
 
 import { cache } from "react";
+import { getAccessToken } from "@/features/auth/hooks/get-access-token";
 import { CourseDetailsApiData, CourseDetailsApiResponse } from "../types/course-details.types";
 
 
@@ -9,13 +10,21 @@ import { CourseDetailsApiData, CourseDetailsApiResponse } from "../types/course-
 export const getCourseBySlug = cache(
     async (slug: string): Promise<CourseDetailsApiData | null> => {
         try {
+            // Send the viewer token so `viewer.is_enrolled` is accurate.
+            const accessToken = await getAccessToken();
+            const headers: Record<string, string> = {
+                Accept: "application/json",
+            };
+
+            if (accessToken) {
+                headers.Authorization = `Bearer ${accessToken}`;
+            }
+
             const response = await fetch(
                 `${process.env.API}api/v1/courses/${encodeURIComponent(slug)}`,
                 {
                     method: "GET",
-                    headers: {
-                        Accept: "application/json",
-                    },
+                    headers,
                     cache: "no-store",
                 }
             );

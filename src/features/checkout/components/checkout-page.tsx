@@ -22,20 +22,21 @@ export default function CheckoutPage({
 
     return (
         <main className="min-h-screen bg-white">
-            <div className="flex flex-col items-center gap-3 bg-gray-50 py-8">
-                <h1 className="text-center text-2xl font-semibold text-gray-900">
+            <div className="flex flex-col items-center gap-2 bg-gray-50 py-6">
+                <h1 className="text-center text-xl font-semibold text-gray-900">
                     {t("pageTitle")}
                 </h1>
 
                 <CourseBreadcrumb
                     items={[
                         { label: t("home"), href: "/" },
+                        { label: t("shoppingCart"), href: "/cart" },
                         { label: t("pageTitle") },
                     ]}
                 />
             </div>
 
-            <section className="mx-auto w-full max-w-[1180px] px-4 py-8">
+            <section className="mx-auto w-full max-w-[1120px] px-4 py-6 sm:px-6 lg:px-8">
                 <CheckoutForm
                     courseId={courseId}
                     couponCode={couponCode}

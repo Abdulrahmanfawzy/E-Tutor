@@ -28,9 +28,26 @@ export async function PATCH(
       },
       cache: "no-store",
     }
-  );
 
-  const data = await response.json();
+    const response = await fetch(
+      `${process.env.API}api/v1/notifications/${id}/read`,
+      {
+        method: "PATCH",
+        headers: {
+          Accept: "application/json",
+          Authorization: `Bearer ${accessToken}`,
+        },
+        cache: "no-store",
+      }
+    );
+
+    const data = await response.json();
+
+    return NextResponse.json(data, {
+      status: response.status,
+    });
+  } catch (error) {
+    console.error("Mark notification as read error:", error);
 
   return NextResponse.json(data, { status: response.status });
 }

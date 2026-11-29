@@ -6,15 +6,20 @@ import { InstructorTabContent } from "./instructor/instructor-tab-content";
 import { OverviewTabContent } from "./overview/overview-tab-content";
 import { ReviewsTabContent } from "./review/review-tab-content";
 import { Tabs } from "@/components/common/tabs";
+import { CoursePreviewContent } from "@/features/single-course/types/course-preview-content";
+import { CourseInstructor } from "@/features/single-course/types/instructor";
 
 interface CourseTabsContentProps {
-
+  slug: string;
   curriculum: Curriculum;
+  onPreviewClick: (videoUrl: string) => void;
+  previewContent: CoursePreviewContent;
+  instructors: CourseInstructor[];
 
 }
 
 export function CourseTabsContent({
-  curriculum
+  slug, curriculum, onPreviewClick, previewContent, instructors
 }: CourseTabsContentProps) {
   const t = useTranslations("courseDetails.tabs");
   const tabs = [
@@ -22,7 +27,7 @@ export function CourseTabsContent({
       id: "overview",
       label: t("overview"),
       content: (
-        <OverviewTabContent />
+        <OverviewTabContent content={previewContent} />
       ),
     },
 
@@ -30,7 +35,7 @@ export function CourseTabsContent({
       id: "curriculum",
       label: t("curriculum"),
       content: (
-        <CurriculumTabContent curriculum={curriculum} />
+        <CurriculumTabContent curriculum={curriculum} onPreviewClick={onPreviewClick} />
       ),
     },
 
@@ -38,7 +43,7 @@ export function CourseTabsContent({
       id: "instructor",
       label: t("instructor"),
       content: (
-        <InstructorTabContent />
+        <InstructorTabContent instructors={instructors} />
       ),
     },
 
@@ -46,7 +51,7 @@ export function CourseTabsContent({
       id: "reviews",
       label: t("reviews"),
       content: (
-        <ReviewsTabContent />
+        <ReviewsTabContent slug={slug} />
       ),
     },
   ];

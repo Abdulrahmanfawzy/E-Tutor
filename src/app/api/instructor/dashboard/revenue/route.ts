@@ -17,9 +17,25 @@ export async function GET(request: NextRequest) {
         Authorization: `Bearer ${accessToken}`,
       },
     }
-  );
 
-  const data = await response.json();
+    const response = await fetch(
+      `${process.env.API}api/v1/instructor/dashboard/revenue?period=${period}`,
+      {
+        headers: {
+          Accept: "application/json",
+          Authorization: `Bearer ${accessToken}`,
+        },
+        cache: "no-store",
+      }
+    );
+
+    const data = await response.json();
+
+    return NextResponse.json(data, {
+      status: response.status,
+    });
+  } catch (error) {
+    console.error("Dashboard revenue error:", error);
 
   return NextResponse.json(data, { status: response.status });
 }

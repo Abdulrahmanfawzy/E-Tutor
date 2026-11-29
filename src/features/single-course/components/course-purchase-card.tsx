@@ -67,7 +67,7 @@ export function CoursePurchaseCard({
   };
 
   return (
-    <div className="w-full rounded-sm overflow-hidden border border-slate-100 bg-white shadow-[0_6px_16px_0_rgba(0,0,0,0.08)] 
+    <div className="app-container w-full rounded-sm overflow-hidden border border-slate-100 bg-white shadow-[0_6px_16px_0_rgba(0,0,0,0.08)] 
 ">
 
       {/* ================= Price ================= */}

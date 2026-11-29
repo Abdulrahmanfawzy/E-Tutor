@@ -1,20 +1,24 @@
-import { instructorsMock } from "@/features/single-course/data/instructors-mock";
-import { Course } from "@/features/single-course/types/course";
 import { useLocale, useTranslations } from "next-intl";
 import { InstructorCard } from "./instructor-card";
+import { CourseInstructor } from "@/features/single-course/types/instructor";
+import { InstructorSkeleton } from "./instructor-skeleton";
 
 
 interface InstructorTabProps {
-
+  instructors: CourseInstructor[];
 }
 
-export function InstructorTabContent({ }: InstructorTabProps) {
+export function InstructorTabContent({ instructors }: InstructorTabProps) {
   const locale = useLocale();
   const t = useTranslations("courseDetails.instructor");
 
-  const instructors = instructorsMock[locale === "ar" ? "ar" : "en"];
 
   const isRTL = locale === "ar";
+  // Loading state
+  if (instructors === undefined) {
+    return <InstructorSkeleton />;
+  }
+
   return (
     <section className="space-y-4" dir={isRTL ? "rtl" : "ltr"}>
       <h2 className="text-lg font-semibold text-slate-900">

@@ -5,7 +5,7 @@ import { SectionHeading } from "./section-heading";
 
 export function AttachmentsSection({ attachments }: { attachments: Attachment[] }) {
   return (
-    <section className="max-w-[600px] space-y-5">
+    <section className="w-full min-w-0 space-y-4 sm:max-w-[600px] sm:space-y-5">
       <SectionHeading title="Attach Files" count={attachments.length} />
       <ul className="space-y-3">
         {attachments.map((file) => (

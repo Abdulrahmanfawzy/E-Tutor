@@ -5,6 +5,6 @@ export interface Comment {
   postedAt: string;
   content: string;
   isAdmin?: boolean;
-  isReplying?: boolean;
+  canDelete?: boolean;
   replies?: Comment[];
 }

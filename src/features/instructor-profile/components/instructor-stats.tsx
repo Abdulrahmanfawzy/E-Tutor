@@ -13,7 +13,7 @@ export function InstructorStats({ rating, reviewsCount, studentsCount, coursesCo
     <dl className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
       <div className="flex items-center gap-1">
         <Star className="size-3.5 fill-amber-400 text-amber-400" />
-        <dd className="font-semibold text-slate-900">{rating}</dd>
+        <dd className="font-semibold text-slate-900">{rating.toFixed(1)}</dd>
         <dt className="text-slate-400">({formatNumber(reviewsCount)} review)</dt>
       </div>
       <div className="flex items-center gap-1">

@@ -3,20 +3,28 @@ import { Button } from "@/components/ui/button";
 import type { SocialLink, SocialPlatform } from "../types/instructor-types";
 import Link from "next/link";
 import Image from "next/image";
+import Linkedin, { ArrowBigDown } from "lucide-react";
+import youtube from "@/assets/images(1)/icons/youtubeicon.svg"
+import Facebook from "@/assets/images(1)/icons/Facebook.svg"
+import twitter from "@/assets/images(1)/icons/twitter.svg"
+import instagram from "@/assets/images(1)/icons/instagram.svg"
+import whatsapp from "@/assets/images(1)/icons/whatsapp.svg"
+import linkedin from "@/assets/images(1)/icons/linkedin.svg"
 
-const ICONS: Record<SocialPlatform, string> = {
-  facebook: "/images/icons/Facebook.svg",
-  twitter: "/images/icons/twitter.svg",
-  instagram: "/images/icons/instagram.svg",
-  youtube: "/images/icons/youtubeicon.svg",
-  whatsapp: "/images/icons/whatsapp.svg",
+const ICONS: Partial<Record<SocialPlatform, string>> = {
+  facebook: Facebook,
+  youtube: youtube,
+  twitter: twitter,
+  instagram: instagram,
+  whatsapp: whatsapp,
+  linkedin: linkedin,
 };
 
 export function SocialLinks({ links }: SocialLinksProps) {
   return (
     <ul className="flex gap-2">
       {links.map(({ platform, href }) => {
-        const Icon = ICONS[platform];
+        const iconSrc = ICONS[platform];
         return (
           <li key={platform}>
             <Button
@@ -27,9 +35,15 @@ export function SocialLinks({ links }: SocialLinksProps) {
               <Link
                 href={href}
                 aria-label={platform}
+                target="_blank"
+                rel="noreferrer"
                 className="inline-flex size-8 items-center justify-center rounded-sm bg-slate-100 text-slate-600 hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
               >
-                <Image src={Icon} alt="" width={14} height={14} />
+                {iconSrc ? (
+                  <Image src={iconSrc} alt="" width={14} height={14} />
+                ) : (
+                  <ArrowBigDown aria-hidden className="size-4" />
+                )}
               </Link>
             </Button>
           </li>

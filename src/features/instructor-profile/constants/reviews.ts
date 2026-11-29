@@ -1,4 +1,4 @@
-import type { RatingFilterOption, Review } from "@/types/review";
+import type { RatingFilterOption, Review } from "../types/review";
 
 const avatar = (id: string) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=96&h=96&q=70`;

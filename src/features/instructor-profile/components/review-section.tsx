@@ -18,19 +18,25 @@ export function ReviewsSection({ reviews, filterOptions }: ReviewsSectionProps) 
       </div>
 
       <div>
-        {reviews.map((review) => (
-          <ReviewItem key={review.id} review={review} />
-        ))}
+        {reviews.length > 0 ? (
+          reviews.map((review) => <ReviewItem key={review.id} review={review} />)
+        ) : (
+          <p className="py-10 text-center text-sm text-slate-500">
+            No reviews to show yet.
+          </p>
+        )}
       </div>
 
-      <Button
-        type="button"
-        variant="secondary"
-        className="rounded-sm bg-orange-50 px-8 text-xs font-medium text-orange-500 hover:bg-orange-100"
-      >
-        Load More
-        <Loader className="size-3.5" />
-      </Button>
+      {reviews.length > 0 && (
+        <Button
+          type="button"
+          variant="secondary"
+          className="rounded-sm bg-orange-50 px-8 text-xs font-medium text-orange-500 hover:bg-orange-100"
+        >
+          Load More
+          <Loader className="size-3.5" />
+        </Button>
+      )}
     </section>
   );
 }

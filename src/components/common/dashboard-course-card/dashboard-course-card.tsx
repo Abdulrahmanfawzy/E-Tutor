@@ -10,6 +10,9 @@ export interface DashboardCourse {
     image: string;
     progress: number;
     currentLecture?: string;
+    lectureId?: number;
+    completed?: boolean;
+    href?: string;
 }
 
 interface DashboardCourseCardProps {
@@ -20,10 +23,10 @@ export default function DashboardCourseCard({
     course,
 }: DashboardCourseCardProps) {
      const t = useTranslations("studentCourses.card");
-     const isCompleted = course.progress >= 100;
+
     return (
         <Link
-            href={`/courses/${course.id}`}
+            href={course.href ?? `/courses/${course.id}`}
             className="block h-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6636]"
         >
             <Card className="group flex h-full flex-col gap-0 overflow-hidden rounded-sm border border-gray-100 p-0 transition-shadow hover:shadow-md">
@@ -58,7 +61,11 @@ export default function DashboardCourseCard({
 
                         {course.progress > 0 && (
                             <span className="shrink-0 text-[10px] font-medium text-green-600">
-                                {course.progress}% Completed
+                                {course.completed
+                                    ? t("completed")
+                                    : t("percentCompleted", {
+                                          percent: course.progress,
+                                      })}
                             </span>
                         )}
                     </div>

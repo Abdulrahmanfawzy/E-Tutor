@@ -1,4 +1,4 @@
-{ 
+{
   "NotFound": {
     "title": "Page not found",
     "description": "Sorry, the page you are looking for does not exist or may have been moved.",
@@ -13,7 +13,8 @@
   "Permissions": {
     "adminCheckoutNotAllowed": "This account cannot use checkout.",
     "adminGiftNotAllowed": "This account cannot gift courses.",
-    "adminWishlistNotAllowed": "This account cannot use the wishlist."
+    "adminWishlistNotAllowed": "This account cannot use the wishlist.",
+    "adminStudentAreaNotAllowed": "This account cannot use the student area."
   },
   "common": {
     "appName": "E-Tutor",
@@ -975,7 +976,22 @@
     },
     "card": {
       "watchLecture": "Watch Lecture",
-      "completed": "Completed"
+      "completed": "Completed",
+      "percentCompleted": "{percent}% Completed"
+    }
+  },
+  "studentDashboard": {
+    "title": "Dashboard",
+    "student": "Student",
+    "letsStartLearning": "Let's start learning, {name}",
+    "noCourses": "You don't have any courses in progress yet.",
+    "browseCourses": "Browse courses",
+    "loadError": "We couldn't load your dashboard right now. Please try again later.",
+    "stats": {
+      "enrolled": "Enrolled Courses",
+      "active": "Active Courses",
+      "completed": "Completed Courses",
+      "instructors": "Course Instructors"
     }
   },
   "sort": {

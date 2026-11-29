@@ -1,8 +1,20 @@
 {
+  "NotFound": {
+    "title": "الصفحة غير موجودة",
+    "description": "عذراً، الصفحة التي تبحث عنها غير موجودة أو ربما تم نقلها.",
+    "homeButton": "العودة إلى الصفحة الرئيسية"
+  },
+  "Error": {
+    "title": "حدث خطأ ما",
+    "description": "حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.",
+    "errorId": "رقم الخطأ",
+    "retryButton": "إعادة المحاولة"
+  },
   "Permissions": {
     "adminCheckoutNotAllowed": "لا يمكن لهذا الحساب استخدام الدفع.",
     "adminGiftNotAllowed": "لا يمكن لهذا الحساب إهداء الكورسات.",
-    "adminWishlistNotAllowed": "لا يمكن لهذا الحساب استخدام المفضلة."
+    "adminWishlistNotAllowed": "لا يمكن لهذا الحساب استخدام المفضلة.",
+    "adminStudentAreaNotAllowed": "لا يمكن لهذا الحساب استخدام منطقة الطالب."
   },
   "common": {
     "appName": "إي-تيوتر",
@@ -919,7 +931,22 @@
     },
     "card": {
       "watchLecture": "شاهد المحاضرة",
-      "completed": "مكتمل"
+      "completed": "مكتمل",
+      "percentCompleted": " مكتمل بنسبة {percent}%"
+    }
+  },
+  "studentDashboard": {
+    "title": "لوحة التحكم",
+    "student": "طالب",
+    "letsStartLearning": "لنبدأ التعلم، {name}",
+    "noCourses": "ليس لديك أي كورسات قيد التقدم بعد.",
+    "browseCourses": "تصفّح الكورسات",
+    "loadError": "تعذّر تحميل لوحة التحكم حالياً. يُرجى المحاولة لاحقاً.",
+    "stats": {
+      "enrolled": "الكورسات المسجّلة",
+      "active": "الكورسات النشطة",
+      "completed": "الكورسات المكتملة",
+      "instructors": "المدرّسون"
     }
   },
   "sort": {

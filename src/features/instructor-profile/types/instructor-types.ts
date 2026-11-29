@@ -1,9 +1,16 @@
-export type CourseCategory = "development" | "business" | "productivity";
-export type SocialPlatform = "facebook" | "twitter" | "instagram" | "youtube" | "whatsapp";
+export type CourseCategory = string;
+export type SocialPlatform =
+  | "facebook"
+  | "instagram"
+  | "linkedin"
+  | "twitter"
+  | "whatsapp"
+  | "youtube";
 
 export interface Course {
   id: string;
   title: string;
+  subtitle?: string;
   category: CourseCategory;
   price: number;
   rating: number;
@@ -19,13 +26,13 @@ export interface SocialLink {
 export interface Instructor {
   name: string;
   headline: string;
-  badge: string;
+  badge: string | null;
   avatarUrl: string;
   rating: number;
   reviewsCount: number;
   studentsCount: number;
   coursesCount: number;
-  website: string;
+  website: string | null;
   bio: string[];
   socials: SocialLink[];
   courses: Course[];

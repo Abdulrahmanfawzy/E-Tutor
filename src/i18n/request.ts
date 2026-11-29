@@ -5,6 +5,10 @@ import { hasLocale } from "next-intl";
 
 import arMessages from "@/messages/ar.json";
 import enMessages from "@/messages/en.json";
+
+import instructorApplicationAr from "@/messages/instructor-application/ar.json";
+import instructorApplicationEn from "@/messages/instructor-application/en.json";
+
 import { routing } from "./routing";
 
 const messages = {
@@ -12,8 +16,12 @@ const messages = {
   ar: arMessages,
 };
 
+const instructorApplicationMessages = {
+  en: instructorApplicationEn,
+  ar: instructorApplicationAr,
+};
+
 export default getRequestConfig(async ({ locale }) => {
-  
   if (!locale) {
     const segmentLocale = await rootParams.locale();
 
@@ -30,6 +38,13 @@ export default getRequestConfig(async ({ locale }) => {
 
   return {
     locale,
-    messages: messages[locale],
+    messages: {
+      ...messages[locale],
+
+      instructor: {
+        ...messages[locale].instructor,
+        application: instructorApplicationMessages[locale],
+      },
+    },
   };
 });

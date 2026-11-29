@@ -2,13 +2,14 @@ import { apiRequest } from "./api-config";
 
 import type {
   ApiResponse,
-  CourseCategory,
   CourseInstructor,
 } from "../types/course-api.types";
+import { CourseCategory } from "@/features/course-categories/types/course-category.types";
 
 export async function getCourseCategories(): Promise<CourseCategory[]> {
   const response = await apiRequest<CourseCategory[]>(
-    "/api/v1/admin/categories",
+  
+    "/api/v1/categories",
     {
       method: "GET",
     },

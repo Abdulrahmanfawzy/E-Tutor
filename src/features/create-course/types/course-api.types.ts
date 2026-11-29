@@ -17,17 +17,19 @@ export interface ApiActionFailure {
 
 export type ApiActionResult<T> = ApiActionSuccess<T> | ApiActionFailure;
 
-export interface CourseCategory {
+
+interface CourseSubcategory {
   id: number;
-  parent_id: number | null;
   name: string;
   slug: string;
   icon: string | null;
   color: string | null;
-  sort: number;
-  is_featured: boolean;
+  parent_id: number | null;
   courses_count: number;
-  children: CourseCategory[];
+}
+
+interface CourseCategory extends CourseSubcategory {
+  children: CourseSubcategory[];
 }
 
 export interface CreateCourseRequest {

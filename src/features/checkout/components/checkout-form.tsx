@@ -46,7 +46,6 @@ export default function CheckoutForm({
         isAdmin,
         data,
         isLoading,
-        isError,
         isSummaryUnavailable,
         refetch,
         savedCards,
@@ -107,7 +106,7 @@ export default function CheckoutForm({
         );
     }
 
-    if (isError || !data) {
+    if (!data) {
         return (
             <div
                 role="alert"

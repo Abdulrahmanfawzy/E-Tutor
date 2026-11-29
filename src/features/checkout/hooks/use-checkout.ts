@@ -24,15 +24,22 @@ export const checkoutSummaryQueryKey = (params: CheckoutQuery) =>
         params.gift ?? false,
     ] as const;
 
+/** Shared by the live query and the coupon's explicit prefetch. */
+export function checkoutSummaryFetchOptions(params: CheckoutQuery) {
+    return {
+        queryKey: checkoutSummaryQueryKey(params),
+        queryFn: () => getCheckoutSummaryAction(params),
+        staleTime: 15_000,
+    };
+}
+
 /** Loads the summary for the cart or a single "Buy Now" course. */
 export function useCheckoutSummary(params: CheckoutQuery) {
     const { canCheckout } = useRolePermissions();
 
     return useQuery<CheckoutSummaryData, Error>({
-        queryKey: checkoutSummaryQueryKey(params),
-        queryFn: () => getCheckoutSummaryAction(params),
+        ...checkoutSummaryFetchOptions(params),
         enabled: canCheckout,
-        staleTime: 15_000,
         // A coupon change creates a new key; keep the current total visible
         // while the new summary loads instead of replacing the whole form.
         placeholderData: (_previousData, previousQuery) =>
@@ -48,7 +55,6 @@ export function useCheckout(onPaid?: (result: CheckoutResult) => void) {
         mutationFn: payForCheckoutAction,
         onSuccess: (result) => {
             queryClient.invalidateQueries({ queryKey: cartQueryKey });
-            queryClient.invalidateQueries({ queryKey: ["checkout-summary"] });
             queryClient.invalidateQueries({ queryKey: paymentMethodsQueryKey });
             onPaid?.(result);
         },

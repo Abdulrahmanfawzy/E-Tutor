@@ -41,6 +41,18 @@ export interface PaymentMethodsResponse {
     data: PaymentMethodCard[];
 }
 
+export interface CreatePaymentMethodInput {
+    cardToken: string;
+    holderName?: string;
+    makeDefault?: boolean;
+}
+
+export interface PaymentMethodMutationResponse {
+    success: boolean;
+    message: string | null;
+    data?: PaymentMethodCard | PaymentMethodCard[] | null;
+}
+
 export interface CheckoutSummaryData {
     courses: CartApiCourse[];
     coupon: CartApiCoupon | null;

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
@@ -10,6 +11,7 @@ import type {
     CheckoutFieldErrors,
     CheckoutQuery,
     CheckoutResult,
+    CheckoutSummaryData,
     PaymentSelection,
 } from "../types/checkout.types";
 import {
@@ -18,7 +20,11 @@ import {
     validateCouponCode,
     validatePayment,
 } from "../utils/checkout-validation";
-import { useCheckout, useCheckoutSummary } from "./use-checkout";
+import {
+    checkoutSummaryFetchOptions,
+    useCheckout,
+    useCheckoutSummary,
+} from "./use-checkout";
 import { usePaymentMethods } from "./use-payment-methods";
 
 interface UseCheckoutFlowInput extends CheckoutQuery {
@@ -44,6 +50,7 @@ export function useCheckoutFlow({
     onSuccess,
 }: UseCheckoutFlowInput) {
     const t = useTranslations("Checkout");
+    const queryClient = useQueryClient();
     const { status: authStatus, role, isAdmin } = useRolePermissions();
 
     const [couponInput, setCouponInput] = useState(couponCode ?? "");
@@ -51,6 +58,8 @@ export function useCheckoutFlow({
     const [payment, setPayment] = useState<PaymentSelection>(initialPayment);
     const [errors, setErrors] = useState<CheckoutFieldErrors>({});
     const [formError, setFormError] = useState<string | null>(null);
+    // Local to Apply; background summary refetches must not spin this button.
+    const [isApplyingCoupon, setIsApplyingCoupon] = useState(false);
 
     const params = useMemo<CheckoutQuery>(
         () => ({
@@ -68,11 +77,9 @@ export function useCheckoutFlow({
     // The dedicated endpoint is the source of truth; the summary's embedded
     // cards are kept only as a fallback while it loads or if it is unavailable.
     const savedCards =
-        paymentMethods.data && paymentMethods.data.length > 0
-            ? paymentMethods.data
-            : (summary.data?.saved_cards ?? []);
+        paymentMethods.data ?? summary.data?.saved_cards ?? [];
 
-    const applyCoupon = () => {
+    const applyCoupon = async () => {
         const code = couponInput.trim();
         const validation = validateCouponCode(code);
 
@@ -81,13 +88,36 @@ export function useCheckoutFlow({
             return;
         }
 
+        if (code === appliedCoupon) return;
+
         setErrors((previous) => ({ ...previous, coupon: undefined }));
         setFormError(null);
-        setAppliedCoupon(code);
+        setIsApplyingCoupon(true);
+
+        try {
+            // Prefetch the new summary so switching the query key does not
+            // trigger a second fetch or a generic loading state.
+            await queryClient.fetchQuery<CheckoutSummaryData, Error>(
+                checkoutSummaryFetchOptions({
+                    courseId,
+                    couponCode: code || undefined,
+                    gift,
+                }),
+            );
+            setAppliedCoupon(code);
+        } catch (error) {
+            const message =
+                error instanceof Error ? error.message : t("loadError");
+            setFormError(message);
+            toast.error(message);
+        } finally {
+            setIsApplyingCoupon(false);
+        }
     };
 
     const clearCoupon = () => {
         setCouponInput("");
+        setIsApplyingCoupon(false);
         setAppliedCoupon("");
         setErrors((previous) => ({ ...previous, coupon: undefined }));
         setFormError(null);
@@ -153,6 +183,7 @@ export function useCheckoutFlow({
         payment: getEffectivePayment(payment, savedCards),
         errors,
         formError,
+        isApplyingCoupon,
         isPaying: checkout.isPending,
         applyCoupon,
         clearCoupon,

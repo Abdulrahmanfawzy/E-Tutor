@@ -37,7 +37,6 @@ export default function CheckoutForm({
         isAdmin,
         data,
         isLoading,
-        isFetching,
         isError,
         error,
         refetch,
@@ -48,6 +47,7 @@ export default function CheckoutForm({
         payment,
         errors,
         formError,
+        isApplyingCoupon,
         isPaying,
         applyCoupon,
         clearCoupon,
@@ -119,10 +119,10 @@ export default function CheckoutForm({
                     <Button
                         type="button"
                         onClick={applyCoupon}
-                        disabled={isFetching}
+                        disabled={isApplyingCoupon}
                         className="h-9 rounded-sm bg-gray-900 px-4 text-xs text-white hover:bg-gray-700"
                     >
-                        {isFetching ? (
+                        {isApplyingCoupon ? (
                             <>
                                 <Loader2 size={13} className="animate-spin" />
                                 {t("applying")}
@@ -180,6 +180,7 @@ export default function CheckoutForm({
                         value={payment}
                         onChange={updatePayment}
                         errors={errors}
+                        disabled={isPaying}
                         idPrefix={fieldId}
                     />
                 )}
@@ -193,7 +194,7 @@ export default function CheckoutForm({
                     couponInput={couponInput}
                     appliedCoupon={appliedCoupon}
                     couponError={errors.coupon}
-                    isFetchingCoupon={isFetching}
+                    isFetchingCoupon={isApplyingCoupon}
                     idPrefix={fieldId}
                     onCouponInputChange={setCouponInput}
                     onApplyCoupon={applyCoupon}

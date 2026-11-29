@@ -3,9 +3,11 @@
 import { useId } from "react";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Loader2 } from "lucide-react";
+import { AlertCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
+
+import RecipientForm from "@/features/gift-course/components/recipient-form";
+import type { CartApiCourse } from "@/features/shopping-cart/types/cart-api.types";
 
 import { useCheckoutFlow } from "../hooks/use-checkout-flow";
 import type { CheckoutResult } from "../types/checkout.types";
@@ -17,6 +19,10 @@ interface CheckoutFormProps {
     courseId?: number;
     couponCode?: string;
     gift?: boolean;
+    /** Shows and validates recipient fields for the gift course route. */
+    requireRecipient?: boolean;
+    /** Keeps the layout visible if the summary request fails on the gift page. */
+    fallbackCourse?: CartApiCourse;
     onSuccess: (result: CheckoutResult) => void;
     compact?: boolean;
 }
@@ -25,10 +31,13 @@ export default function CheckoutForm({
     courseId,
     couponCode,
     gift = false,
+    requireRecipient = false,
+    fallbackCourse,
     onSuccess,
     compact = false,
 }: CheckoutFormProps) {
     const t = useTranslations("Checkout");
+    const giftT = useTranslations("giftCourse");
     const permissionsT = useTranslations("Permissions");
     const fieldId = useId().replace(/:/g, "");
 
@@ -38,13 +47,14 @@ export default function CheckoutForm({
         data,
         isLoading,
         isError,
-        error,
+        isSummaryUnavailable,
         refetch,
         savedCards,
         couponInput,
         setCouponInput,
         appliedCoupon,
         payment,
+        recipient,
         errors,
         formError,
         isApplyingCoupon,
@@ -52,8 +62,16 @@ export default function CheckoutForm({
         applyCoupon,
         clearCoupon,
         updatePayment,
+        updateRecipient,
         submit,
-    } = useCheckoutFlow({ courseId, couponCode, gift, onSuccess });
+    } = useCheckoutFlow({
+        courseId,
+        couponCode,
+        gift,
+        requireRecipient,
+        fallbackCourse,
+        onSuccess,
+    });
 
     if (isAdmin) {
         return (
@@ -81,7 +99,7 @@ export default function CheckoutForm({
         );
     }
 
-    if (authStatus === "loading" || isLoading) {
+    if (authStatus === "loading" || (isLoading && !data)) {
         return (
             <div aria-busy="true">
                 <CheckoutSkeleton />
@@ -91,62 +109,28 @@ export default function CheckoutForm({
 
     if (isError || !data) {
         return (
-            <div className="space-y-4 rounded-sm border border-red-100 bg-red-50 p-5">
-                <p className="text-sm text-red-600">
-                    {error?.message ?? t("loadError")}
-                </p>
-
-                <div className="flex flex-wrap gap-2">
-                    <div className="min-w-[160px] flex-1">
-                        <Input
-                            id={`${fieldId}-coupon`}
-                            value={couponInput}
-                            onChange={(event) =>
-                                setCouponInput(event.target.value)
-                            }
-                            placeholder={t("couponPlaceholder")}
-                            aria-invalid={Boolean(errors.coupon)}
-                            className="h-9 rounded-sm border-gray-200 bg-white text-xs"
-                        />
-
-                        {errors.coupon && (
-                            <p className="mt-1 text-[11px] text-red-500">
-                                {t(errors.coupon)}
-                            </p>
-                        )}
-                    </div>
-
-                    <Button
-                        type="button"
-                        onClick={applyCoupon}
-                        disabled={isApplyingCoupon}
-                        className="h-9 rounded-sm bg-gray-900 px-4 text-xs text-white hover:bg-gray-700"
-                    >
-                        {isApplyingCoupon ? (
-                            <>
-                                <Loader2 size={13} className="animate-spin" />
-                                {t("applying")}
-                            </>
-                        ) : (
-                            t("apply")
-                        )}
-                    </Button>
-
-                    {couponInput && (
-                        <Button
-                            variant="outline"
-                            onClick={clearCoupon}
-                            className="h-9 rounded-sm px-3 text-xs"
-                        >
-                            {t("clear")}
-                        </Button>
-                    )}
+            <div
+                role="alert"
+                className="mx-auto w-full max-w-md rounded-sm border border-gray-100 bg-white px-5 py-8 text-center"
+            >
+                <div className="mx-auto flex size-10 items-center justify-center rounded-full bg-[#FFF0EB] text-[#FF6636]">
+                    <AlertCircle size={18} />
                 </div>
 
+                <h1 className="mt-3 text-sm font-semibold text-gray-900">
+                    {requireRecipient
+                        ? t("giftLoadErrorTitle")
+                        : t("loadErrorTitle")}
+                </h1>
+
+                <p className="mt-1 text-xs leading-relaxed text-gray-500">
+                    {requireRecipient ? t("giftLoadError") : t("loadError")}
+                </p>
+
                 <Button
-                    variant="link"
+                    type="button"
                     onClick={() => void refetch()}
-                    className="h-auto p-0 text-xs text-[#FF6636]"
+                    className="mt-4 h-9 rounded-sm bg-[#FF6636] px-5 text-xs text-white hover:bg-[#E85528]"
                 >
                     {t("retry")}
                 </Button>
@@ -168,7 +152,32 @@ export default function CheckoutForm({
             }
         >
             <div className="space-y-4">
-                {gift && (
+                {isSummaryUnavailable && (
+                    <p
+                        role="status"
+                        className="rounded-sm border border-gray-100 bg-gray-50 px-3 py-2 text-xs leading-relaxed text-gray-600"
+                    >
+                        {t("summaryUnavailable")}
+                    </p>
+                )}
+
+                {requireRecipient && (
+                    <>
+                        <h1 className="text-xl font-semibold text-gray-900">
+                            {giftT("title")}
+                        </h1>
+
+                        <RecipientForm
+                            value={recipient}
+                            onChange={updateRecipient}
+                            errors={errors}
+                            disabled={isPaying}
+                            idPrefix={fieldId}
+                        />
+                    </>
+                )}
+
+                {gift && !requireRecipient && (
                     <p className="rounded-sm bg-[#FFF0EB] px-3 py-2 text-xs text-[#FF6636]">
                         {t("giftNote")}
                     </p>

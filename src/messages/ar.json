@@ -13,6 +13,7 @@
   "Permissions": {
     "adminCheckoutNotAllowed": "لا يمكن لهذا الحساب استخدام الدفع.",
     "adminGiftNotAllowed": "لا يمكن لهذا الحساب إهداء الكورسات.",
+    "adminRedeemNotAllowed": "لا يمكن لهذا الحساب استرداد الكورسات المهداة.",
     "adminWishlistNotAllowed": "لا يمكن لهذا الحساب استخدام المفضلة.",
     "adminStudentAreaNotAllowed": "لا يمكن لهذا الحساب استخدام منطقة الطالب."
   },
@@ -39,7 +40,9 @@
     "courseCategoriesTitle": "فئات الدورات | إي-تيوتر",
     "courseCategoriesDescription": "تصفح آلاف الدورات التدريبية عبر الإنترنت في أفضل فئاتنا.",
     "giftCourseTitle": "أهدِ دورة تدريبية | إي-تيوتر",
-    "giftCourseDescription": "أهدِ متعة التعلم لشخص مميز."
+    "giftCourseDescription": "أهدِ متعة التعلم لشخص مميز.",
+    "giftRedeemTitle": "استرداد هدية | إي-تيوتر",
+    "giftRedeemDescription": "اعرض تفاصيل الدورة المهداة واسترد كود الهدية."
   },
   "auth": {
     "nav": {
@@ -331,11 +334,11 @@
     "recipient": {
       "title": "معلومات المستلم",
       "name": "اسم المستلم",
-      "namePlaceholder": "أدخل اسم المستلم",
+      "namePlaceholder": "الاسم الكامل",
       "email": "بريد المستلم الإلكتروني",
-      "emailPlaceholder": "أدخل بريد المستلم الإلكتروني",
-      "message": "رسالة شخصية",
-      "messagePlaceholder": "اكتب رسالة شخصية (اختياري)"
+      "emailPlaceholder": "البريد الإلكتروني",
+      "message": "رسالة الهدية",
+      "messagePlaceholder": "أضف رسالتك الشخصية هنا..."
     },
     "payment": {
       "title": "طريقة الدفع",
@@ -351,6 +354,44 @@
       "price": "السعر",
       "total": "الإجمالي",
       "placeOrder": "تأكيد الطلب"
+    }
+  },
+  "giftRedeem": {
+    "home": "الرئيسية",
+    "redeemGift": "استرداد هدية",
+    "title": "استرداد هدية",
+    "subtitle": "أدخل كود الهدية المرسل إلى بريدك الإلكتروني للالتحاق بالدورة.",
+    "previewTitle": "هديتك",
+    "previewCurrent": "تفاصيل الهدية",
+    "codeLabel": "كود الهدية",
+    "codePlaceholder": "أدخل كود الهدية",
+    "enterCode": "أدخل كود الهدية.",
+    "redeemButton": "استرداد الهدية",
+    "redeeming": "جارٍ الاسترداد...",
+    "redeemSuccess": "تم استرداد الهدية. الدورة الآن ضمن دوراتك.",
+    "redeemAnother": "لديك كود هدية آخر؟ استردّه من هنا",
+    "giftBadge": "دورة مهداة",
+    "detailsTitle": "تفاصيل الهدية",
+    "fromLabel": "من",
+    "recipientLabel": "المستلم",
+    "priceLabel": "سعر الدورة",
+    "courseBy": "الدورة بواسطة:",
+    "signIn": "تسجيل الدخول",
+    "signInToRedeem": "سجّل الدخول بحسابك لاسترداد هذه الهدية.",
+    "alreadyRedeemedNote": "تم استرداد هذه الهدية بالفعل.",
+    "loadErrorTitle": "تعذّر تحميل الهدية",
+    "loadError": "رابط الهدية غير متاح حاليًا. يرجى المحاولة مرة أخرى لاحقًا.",
+    "status": {
+      "sent": "جاهزة للاسترداد",
+      "redeemed": "تم الاسترداد"
+    },
+    "errors": {
+      "notFound": "لم نعثر على كود الهدية. تحقق منه وحاول مرة أخرى.",
+      "alreadyRedeemed": "تم استرداد كود الهدية هذا بالفعل.",
+      "alreadyOwned": "أنت تمتلك هذه الدورة بالفعل، لذا لا يمكن استرداد الهدية.",
+      "ownCourse": "لا يمكن استرداد هدية لدورة قمت بإنشائها.",
+      "unauthorized": "لا يمكن لهذا الحساب استرداد الكورسات المهداة.",
+      "unavailable": "تعذّر استرداد الهدية الآن. يرجى المحاولة مرة أخرى."
     }
   },
   "dashboard": {
@@ -1193,6 +1234,10 @@
     "signInRequired": "سجّل الدخول لإتمام عملية الشراء.",
     "signIn": "تسجيل الدخول",
     "loadError": "تعذّر تحميل ملخص الطلب. حاول مرة أخرى.",
+    "loadErrorTitle": "تعذّر تحميل صفحة الدفع",
+    "giftLoadErrorTitle": "تعذّر تحميل صفحة الإهداء",
+    "giftLoadError": "تعذّر تحميل بيانات الكورس أو الطلب لهذا الإهداء. حاول مرة أخرى.",
+    "summaryUnavailable": "الإجمالي المباشر غير متاح حاليًا. يمكنك مراجعة التفاصيل أدناه، وسيتم تأكيد الإجمالي النهائي عند تأكيد الطلب.",
     "retry": "إعادة المحاولة",
     "courses": "الكورسات",
     "courseBy": "الكورس بواسطة:",
@@ -1258,6 +1303,11 @@
     "holderNameRequired": "أدخل اسم حامل البطاقة.",
     "holderNameShort": "اسم حامل البطاقة قصير جدًا.",
     "paypalEmailInvalid": "أدخل بريدًا إلكترونيًا صالحًا.",
+    "recipientNameRequired": "أدخل اسم المستلم.",
+    "recipientNameTooLong": "يجب ألا يتجاوز اسم المستلم 100 حرف.",
+    "recipientEmailRequired": "أدخل بريد المستلم الإلكتروني.",
+    "recipientEmailInvalid": "أدخل بريدًا إلكترونيًا صالحًا.",
+    "messageTooLong": "يجب ألا تتجاوز رسالة الإهداء 500 حرف.",
     "fixErrors": "يرجى مراجعة الحقول المحددة."
   }
 }

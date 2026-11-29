@@ -53,6 +53,7 @@ export interface Course {
 
   price: CoursePrice;
   inCart: boolean;
+  isEnrolled: boolean;
 
   discountPercentage: number;
   offerEndsInDays: number;

@@ -11,6 +11,7 @@ import {
 } from "../hooks/use-cart";
 import { mapCartItemToCourse } from "../utils/cart.mapper";
 import CartItemsList from "./cart-items-list";
+import CartEmptyState from "./cart-empty-state";
 import CartSkeleton from "./cart-skeleton";
 import CartSummary from "./cart-summary";
 
@@ -60,6 +61,8 @@ export default function CartContent() {
                 <p className="py-12 text-center text-sm text-red-500">
                     {t("cartError")}
                 </p>
+            ) : courses.length === 0 ? (
+                <CartEmptyState />
             ) : (
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
                     <CartItemsList

@@ -56,6 +56,8 @@ export function mapCourseDetails(
 
         inCart: apiCourse.viewer.in_cart,
 
+        isEnrolled: apiCourse.viewer.is_enrolled,
+
         discountPercentage: apiCourse.discount_percent,
 
         offerEndsInDays: apiCourse.discount_days_left ?? 0,

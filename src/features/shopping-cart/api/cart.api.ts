@@ -6,6 +6,7 @@ import type {
     CartMergeData,
 } from "../types/cart-api.types";
 import { normalizeCourseIds } from "../utils/guest-cart";
+import { getAccessToken } from "@/features/auth/hooks/get-access-token";
 
 interface CartErrorResponse {
     message?: string | string[] | null;
@@ -47,10 +48,8 @@ async function parseResponse<TData = CartData>(
 
 /** Fetches the authenticated user's cart from the backend. */
 export async function getCart(): Promise<CartData> {
-    // const accessToken = await getAccessToken();
+    const accessToken = await getAccessToken();
 
-    const accessToken = process.env.TOKEN;
-    // console.log('access token => ', accessToken1)
 
     if (!accessToken) {
         throw new Error("You must be signed in to view your cart.");
@@ -78,8 +77,8 @@ export async function getCart(): Promise<CartData> {
 
 /** Adds a published course to the authenticated user's cart. */
 export async function addCourseToCart(courseId: number): Promise<CartData> {
-    // const accessToken1 = await getAccessToken();
-    const accessToken = process.env.TOKEN;
+    const accessToken = await getAccessToken();
+
 
 
     if (!accessToken) {
@@ -117,7 +116,7 @@ export async function addCourseToCart(courseId: number): Promise<CartData> {
 
 /** Removes a course from the cart using its numeric course id. */
 export async function removeCourseFromCart(courseId: number): Promise<CartData> {
-    const accessToken = process.env.TOKEN;
+    const accessToken = await getAccessToken();
 
     if (!accessToken) {
         throw new Error("You must be signed in to update your cart.");
@@ -155,7 +154,7 @@ export async function removeCourseFromCart(courseId: number): Promise<CartData> 
 
 /** Empties the cart and drops the applied coupon. */
 export async function clearCart(): Promise<CartData> {
-    const accessToken = process.env.TOKEN;
+    const accessToken = await getAccessToken();
 
     if (!accessToken) {
         throw new Error("You must be signed in to clear your cart.");
@@ -188,7 +187,7 @@ export async function clearCart(): Promise<CartData> {
 
 /** Applies a coupon code and returns the cart with recalculated totals. */
 export async function applyCoupon(code: string): Promise<CartData> {
-    const accessToken = process.env.TOKEN;
+    const accessToken = await getAccessToken();
 
     if (!accessToken) {
         throw new Error("You must be signed in to apply a coupon.");
@@ -223,7 +222,7 @@ export async function applyCoupon(code: string): Promise<CartData> {
 
 /** Removes the coupon currently applied to the cart. */
 export async function removeCoupon(): Promise<CartData> {
-    const accessToken = process.env.TOKEN;
+    const accessToken = await getAccessToken();
 
     if (!accessToken) {
         throw new Error("You must be signed in to remove a coupon.");
@@ -257,7 +256,7 @@ export async function removeCoupon(): Promise<CartData> {
 /** Merges the guest cart ids into the signed-in user's cart. */
 export async function mergeGuestCart(courseIds: number[]): Promise<CartMergeData> {
     const ids = normalizeCourseIds(courseIds);
-    const accessToken = process.env.TOKEN;
+    const accessToken = await getAccessToken();
 
     if (!accessToken) {
         throw new Error("You must be signed in to merge your cart.");

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Course } from "../types/course";
 import faceIcon from "@/assets/images/facebook.svg"
 import twiterIcon from "@/assets/images/twitter.svg"
@@ -21,6 +22,8 @@ import {
   BookOpen,
   Copy,
   Mail,
+  Loader2,
+  CircleCheck,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -68,6 +71,11 @@ export function CoursePurchaseCard({
     isCourseInCart,
   } = useCart();
   const { mutate: addToCart, isPending: isAddingToCart } = useAddToCart();
+  const [isBuyingNow, setIsBuyingNow] = useState(false);
+
+  // The API marks courses the viewer already owns; never offer to buy them again.
+  const isPurchased = Boolean(course.isEnrolled);
+
   // Once the cart cache is ready it is the source of truth (also after removals).
   const cartIsReady = isAuthenticated && !isAuthLoading && !isCartLoading;
   const isAlreadyInCart = cartIsReady
@@ -75,6 +83,8 @@ export function CoursePurchaseCard({
     : course.inCart;
 
   const handleAddToCart = () => {
+    if (isPurchased) return;
+
     if (isAlreadyInCart) {
       router.push("/cart");
       return;
@@ -99,10 +109,12 @@ export function CoursePurchaseCard({
   };
 
   const handleBuyNow = () => {
-    if (isAuthLoading || isCartLoading) return;
+    if (isPurchased || isBuyingNow || isAuthLoading || isCartLoading) return;
 
     const courseId = Number(course.id);
     if (!Number.isInteger(courseId) || courseId <= 0) return;
+
+    setIsBuyingNow(true);
 
     if (!isAuthenticated) {
       addGuestCourse(courseId);
@@ -117,9 +129,33 @@ export function CoursePurchaseCard({
   const handleCopyLink = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
-    } catch (error) {
-      console.error("Failed to copy course link", error);
+      toast.success(t("linkCopied"));
+    } catch {
+      toast.error(t("linkCopyFailed"));
     }
+  };
+
+  const handleShare = (
+    network: "facebook" | "twitter" | "whatsapp" | "email",
+  ) => {
+    const url = typeof window === "undefined" ? "" : window.location.href;
+    const encodedUrl = encodeURIComponent(url);
+    const encodedTitle = encodeURIComponent(course.title);
+    const encodedText = encodeURIComponent(`${course.title} — ${url}`);
+
+    const links = {
+      facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+      twitter: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`,
+      whatsapp: `https://wa.me/?text=${encodedText}`,
+      email: `mailto:?subject=${encodedTitle}&body=${encodedText}`,
+    };
+
+    if (network === "email") {
+      window.location.href = links.email;
+      return;
+    }
+
+    window.open(links[network], "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -195,28 +231,53 @@ export function CoursePurchaseCard({
       {/* ================= Purchase Buttons ================= */}
       <div className="space-y-2 border-b border-slate-100 px-3 py-3">
 
-        {/* Add To Cart */}
-        <Button
-          onClick={handleAddToCart}
-          disabled={isAddingToCart || isAuthLoading || isCartLoading}
-          className="h-9 w-full rounded-sm bg-[#FF6636] text-xs font-medium text-white hover:bg-[#e95729]"
-        >
-          {isAddingToCart
-            ? t("addingToCart")
-            : isAlreadyInCart
-              ? t("goToCart")
-              : t("addToCart")}
-        </Button>
+        {isPurchased ? (
+          <>
+            <div className="flex items-center gap-2 rounded-sm bg-[#F1F8F2] px-3 py-2 text-[11px] font-medium text-[#2E7D32]">
+              <CircleCheck className="size-4 shrink-0" />
+              {t("alreadyPurchased")}
+            </div>
 
-        {/* Buy Now */}
-        <Button
-          variant="outline"
-          onClick={handleBuyNow}
-          disabled={isAuthLoading || isCartLoading}
-          className="h-9 w-full rounded-sm border-0 bg-[#FFF0EB] text-xs font-medium text-[#FF6636] hover:bg-[#ffe4da]"
-        >
-          {t("buyNow")}
-        </Button>
+            <Button
+              onClick={() => router.push("/student/courses")}
+              className="h-9 w-full rounded-sm bg-[#2E7D32] text-xs font-medium text-white hover:bg-[#256628]"
+            >
+              {t("goToMyCourses")}
+            </Button>
+          </>
+        ) : (
+          <>
+            {/* Add To Cart */}
+            <Button
+              onClick={handleAddToCart}
+              disabled={isAddingToCart || isAuthLoading || isCartLoading}
+              className="h-9 w-full rounded-sm bg-[#FF6636] text-xs font-medium text-white hover:bg-[#e95729]"
+            >
+              {isAddingToCart
+                ? t("addingToCart")
+                : isAlreadyInCart
+                  ? t("goToCart")
+                  : t("addToCart")}
+            </Button>
+
+            {/* Buy Now */}
+            <Button
+              variant="outline"
+              onClick={handleBuyNow}
+              disabled={isAuthLoading || isCartLoading || isBuyingNow}
+              className="h-9 w-full rounded-sm border-0 bg-[#FFF0EB] text-xs font-medium text-[#FF6636] hover:bg-[#ffe4da]"
+            >
+              {isBuyingNow ? (
+                <>
+                  <Loader2 className="size-3.5 animate-spin" />
+                  {t("buyingNow")}
+                </>
+              ) : (
+                t("buyNow")
+              )}
+            </Button>
+          </>
+        )}
 
         {/* Wishlist & Gift */}
         <div className="grid grid-cols-2 gap-2">
@@ -299,26 +360,28 @@ export function CoursePurchaseCard({
           {/* Facebook */}
           <Button
             variant="outline"
-
+            onClick={() => handleShare("facebook")}
             aria-label={t("facebook")}
             className="h-8 rounded-sm bg-gray-50 border-none px-1 cursor-pointer "
           >
 
-            <Image src={faceIcon} alt="twitter" className="w-3.5 h-3.5 " />
+            <Image src={faceIcon} alt={t("facebook")} className="w-3.5 h-3.5 " />
           </Button>
 
           {/* Twitter */}
           <Button
             variant="outline"
+            onClick={() => handleShare("twitter")}
             className="h-8 rounded-sm bg-gray-50 border-none px-1 cursor-pointer "
             aria-label={t("twitter")}
           >
-            <Image src={twiterIcon} alt="twitter" className="w-3.5 h-3.5 " />
+            <Image src={twiterIcon} alt={t("twitter")} className="w-3.5 h-3.5 " />
           </Button>
 
           {/* Email */}
           <Button
             variant="outline"
+            onClick={() => handleShare("email")}
             className="h-8 rounded-sm bg-gray-50 border-none px-1 cursor-pointer "
             aria-label={t("email")}
           >
@@ -328,10 +391,11 @@ export function CoursePurchaseCard({
           {/* WhatsApp */}
           <Button
             variant="outline"
+            onClick={() => handleShare("whatsapp")}
             className="h-8 rounded-sm bg-gray-50 border-none px-1 cursor-pointer"
             aria-label={t("whatsapp")}
           >
-            <Image src={whatsappIcon} alt="twitter" className="w-3.5 h-3.5 " />
+            <Image src={whatsappIcon} alt={t("whatsapp")} className="w-3.5 h-3.5 " />
           </Button>
 
         </div>

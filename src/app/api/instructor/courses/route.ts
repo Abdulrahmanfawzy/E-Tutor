@@ -37,7 +37,7 @@ export async function GET(request: NextRequest) {
     {
       headers: {
         Accept: "application/json",
-        Authorization: `Bearer ${accessToken}`,
+        Authorization: `Bearer ${accessToken }`,
       },
       cache: "no-store",
     }

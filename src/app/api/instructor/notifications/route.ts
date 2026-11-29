@@ -1,4 +1,4 @@
-  import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { getAccessToken } from "@/features/auth/hooks/get-access-token";
 
 export async function GET(request: NextRequest) {

@@ -11,22 +11,16 @@ export async function PATCH(
   request: NextRequest,
   { params }: Props
 ) {
-  const accessToken = await getAccessToken();
-  if (!accessToken) {
-    return NextResponse.json({ message: "You are not signed in." }, { status: 401 });
-  }
+  try {
+    const { id } = await params;
 
-  const { id } = await params;
+    const accessToken = await getAccessToken();
 
-  const response = await fetch(
-    `${process.env.API}api/v1/notifications/${id}/read`,
-    {
-      method: "PATCH",
-      headers: {
-        Accept: "application/json",
-        Authorization: `Bearer ${accessToken}`,
-      },
-      cache: "no-store",
+    if (!accessToken) {
+      return NextResponse.json(
+        { message: "Unauthorized" },
+        { status: 401 }
+      );
     }
 
     const response = await fetch(
@@ -41,5 +35,17 @@ export async function PATCH(
       }
     );
 
-  return NextResponse.json(data, { status: response.status });
+    const data = await response.json();
+
+    return NextResponse.json(data, {
+      status: response.status,
+    });
+  } catch (error) {
+    console.error("Mark notification as read error:", error);
+
+    return NextResponse.json(
+      { message: "Failed to mark notification as read" },
+      { status: 500 }
+    );
+  }
 }

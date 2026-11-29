@@ -12,11 +12,45 @@ export interface CheckoutQuery {
 
 export interface SavedCard {
     id: number;
+    type?: string;
     brand?: string | null;
-    masked?: string | null;
     last4?: string | null;
-    holder_name?: string | null;
+    masked?: string | null;
+    masked_number?: string | null;
     expiry?: string | null;
+    holder_name?: string | null;
+    is_default?: boolean;
+}
+
+export interface PaymentMethodCard {
+    id: number;
+    type: string;
+    brand: string;
+    last4: string;
+    masked_number: string;
+    expiry: string;
+    holder_name: string;
+    paypal_email?: string | null;
+    is_default: boolean;
+    created_at?: string;
+}
+
+export interface PaymentMethodsResponse {
+    success: boolean;
+    message: string | null;
+    data: PaymentMethodCard[];
+}
+
+export interface CreatePaymentMethodInput {
+    cardToken: string;
+    holderName?: string;
+    makeDefault?: boolean;
+}
+
+export interface PaymentMethodMutationResponse {
+    success: boolean;
+    message: string | null;
+    data?: PaymentMethodCard | PaymentMethodCard[] | null;
 }
 
 export interface CheckoutSummaryData {
@@ -34,6 +68,8 @@ export interface PaymentSelection {
     savedCardId: number | null;
     cardToken: string;
     holderName: string;
+    expiry: string;
+    cvc: string;
     rememberCard: boolean;
     paypalEmail: string;
 }

@@ -3,6 +3,7 @@ import CheckoutPage from "@/features/checkout/components/checkout-page";
 import { redirect } from "@/i18n/navigation";
 import { getCurrentRole } from "@/lib/permissions/server";
 import { getTranslations } from "next-intl/server";
+import { connection } from "next/server";
 
 type SearchParams = {
     course_id?: string | string[];
@@ -21,6 +22,9 @@ export default async function CheckoutRoute({
     params: Promise<{ locale: string }>;
     searchParams: Promise<SearchParams>;
 }) {
+    // Checkout is per-user; exclude it from prerendering under Cache Components.
+    await connection();
+
     // Direct URL navigation is guarded on the server; UI checks are only a convenience.
     const { locale } = await params;
     const role = await getCurrentRole();

@@ -1,4 +1,14 @@
-{
+{ "NotFound": {
+    "title": "Page not found",
+    "description": "Sorry, the page you are looking for does not exist or may have been moved.",
+    "homeButton": "Go to homepage"
+  },
+  "Error": {
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred. Please try again.",
+    "errorId": "Error ID",
+    "retryButton": "Try again"
+  },
   "common": {
     "appName": "E-Tutor",
     "language": "Language",

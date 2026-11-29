@@ -949,8 +949,19 @@
       "cvc": "CVC",
       "cvcPlaceholder": "Security Code",
       "cancel": "Cancel",
-      "submit": "Add Card"
-    }
+      "submit": "Add Card",
+      "paymentType": "Payment method type",
+        "paypalEmail": "PayPal email",
+     "paypalEmailPlaceholder": "Enter your PayPal email"
+    },
+    "editPayout": {
+  "title": "Edit Payment Method",
+  "holderName": "Cardholder Name",
+  "expiry": "Expiry Date",
+  "paypalEmail": "PayPal Email",
+  "cancel": "Cancel",
+  "save": "Save Changes"
+}
   },
   "studentCourses": {
     "title": "Courses ({count})",

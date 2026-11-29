@@ -904,8 +904,19 @@
       "cvc": "CVC",
       "cvcPlaceholder": "رمز الأمان",
       "cancel": "إلغاء",
-      "submit": "إضافة البطاقة"
-    }
+      "submit": "إضافة البطاقة",
+      "paymentType": "نوع وسيلة الدفع",
+"paypalEmail": "البريد الإلكتروني لـ PayPal",
+"paypalEmailPlaceholder": "أدخلي بريد PayPal الإلكتروني"
+    },
+ "editPayout": {
+  "title": "تعديل وسيلة الدفع",
+  "holderName": "اسم صاحب البطاقة",
+  "expiry": "تاريخ الانتهاء",
+  "paypalEmail": "البريد الإلكتروني لـ PayPal",
+  "cancel": "إلغاء",
+  "save": "حفظ التعديلات"
+}
   },
   "studentCourses": {
     "title": "الكورسات ({count})",

@@ -20,7 +20,6 @@ import {
 } from "lucide-react";
 import { CourseAdvanceInformationFormValues } from "../../types/course-types";
 
-
 type CourseDescriptionFieldProps = {
   control: Control<CourseAdvanceInformationFormValues>;
   getValues: UseFormGetValues<CourseAdvanceInformationFormValues>;
@@ -93,7 +92,7 @@ export function CourseDescriptionField({
               onChange={field.onChange}
               onBlur={field.onBlur}
               rows={7}
-              maxLength={5000}
+              maxLength={20000}
               placeholder={t("advanced.descriptionPlaceholder")}
               className="block min-h-32 w-full resize-y border-0 bg-white px-3 py-3 text-xs leading-6 text-gray-700 outline-none placeholder:text-gray-400 focus:ring-0"
             />

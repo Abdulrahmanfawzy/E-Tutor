@@ -1,0 +1,115 @@
+import type {
+    CartApiCoupon,
+    CartApiCourse,
+    CartApiSummary,
+} from "@/features/shopping-cart/types/cart-api.types";
+
+export interface CheckoutQuery {
+    courseId?: number;
+    couponCode?: string;
+    gift?: boolean;
+}
+
+export interface SavedCard {
+    id: number;
+    brand?: string | null;
+    masked?: string | null;
+    last4?: string | null;
+    holder_name?: string | null;
+    expiry?: string | null;
+}
+
+export interface CheckoutSummaryData {
+    courses: CartApiCourse[];
+    coupon: CartApiCoupon | null;
+    summary: CartApiSummary;
+    requires_payment: boolean;
+    saved_cards: SavedCard[];
+}
+
+export type PaymentMethod = "saved_card" | "new_card" | "paypal";
+
+export interface PaymentSelection {
+    method: PaymentMethod;
+    savedCardId: number | null;
+    cardToken: string;
+    holderName: string;
+    rememberCard: boolean;
+    paypalEmail: string;
+}
+
+export type CheckoutField =
+    | "coupon"
+    | "savedCard"
+    | "cardToken"
+    | "holderName"
+    | "paypalEmail";
+
+export type CheckoutValidationKey =
+    | "couponTooLong"
+    | "selectSavedCard"
+    | "cardTokenRequired"
+    | "cardTokenInvalid"
+    | "holderNameRequired"
+    | "holderNameShort"
+    | "paypalEmailRequired"
+    | "paypalEmailInvalid";
+
+export type CheckoutFieldErrors = Partial<
+    Record<CheckoutField, CheckoutValidationKey>
+>;
+
+export interface CheckoutPayload {
+    course_id?: number;
+    coupon_code?: string;
+    payment_method?: PaymentMethod;
+    payment_method_id?: number;
+    card_token?: string;
+    holder_name?: string;
+    remember_card?: boolean;
+    paypal_email?: string;
+}
+
+export interface CheckoutOrderItem {
+    id: number;
+    course: CartApiCourse;
+    price: number;
+    original_price: number;
+    gift: unknown | null;
+}
+
+export interface CheckoutOrder {
+    id: number;
+    number: string;
+    status: "paid" | "pending" | "failed";
+    is_gift: boolean;
+    subtotal: number;
+    discount: number;
+    tax: number;
+    total: number;
+    currency: string;
+    coupon_code: string | null;
+    payment: {
+        method: string;
+        gateway: string;
+        brand: string | null;
+        masked: string | null;
+        holder_name: string | null;
+    };
+    items_count: number;
+    items: CheckoutOrderItem[];
+    paid_at: string | null;
+    created_at: string;
+}
+
+export interface CheckoutResult {
+    order: CheckoutOrder;
+    redirect: string;
+}
+
+export interface CheckoutApiResponse<TData> {
+    success: boolean;
+    message: string | null;
+    data: TData;
+    errors?: Record<string, string | string[]>;
+}

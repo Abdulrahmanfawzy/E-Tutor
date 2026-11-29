@@ -1,9 +1,13 @@
 "use client";
 
 import { useEffect, useMemo } from "react";
+
 import { useForm } from "react-hook-form";
+
 import { zodResolver } from "@hookform/resolvers/zod";
+
 import { useTranslations } from "next-intl";
+
 import { Check, X } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
@@ -27,6 +31,7 @@ export default function InlineNameEditor({
   className,
 }: InlineNameEditorProps) {
   const t = useTranslations("createCourse");
+
   const curriculumNameSchema = useMemo(
     () => createCurriculumNameSchema(t),
     [t],
@@ -39,7 +44,9 @@ export default function InlineNameEditor({
     formState: { errors },
   } = useForm<CurriculumNameValues>({
     resolver: zodResolver(curriculumNameSchema),
-    defaultValues: { name: value },
+    defaultValues: {
+      name: value,
+    },
   });
 
   useEffect(() => {
@@ -59,6 +66,7 @@ export default function InlineNameEditor({
         <Input
           {...register("name")}
           autoFocus
+          maxLength={255}
           aria-label={t("common.editName")}
           aria-invalid={Boolean(errors.name)}
           className="h-8 min-w-0 rounded-none border-gray-200 bg-white px-2 text-sm focus-visible:border-orange-400"

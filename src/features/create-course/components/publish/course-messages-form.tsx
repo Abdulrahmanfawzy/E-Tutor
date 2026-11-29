@@ -2,8 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Controller, type Control } from "react-hook-form";
-import { PublishCourseFormValues } from "../../schemas/course-schema";
-
+import type { PublishCourseFormValues } from "../../schemas/course-schema";
 
 interface CourseMessagesFormProps {
   control: Control<PublishCourseFormValues>;
@@ -55,13 +54,13 @@ export default function CourseMessagesForm({
                     {...field}
                     id={item.name}
                     rows={4}
-                    maxLength={500}
+                    maxLength={2000}
                     placeholder={t(item.placeholderKey)}
                     aria-invalid={Boolean(fieldState.error)}
                     aria-describedby={
                       fieldState.error ? `${item.name}-error` : undefined
                     }
-                    className="h-[120px] w-full resize-none border border-gray-100 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition-colors placeholder:text-gray-500 focus:border-orange-400 aria-invalid:border-red-400"
+                    className="h-30 w-full resize-none border border-gray-100 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition-colors placeholder:text-gray-500 focus:border-orange-400 aria-invalid:border-red-400"
                   />
 
                   {fieldState.error && (

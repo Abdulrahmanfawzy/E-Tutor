@@ -7,26 +7,28 @@ import { X } from "lucide-react";
 
 interface CurriculumUploadDialogProps {
   open: boolean;
-  contentType: "Video" | "Attach File";
   onOpenChange: (open: boolean) => void;
-  onConfirm: (file: File) => void;
+  onConfirm: (file: File) => Promise<void>;
 }
 
-const MAX_VIDEO_SIZE = 4 * 1024 * 1024 * 1024;
+const MAX_FILE_SIZE = 100 * 1024 * 1024;
+
+const ALLOWED_EXTENSIONS = /\.(pdf|zip|docx|pptx)$/i;
 
 export default function CurriculumUploadDialog({
   open,
-  contentType,
   onOpenChange,
   onConfirm,
 }: CurriculumUploadDialogProps) {
   const t = useTranslations("createCourse");
+
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
+
   const [error, setError] = useState("");
 
-  const isVideo = contentType === "Video";
+  const [isUploading, setIsUploading] = useState(false);
 
   useEffect(() => {
     if (!open) {
@@ -45,32 +47,45 @@ export default function CurriculumUploadDialog({
     setError("");
     setSelectedFile(null);
 
-    if (isVideo && !file.type.startsWith("video/")) {
-      setError(t("uploadDialog.errors.invalidVideo"));
+    if (!ALLOWED_EXTENSIONS.test(file.name)) {
+      setError("Only PDF, ZIP, DOCX and PPTX files are supported.");
+
       return;
     }
 
-    if (isVideo && file.size > MAX_VIDEO_SIZE) {
-      setError(t("uploadDialog.errors.videoTooLarge"));
+    if (file.size > MAX_FILE_SIZE) {
+      setError("Attachment size cannot exceed 100 MB.");
       return;
     }
 
     setSelectedFile(file);
   };
 
-  const handleConfirm = () => {
-    if (!selectedFile) return;
+  const handleConfirm = async () => {
+    if (!selectedFile || isUploading) return;
 
-    onConfirm(selectedFile);
-    onOpenChange(false);
+    try {
+      setIsUploading(true);
+      setError("");
+
+      await onConfirm(selectedFile);
+
+      onOpenChange(false);
+    } catch (uploadError) {
+      setError(
+        uploadError instanceof Error
+          ? uploadError.message
+          : "Attachment upload failed.",
+      );
+    } finally {
+      setIsUploading(false);
+    }
   };
 
   const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
     event.preventDefault();
 
-    const file = event.dataTransfer.files?.[0];
-
-    handleFileSelect(file);
+    handleFileSelect(event.dataTransfer.files?.[0]);
   };
 
   return (
@@ -80,14 +95,11 @@ export default function CurriculumUploadDialog({
 
         <Dialog.Popup
           aria-describedby="curriculum-upload-description"
-          className="fixed top-1/2 left-1/2 z-50 w-[calc(100%-32px)] max-w-[557px] -translate-x-1/2 -translate-y-1/2 border border-gray-100 bg-white text-gray-900 shadow-xl outline-none"
+          className="fixed top-1/2 left-1/2 z-50 w-[calc(100%-32px)] max-w-139.25 -translate-x-1/2 -translate-y-1/2 border border-gray-100 bg-white text-gray-900 shadow-xl outline-none"
         >
-          {/* Header */}
-          <div className="flex h-[45px] items-center justify-between border-b border-gray-100 px-4">
+          <div className="flex h-11.25 items-center justify-between border-b border-gray-100 px-4">
             <Dialog.Title className="text-sm font-medium text-gray-900">
-              {isVideo
-                ? t("uploadDialog.videoTitle")
-                : t("uploadDialog.attachFileTitle")}
+              {t("uploadDialog.attachFileTitle")}
             </Dialog.Title>
 
             <Dialog.Close
@@ -98,97 +110,70 @@ export default function CurriculumUploadDialog({
             </Dialog.Close>
           </div>
 
-          {/* Content */}
           <div className="px-5 pt-5">
-            {isVideo ? (
-              <>
-                <div className="flex h-[42px] w-full border border-gray-100">
-                  <div
-                    className="flex min-w-0 flex-1 items-center truncate px-4 text-sm text-gray-400"
-                    title={selectedFile?.name}
+            <div
+              onDragOver={(event) => event.preventDefault()}
+              onDrop={handleDrop}
+              className="flex h-21.75 w-full flex-col items-center justify-center border border-gray-100 bg-white"
+            >
+              {selectedFile ? (
+                <>
+                  <p
+                    className="max-w-[90%] truncate text-sm font-medium text-gray-900"
+                    title={selectedFile.name}
                   >
-                    {selectedFile?.name || t("uploadDialog.uploadFiles")}
-                  </div>
+                    {selectedFile.name}
+                  </p>
 
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="h-full shrink-0 bg-gray-100 px-5 text-sm font-medium text-gray-900 transition-colors hover:bg-gray-200"
+                    className="mt-1 text-xs text-purple-500 hover:underline"
                   >
-                    {t("uploadDialog.uploadFile")}
+                    {t("uploadDialog.replaceFile")}
                   </button>
-                </div>
+                </>
+              ) : (
+                <>
+                  <p className="text-sm font-medium text-gray-900">
+                    {t("uploadDialog.attachFile")}
+                  </p>
 
-                <p
-                  id="curriculum-upload-description"
-                  className="mt-3 text-xs text-gray-600"
-                >
-                  <span className="font-semibold text-gray-900">
-                    {t("uploadDialog.noteLabel")}
-                  </span>{" "}
-                  {t("uploadDialog.note")}
-                </p>
-              </>
-            ) : (
-              <div
-                onDragOver={(event) => event.preventDefault()}
-                onDrop={handleDrop}
-                className="flex h-[87px] w-full flex-col items-center justify-center border border-gray-100 bg-white"
-              >
-                {selectedFile ? (
-                  <>
-                    <p
-                      className="max-w-[90%] truncate text-sm font-medium text-gray-900"
-                      title={selectedFile.name}
-                    >
-                      {selectedFile.name}
-                    </p>
-
+                  <p className="mt-2 text-xs text-gray-500">
+                    {t("uploadDialog.dragDrop")}{" "}
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="mt-1 text-xs text-purple-500 hover:underline"
+                      className="font-medium text-gray-600 hover:text-orange-500"
                     >
-                      {t("uploadDialog.replaceFile")}
+                      {t("uploadDialog.browseFile")}
                     </button>
-                  </>
-                ) : (
-                  <>
-                    <p className="text-sm font-medium text-gray-900">
-                      {t("uploadDialog.attachFile")}
-                    </p>
-
-                    <p className="mt-2 text-xs text-gray-500">
-                      {t("uploadDialog.dragDrop")}{" "}
-                      <button
-                        type="button"
-                        onClick={() => fileInputRef.current?.click()}
-                        className="font-medium text-gray-600 hover:text-orange-500"
-                      >
-                        {t("uploadDialog.browseFile")}
-                      </button>
-                    </p>
-                  </>
-                )}
-              </div>
-            )}
+                  </p>
+                </>
+              )}
+            </div>
 
             <input
               ref={fileInputRef}
               type="file"
-              accept={isVideo ? "video/*" : undefined}
+              accept=".pdf,.zip,.docx,.pptx"
               className="sr-only"
               tabIndex={-1}
-              aria-label={
-                isVideo
-                  ? t("uploadDialog.chooseVideoFile")
-                  : t("uploadDialog.chooseAttachment")
-              }
+              aria-label={t("uploadDialog.chooseAttachment")}
               onChange={(event) => {
                 handleFileSelect(event.target.files?.[0]);
+
                 event.target.value = "";
               }}
             />
+
+            <p
+              id="curriculum-upload-description"
+              className="mt-3 text-xs text-gray-500"
+            >
+              Supported formats: PDF, ZIP, DOCX and PPTX. Maximum file size: 100
+              MB.
+            </p>
 
             {error && (
               <p role="alert" className="mt-2 text-xs text-red-500">
@@ -197,25 +182,23 @@ export default function CurriculumUploadDialog({
             )}
           </div>
 
-          {/* Footer */}
           <div className="flex items-center justify-between gap-3 px-5 pb-5 pt-5">
             <button
               type="button"
+              disabled={isUploading}
               onClick={() => onOpenChange(false)}
-              className="h-[42px] min-w-[88px] bg-gray-50 px-5 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-100"
+              className="h-10.5 min-w-22 bg-gray-50 px-5 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-100 disabled:opacity-50"
             >
               {t("common.cancel")}
             </button>
 
             <button
               type="button"
-              disabled={!selectedFile}
+              disabled={!selectedFile || isUploading}
               onClick={handleConfirm}
-              className="h-[42px] min-w-[112px] bg-orange-400 px-5 text-sm font-semibold text-white transition-colors hover:bg-orange-500 disabled:cursor-not-allowed disabled:bg-orange-100 disabled:text-white"
+              className="h-10.5 min-w-28 bg-orange-400 px-5 text-sm font-semibold text-white transition-colors hover:bg-orange-500 disabled:cursor-not-allowed disabled:bg-orange-100 disabled:text-white"
             >
-              {isVideo
-                ? t("uploadDialog.uploadVideo")
-                : t("uploadDialog.attachFile")}
+              {isUploading ? "Uploading..." : t("uploadDialog.attachFile")}
             </button>
           </div>
         </Dialog.Popup>

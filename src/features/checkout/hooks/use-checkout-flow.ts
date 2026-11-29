@@ -1,9 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+
+import { useRolePermissions } from "@/lib/permissions/client";
 
 import type {
     CheckoutFieldErrors,
@@ -40,7 +41,7 @@ export function useCheckoutFlow({
     onSuccess,
 }: UseCheckoutFlowInput) {
     const t = useTranslations("Checkout");
-    const { status: authStatus } = useSession();
+    const { status: authStatus, role, isAdmin } = useRolePermissions();
 
     const [couponInput, setCouponInput] = useState(couponCode ?? "");
     const [appliedCoupon, setAppliedCoupon] = useState(couponCode ?? "");
@@ -126,6 +127,8 @@ export function useCheckoutFlow({
 
     return {
         authStatus,
+        role,
+        isAdmin,
         ...summary,
         couponInput,
         setCouponInput,

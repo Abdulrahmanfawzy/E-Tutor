@@ -1,4 +1,9 @@
 {
+  "Permissions": {
+    "adminCheckoutNotAllowed": "This account cannot use checkout.",
+    "adminGiftNotAllowed": "This account cannot gift courses.",
+    "adminWishlistNotAllowed": "This account cannot use the wishlist."
+  },
   "common": {
     "appName": "E-Tutor",
     "language": "Language",
@@ -682,6 +687,7 @@
       "buyNow": "Buy Now",
       "buyingNow": "Opening checkout...",
       "alreadyPurchased": "You already own this course.",
+      "adminPurchaseNotAllowed": "This account cannot purchase courses.",
       "goToMyCourses": "Go To My Courses",
       "linkCopied": "Course link copied.",
       "linkCopyFailed": "Couldn't copy the course link.",
@@ -814,6 +820,7 @@
     "moveToWishlist": "Move To Wishlist",
     "removeCourse": "Remove course",
     "emptyCart": "Your cart is empty",
+    "adminCartNotAllowed": "This account cannot use the shopping cart.",
     "emptyCartTitle": "Your cart is waiting for something great",
     "emptyCartDescription": "Explore our courses and add the ones you want to learn to your cart.",
     "browseCourses": "Browse courses",

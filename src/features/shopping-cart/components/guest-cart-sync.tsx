@@ -1,16 +1,16 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
+import { useRolePermissions } from "@/lib/permissions/client";
 import { useMergeGuestCart } from "../hooks/use-cart";
-import { getGuestCartIds } from "../utils/guest-cart";
+import { clearGuestCart, getGuestCartIds } from "../utils/guest-cart";
 
 /** Merges the guest cart once the session becomes authenticated. */
 export default function GuestCartSync() {
-    const { status } = useSession();
+    const { status, role, canMergeGuestCart } = useRolePermissions();
     const t = useTranslations("ShoppingCart");
     const { mutateAsync: mergeGuestCart } = useMergeGuestCart();
     const hasMerged = useRef(false);
@@ -25,6 +25,12 @@ export default function GuestCartSync() {
 
         const ids = getGuestCartIds();
         if (ids.length === 0) return;
+
+        // Admins have no student cart; discard any local cart they created as a guest.
+        if (role === "admin" || !canMergeGuestCart) {
+            clearGuestCart();
+            return;
+        }
 
         hasMerged.current = true;
 
@@ -46,7 +52,7 @@ export default function GuestCartSync() {
                 // Guest ids stay stored, so a later login/page load retries.
                 toast.error(error.message || t("guestCartMergeError"));
             });
-    }, [status, mergeGuestCart, t]);
+    }, [status, role, canMergeGuestCart, mergeGuestCart, t]);
 
     return null;
 }

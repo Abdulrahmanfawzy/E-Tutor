@@ -1,9 +1,9 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useSession } from "next-auth/react";
 
 import { cartQueryKey } from "@/features/shopping-cart/hooks/use-cart";
+import { useRolePermissions } from "@/lib/permissions/client";
 import {
     getCheckoutSummaryAction,
     payForCheckoutAction,
@@ -25,12 +25,12 @@ export const checkoutSummaryQueryKey = (params: CheckoutQuery) =>
 
 /** Loads the summary for the cart or a single "Buy Now" course. */
 export function useCheckoutSummary(params: CheckoutQuery) {
-    const { status } = useSession();
+    const { canCheckout } = useRolePermissions();
 
     return useQuery<CheckoutSummaryData, Error>({
         queryKey: checkoutSummaryQueryKey(params),
         queryFn: () => getCheckoutSummaryAction(params),
-        enabled: status === "authenticated",
+        enabled: canCheckout,
         staleTime: 15_000,
         // A coupon change creates a new key; keep the current total visible
         // while the new summary loads instead of replacing the whole form.

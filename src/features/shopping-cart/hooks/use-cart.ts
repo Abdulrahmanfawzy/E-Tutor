@@ -6,7 +6,8 @@ import {
     useQuery,
     useQueryClient,
 } from "@tanstack/react-query";
-import { useSession } from "next-auth/react";
+
+import { useRolePermissions } from "@/lib/permissions/client";
 
 import {
     addCourseToCartAction,
@@ -45,18 +46,18 @@ function useCartMutation<TVariables, TData extends CartData = CartData>(
 
 /** Keeps the authenticated user's cart cached on the client. */
 export function useCart() {
-    const { status } = useSession();
+    const { canUseAuthenticatedCart, status } = useRolePermissions();
 
     const query = useQuery<CartData, Error>({
         queryKey: cartQueryKey,
         queryFn: getCartAction,
-        enabled: status === "authenticated",
+        enabled: canUseAuthenticatedCart,
         staleTime: 30_000,
     });
 
     return {
         ...query,
-        isAuthenticated: status === "authenticated",
+        isAuthenticated: canUseAuthenticatedCart,
         isAuthLoading: status === "loading",
         isCourseInCart: (courseId: number | string) =>
             query.data?.items.some(

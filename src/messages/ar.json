@@ -1,4 +1,9 @@
 {
+  "Permissions": {
+    "adminCheckoutNotAllowed": "لا يمكن لهذا الحساب استخدام الدفع.",
+    "adminGiftNotAllowed": "لا يمكن لهذا الحساب إهداء الكورسات.",
+    "adminWishlistNotAllowed": "لا يمكن لهذا الحساب استخدام المفضلة."
+  },
   "common": {
     "appName": "إي-تيوتر",
     "language": "اللغة",
@@ -690,6 +695,7 @@
       "buyNow": "اشترِ الآن",
       "buyingNow": "جارٍ فتح الدفع...",
       "alreadyPurchased": "أنت تمتلك هذا الكورس بالفعل.",
+      "adminPurchaseNotAllowed": "لا يمكن لهذا الحساب شراء الكورسات.",
       "goToMyCourses": "اذهب إلى دوراتي",
       "linkCopied": "تم نسخ رابط الكورس.",
       "linkCopyFailed": "تعذّر نسخ رابط الكورس.",
@@ -1088,6 +1094,7 @@
     "moveToWishlist": "نقل إلى المفضلة",
     "removeCourse": "حذف الكورس",
     "emptyCart": "سلتك فارغة",
+    "adminCartNotAllowed": "لا يمكن لهذا الحساب استخدام سلة التسوق.",
     "emptyCartTitle": "سلتك في انتظار كورس جديد",
     "emptyCartDescription": "تصفّح كورساتنا وأضف ما تريد تعلّمه إلى سلتك.",
     "browseCourses": "تصفّح الكورسات",

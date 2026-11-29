@@ -30,10 +30,12 @@ export default function CheckoutForm({
     compact = false,
 }: CheckoutFormProps) {
     const t = useTranslations("Checkout");
+    const permissionsT = useTranslations("Permissions");
     const fieldId = useId().replace(/:/g, "");
 
     const {
         authStatus,
+        isAdmin,
         data,
         isLoading,
         isFetching,
@@ -52,6 +54,16 @@ export default function CheckoutForm({
         updatePayment,
         submit,
     } = useCheckoutFlow({ courseId, couponCode, gift, onSuccess });
+
+    if (isAdmin) {
+        return (
+            <div className="rounded-sm border border-gray-100 bg-white px-4 py-12 text-center">
+                <p className="text-sm text-gray-600">
+                    {permissionsT("adminCheckoutNotAllowed")}
+                </p>
+            </div>
+        );
+    }
 
     if (authStatus === "unauthenticated") {
         return (

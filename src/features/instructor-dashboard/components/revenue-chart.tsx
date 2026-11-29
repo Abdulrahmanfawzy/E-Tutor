@@ -12,6 +12,16 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getRevenue } from "../api/revenue-chart-api";
 import PeriodSelect from "./period-select";
+import LoadingSkeleton from "@/components/common/loading-skeleton";
+import ErrorState from "@/components/common/error-state";
+
+type RevenueChartProps = {
+  chartData?: {
+    key: string;
+    label: string;
+    value: number;
+  }[];
+};
 
 const chartConfig = {
   value: { label: "Revenue", color: "var(--color-purple-400)" },
@@ -19,39 +29,44 @@ const chartConfig = {
 
 
 
-export default function RevenueChart() {
+export default function RevenueChart({ chartData }: RevenueChartProps) {
 
   const[period,setPeriod]=useState("month");
-  const {data,error,isLoading}= useQuery({
+  const {data,error,isLoading,refetch}= useQuery({
    queryKey: ["revenue", period],
    queryFn: ()=> getRevenue(period),
+     enabled: !chartData,
   });
 
-if (isLoading) {
-  return <div>Loading...</div>;
+if (!chartData && isLoading) {
+  return <LoadingSkeleton/>;
 }
 
 if (error) {
-  return <div>Failed to load revenue</div>;
+  return <ErrorState onRetry={refetch} />;
 }
 
+const series = chartData ?? data?.data.series ?? [];
   return (
+    
    <>
    <DashboardCard title="Revenue"
-               action={
-    <PeriodSelect
-      options={[
-        { label: "Week", value: "week" },
-        { label: "Month", value: "month" },
-        { label: "Year", value: "year" },
-      ]}
-      defaultValue="month"
-      onChange={setPeriod}
-    />
-  } 
+              action={
+    !chartData ? (
+      <PeriodSelect
+        options={[
+          { label: "Week", value: "week" },
+          { label: "Month", value: "month" },
+          { label: "Year", value: "year" },
+        ]}
+        defaultValue="month"
+        onChange={setPeriod}
+      />
+    ) : undefined
+  }
    >
      <ChartContainer config={chartConfig} className="h-56 w-full">
-      <AreaChart data={data?.data.series??[]}>
+      <AreaChart data={series}>
         <CartesianGrid vertical={false} />
         <XAxis dataKey="label" tickLine={false} axisLine={false}  interval={9} />
         <YAxis tickLine={false} axisLine={false} />

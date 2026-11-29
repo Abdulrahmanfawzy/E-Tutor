@@ -30,7 +30,16 @@
       "dontHaveAccount": "ليس لديك حساب؟",
       "alreadyHaveAccount": "لديك حساب بالفعل؟",
       "createAccount": "إنشاء حساب",
-      "signIn": "تسجيل الدخول"
+      "signIn": "تسجيل الدخول",
+      "username": "اسم المستخدم",
+      "admin": "مسؤول",
+      "instructor": "مدرب",
+      "student": "طالب",
+      "dashboard": "لوحة التحكم",
+      "signOut": "تسجيل الخروج",
+      "logoutSuccess": "تم تسجيل الخروج بنجاح.",
+      "adminDashboard": "لوحة تحكم المسؤول",
+      "adminDashboardDescription": "إدارة منصة إي-تيوتر من مكان واحد."
     },
     "login": {
       "title": "تسجيل الدخول",
@@ -44,7 +53,8 @@
       "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
       "loginError": "تعذّر تسجيل الدخول الآن. حاول مرة أخرى.",
       "loginSuccess": "تم تسجيل الدخول بنجاح.",
-      "socialDivider": "تسجيل الدخول باستخدام"
+      "socialDivider": "تسجيل الدخول باستخدام",
+      "forgotPassword": "نسيت كلمة المرور؟"
     },
     "register": {
       "title": "إنشاء حسابك",
@@ -89,6 +99,29 @@
       "confirmPasswordRequired": "أعد إدخال كلمة المرور",
       "termsRequired": "يرجى الموافقة على الشروط والأحكام",
       "passwordsMismatch": "كلمتا المرور غير متطابقتين"
+    },
+    "forgotPassword": {
+      "title": "هل نسيت كلمة المرور؟",
+      "description": "أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة تعيين كلمة المرور.",
+      "email": "البريد الإلكتروني",
+      "emailPlaceholder": "أدخل بريدك الإلكتروني",
+      "submit": "إرسال رابط الاستعادة",
+      "submitting": "جارٍ الإرسال...",
+      "success": "إذا كان البريد مرتبطًا بحساب، فسيصلك رابط إعادة التعيين.",
+      "error": "تعذّر إرسال رابط الاستعادة الآن. حاول مرة أخرى.",
+      "backToLogin": "العودة إلى تسجيل الدخول"
+    },
+    "resetPassword": {
+      "title": "تعيين كلمة مرور جديدة",
+      "description": "اختر كلمة مرور جديدة لحسابك.",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور الجديدة",
+      "confirmPassword": "تأكيد كلمة المرور الجديدة",
+      "submit": "إعادة تعيين كلمة المرور",
+      "submitting": "جارٍ إعادة التعيين...",
+      "success": "تم تغيير كلمة المرور. سجّل الدخول باستخدام كلمة المرور الجديدة.",
+      "error": "تعذّر تغيير كلمة المرور الآن. حاول مرة أخرى.",
+      "missingToken": "رمز إعادة التعيين غير موجود. افتح الرابط الموجود في بريدك مرة أخرى."
     }
   },
   "adminDashboard": {
@@ -241,6 +274,14 @@
   "courseCategories": {
     "title": "استكشف فئات الدورات",
     "description": "اكتشف المهارات التي تحتاجها وتعلّم من خبراء الصناعة.",
+    "bestSellingTitle": "أفضل الكورسات مبيعًا في {category}",
+    "popularInstructorsTitle": "أشهر المدربين في {category}",
+    "courseCount": "{count} كورس",
+    "students": "طالب",
+    "previousTools": "الأدوات السابقة",
+    "nextTools": "الأدوات التالية",
+    "viewCourseDetails": "عرض تفاصيل كورس {title}",
+    "loadError": "تعذر تحميل بيانات الفئة. يُرجى المحاولة مرة أخرى.",
     "catalog": {
       "title": "كل الدورات",
       "searchPlaceholder": "ابحث في الدورات...",
@@ -296,7 +337,11 @@
     }
   },
   "dashboard": {
-     "periods": { "today": "اليوم", "week": "هذا الأسبوع", "month": "هذا الشهر" },
+    "periods": {
+      "today": "اليوم",
+      "week": "هذا الأسبوع",
+      "month": "هذا الشهر"
+    },
     "sidebar": {
       "dashboard": "لوحة التحكم",
       "createCourse": "أنشئ دورة جديدة",
@@ -322,12 +367,12 @@
       "terms": "الشروط والأحكام"
     },
     "cards": {
-  "recentActivity": "آخر النشاطات",
-  "revenue": "الإيرادات",
-  "profileView": "مشاهدات الملف الشخصي",
-  "courseRating": "التقييم العام للكورس",
-  "courseOverview": "نظرة عامة على الكورس"
-}
+      "recentActivity": "آخر النشاطات",
+      "revenue": "الإيرادات",
+      "profileView": "مشاهدات الملف الشخصي",
+      "courseRating": "التقييم العام للكورس",
+      "courseOverview": "نظرة عامة على الكورس"
+    }
   },
   "messages": {
     "sidebar": {
@@ -382,7 +427,6 @@
       "removeNamed": "إزالة {name}",
       "deleteNamed": "حذف {name}",
       "editNamed": "تعديل {name}"
-     
     },
     "metadata": {
       "advancedTitle": "إنشاء دورة | إيدوغارد",
@@ -754,122 +798,171 @@
       "viewed": "مشاهدات الطلاب"
     }
   },
-  "courseCategories": {
-    "bestSellingTitle": "أكثر الدورات مبيعًا في {category}",
-    "popularTools": "الأدوات الشائعة",
-    "popularKeywords": "الكلمات المفتاحية الشائعة:",
-    "popularInstructorsTitle": "أشهر المدرّسين في {category}",
-    "courseCount": "{count} دورة",
-    "students": "طالب",
-    "previousTools": "الأدوات السابقة",
-    "nextTools": "الأدوات التالية",
-    "viewCourseDetails": "عرض تفاصيل الدورة: {title}",
-    "loadError": "تعذّر تحميل بيانات التصنيف. حاول مرة أخرى."
-  },
-  "ShoppingCart": {
-    "home": "الرئيسية",
-    "pageTitle": "سلة التسوق",
-    "breadcrumbHome": "الرئيسية",
-    "breadcrumbCart": "سلة التسوق",
-    "cartTitle": "سلة التسوق",
-    "course": "الكورس",
-    "prices": "السعر",
-    "action": "الإجراء",
-    "courseBy": "المحاضر:",
-    "review": "تقييم",
-    "moveToWishlist": "إضافة إلى المفضلة",
-    "removeCourse": "حذف الكورس",
-    "emptyCart": "سلة التسوق فارغة",
-    "subtotal": "المجموع الفرعي",
-    "couponDiscount": "خصم الكوبون",
-    "taxes": "الضرائب",
-    "total": "الإجمالي:",
-    "proceedToCheckout": "إتمام عملية الدفع",
-    "applyCoupon": "استخدم كود الخصم",
-    "couponPlaceholder": "كود الخصم",
-    "apply": "تطبيق",
-    "navbar": {
-      "browse": "تصفح",
-      "searchPlaceholder": "عن ماذا تبحث؟",
-      "notifications": "الإشعارات",
-      "wishlist": "المفضلة",
-      "cart": "سلة التسوق",
-      "createAccount": "إنشاء حساب",
-      "signIn": "تسجيل الدخول"
-    }
-  }
-  ,
   "instructorEarning": {
-  "stats": {
-    "totalRevenue": "إجمالي الإيرادات",
-    "currentBalance": "الرصيد الحالي",
-    "totalWithdrawals": "إجمالي السحوبات",
-    "todayRevenue": "إيرادات اليوم"
-  },
-  "statistic": {
-    "title": "الإحصائيات",
-    "revenue": "الإيرادات"
-  },
-  "cards": {
-    "title": "البطاقات",
-    "expires": "تنتهي في",
-    "cardName": "اسم البطاقة",
-    "addNewCard": "إضافة بطاقة جديدة",
-    "previous": "البطاقة السابقة",
-    "next": "البطاقة التالية",
-    "options": "خيارات البطاقة",
-"copy": "نسخ رقم البطاقة"
-  },
-  "withdraw": {
-    "title": "اسحب أموالك",
-    "paymentMethod": "طريقة الدفع:",
-    "paypalNote": "ستتم إعادة توجيهك إلى موقع PayPal بعد مراجعة طلبك.",
-    "currentBalance": "الرصيد الحالي",
-    "withdrawMoney": "سحب الأموال"
-  },
-  "history": {
-    "title": "سجل السحب",
-    "date": "التاريخ",
-    "method": "الطريقة",
-    "amount": "المبلغ",
-    "status": "الحالة",
-    "cancelWithdraw": "إلغاء السحب",
-    "options": "خيارات",
-    "statuses": {
-      "pending": "قيد الانتظار",
-      "completed": "مكتمل",
-      "canceled": "ملغي"
+    "stats": {
+      "totalRevenue": "إجمالي الإيرادات",
+      "currentBalance": "الرصيد الحالي",
+      "totalWithdrawals": "إجمالي السحوبات",
+      "todayRevenue": "إيرادات اليوم"
+    },
+    "statistic": {
+      "title": "الإحصائيات",
+      "revenue": "الإيرادات"
+    },
+    "cards": {
+      "title": "البطاقات",
+      "expires": "تنتهي في",
+      "cardName": "اسم البطاقة",
+      "addNewCard": "إضافة بطاقة جديدة",
+      "previous": "البطاقة السابقة",
+      "next": "البطاقة التالية",
+      "options": "خيارات البطاقة",
+      "copy": "نسخ رقم البطاقة"
+    },
+    "withdraw": {
+      "title": "اسحب أموالك",
+      "paymentMethod": "طريقة الدفع:",
+      "paypalNote": "ستتم إعادة توجيهك إلى موقع PayPal بعد مراجعة طلبك.",
+      "currentBalance": "الرصيد الحالي",
+      "withdrawMoney": "سحب الأموال"
+    },
+    "history": {
+      "title": "سجل السحب",
+      "date": "التاريخ",
+      "method": "الطريقة",
+      "amount": "المبلغ",
+      "status": "الحالة",
+      "cancelWithdraw": "إلغاء السحب",
+      "options": "خيارات",
+      "statuses": {
+        "pending": "قيد الانتظار",
+        "completed": "مكتمل",
+        "canceled": "ملغي"
+      }
+    },
+    "addCard": {
+      "title": "بطاقة دفع جديدة",
+      "name": "الاسم",
+      "namePlaceholder": "الاسم على البطاقة",
+      "cardNumber": "رقم البطاقة",
+      "cardNumberPlaceholder": "رقم البطاقة",
+      "expiry": "الشهر / السنة",
+      "cvc": "CVC",
+      "cvcPlaceholder": "رمز الأمان",
+      "cancel": "إلغاء",
+      "submit": "إضافة البطاقة"
     }
   },
-
-  "addCard": {
-  "title": "بطاقة دفع جديدة",
-  "name": "الاسم",
-  "namePlaceholder": "الاسم على البطاقة",
-  "cardNumber": "رقم البطاقة",
-  "cardNumberPlaceholder": "رقم البطاقة",
-  "expiry": "الشهر / السنة",
-  "cvc": "CVC",
-  "cvcPlaceholder": "رمز الأمان",
-  "cancel": "إلغاء",
-  "submit": "إضافة البطاقة"
-}
-},
-"studentCourses": {
-  "title": "الكورسات ({count})",
-  "filters": {
-    "search": "بحث",
-    "searchPlaceholder": "ابحث في كورساتك...",
-    "sortBy": "ترتيب حسب",
-    "status": "الحالة",
-    "teacher": "المدرّس"
+  "studentCourses": {
+    "title": "الكورسات ({count})",
+    "filters": {
+      "search": "بحث",
+      "searchPlaceholder": "ابحث في كورساتك...",
+      "sortBy": "ترتيب حسب",
+      "status": "الحالة",
+      "teacher": "المدرّس"
+    },
+    "sort": {
+      "latest": "الأحدث",
+      "oldest": "الأقدم",
+      "progress": "التقدّم"
+    },
+    "status": {
+      "all": "كل الكورسات",
+      "inProgress": "قيد التقدّم",
+      "completed": "مكتمل"
+    },
+    "teacher": {
+      "all": "كل المدرّسين"
+    },
+    "card": {
+      "watchLecture": "شاهد المحاضرة",
+      "completed": "مكتمل"
+    }
   },
-  "sort": { "latest": "الأحدث", "oldest": "الأقدم", "progress": "التقدّم" },
-  "status": { "all": "كل الكورسات", "inProgress": "قيد التقدّم", "completed": "مكتمل" },
-  "teacher": { "all": "كل المدرّسين" },
-  "card": { "watchLecture": "شاهد المحاضرة", "completed": "مكتمل" }
-},
- "courseListing": {
+  "sort": {
+    "latest": "الأحدث",
+    "oldest": "الأقدم",
+    "progress": "التقدّم"
+  },
+  "status": {
+    "all": "كل الكورسات",
+    "inProgress": "قيد التقدّم",
+    "completed": "مكتمل"
+  },
+  "teacher": {
+    "all": "كل المدرّسين"
+  },
+  "card": {
+    "watchLecture": "شاهد المحاضرة",
+    "completed": "مكتمل"
+  },
+  "topbar": {
+    "greeting": "صباح الخير",
+    "settings": "الإعدادات",
+    "search": "بحث ...."
+  },
+  "settings": {
+    "accountSettings": "إعدادات الحساب",
+    "fullName": "الاسم الكامل",
+    "firstName": "الاسم الأول",
+    "lastName": "اسم العائلة",
+    "username": "اسم المستخدم",
+    "phoneNumber": "رقم الهاتف",
+    "phonePlaceholder": "رقم هاتفك...",
+    "title": "المسمى",
+    "titlePlaceholder": "مسماك الوظيفي أو مهنتك أو نبذة قصيرة عنك",
+    "biography": "النبذة التعريفية",
+    "biographyPlaceholder": "اكتب نبذة عنك...",
+    "uploadPhoto": "رفع صورة",
+    "imageHint": "يجب ألا يزيد حجم الصورة عن 1 ميجابايت، ويجب أن تكون نسبتها 1:1",
+    "saveChanges": "حفظ التغييرات",
+    "deleteAccount": "حذف الحساب"
+  },
+  "socialProfile": {
+    "title": "الحسابات الاجتماعية",
+    "personalWebsite": "الموقع الشخصي",
+    "websitePlaceholder": "الموقع الشخصي أو رابط معرض أعمالك...",
+    "usernamePlaceholder": "اسم المستخدم",
+    "phonePlaceholder": "رقم الهاتف",
+    "linkedin": "لينكدإن",
+    "instagram": "إنستغرام",
+    "facebook": "فيسبوك",
+    "youtube": "يوتيوب",
+    "whatsapp": "واتساب",
+    "twitter": "تويتر",
+    "saveChanges": "حفظ التغييرات"
+  },
+  "changePassword": {
+    "title": "تغيير كلمة المرور",
+    "currentPassword": "كلمة المرور الحالية",
+    "newPassword": "كلمة المرور الجديدة",
+    "confirmPassword": "تأكيد كلمة المرور",
+    "passwordPlaceholder": "كلمة المرور",
+    "confirmPlaceholder": "أكّد كلمة المرور الجديدة",
+    "showPassword": "إظهار كلمة المرور",
+    "hidePassword": "إخفاء كلمة المرور",
+    "errCurrent": "أدخل كلمة المرور الحالية.",
+    "errNew": "أدخل كلمة المرور الجديدة.",
+    "errMismatch": "كلمتا المرور غير متطابقتين.",
+    "success": "تم تغيير كلمة المرور بنجاح.",
+    "saving": "جار الحفظ...",
+    "saveChanges": "حفظ التغييرات"
+  },
+  "notifications": {
+    "title": "الإشعارات",
+    "buyCourse": "أريد أن أعرف من اشترى دورتي.",
+    "writeReview": "أريد أن أعرف من كتب تقييمًا على دوراتي.",
+    "commentLecture": "أريد أن أعرف من علّق على محاضرتي.",
+    "downloadNotes": "أريد أن أعرف من حمّل ملاحظات محاضرتي.",
+    "replyComment": "أريد أن أعرف من ردّ على تعليقي.",
+    "profileVisits": "أريد أن أعرف يوميًا عدد الأشخاص الذين زاروا ملفي الشخصي.",
+    "downloadAttachment": "أريد أن أعرف من حمّل الملف المرفق بمحاضرتي.",
+    "saved": "تم حفظ تفضيلات الإشعارات.",
+    "saving": "جار الحفظ...",
+    "saveChanges": "حفظ التغييرات"
+  },
+  "courseListing": {
     "searchPlaceholder": "ابحث عن الدورات...",
     "searchLabel": "البحث عن الدورات",
     "clearSearch": "مسح",
@@ -923,11 +1016,11 @@
       },
       "rating": "التقييم",
       "ratingOptions": {
-        "5": "5 نجوم",
-        "4": "4 نجوم فأكثر",
-        "3": "3 نجوم فأكثر",
+        "1": "نجمة فأكثر",
         "2": "نجمتان فأكثر",
-        "1": "نجمة فأكثر"
+        "3": "3 نجوم فأكثر",
+        "4": "4 نجوم فأكثر",
+        "5": "5 نجوم"
       },
       "courseLevel": "مستوى الدورة",
       "levels": {
@@ -962,7 +1055,13 @@
     "emptyDescription": "جرّب تغيير البحث أو الفلاتر.",
     "clearFilters": "مسح جميع الفلاتر",
     "students": "طالب",
-    "viewCourseDetails": "عرض تفاصيل الدورة {title}"
+    "viewCourseDetails": "عرض تفاصيل الدورة {title}",
+    "relatedCourses": {
+      "title": "كورسات ذات صلة",
+      "viewAll": "عرض الكل",
+      "viewLess": "عرض أقل",
+      "error": "حدث خطأ أثناء تحميل الكورسات.",
+      "empty": "لا توجد كورسات ذات صلة."
+    }
   }
-
 }

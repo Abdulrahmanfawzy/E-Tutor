@@ -30,7 +30,16 @@
       "dontHaveAccount": "Don't have an account?",
       "alreadyHaveAccount": "Already have an account?",
       "createAccount": "Create Account",
-      "signIn": "Sign In"
+      "signIn": "Sign In",
+      "username": "Username",
+      "admin": "Administrator",
+      "instructor": "Instructor",
+      "student": "Student",
+      "dashboard": "Dashboard",
+      "signOut": "Sign out",
+      "logoutSuccess": "You have been signed out.",
+      "adminDashboard": "Admin dashboard",
+      "adminDashboardDescription": "Manage E-Tutor from one place."
     },
     "login": {
       "title": "Sign In",
@@ -44,7 +53,8 @@
       "invalidCredentials": "The email or password is incorrect.",
       "loginError": "Unable to sign in right now. Please try again.",
       "loginSuccess": "You are now signed in.",
-      "socialDivider": "SIGN IN WITH"
+      "socialDivider": "SIGN IN WITH",
+      "forgotPassword": "Forgot password?"
     },
     "register": {
       "title": "Create your account",
@@ -89,6 +99,29 @@
       "confirmPasswordRequired": "Confirm your password",
       "termsRequired": "Please accept the terms",
       "passwordsMismatch": "Passwords do not match"
+    },
+    "forgotPassword": {
+      "title": "Forgot your password?",
+      "description": "Enter your email and we’ll send you a password reset link.",
+      "email": "Email",
+      "emailPlaceholder": "Email address",
+      "submit": "Send reset link",
+      "submitting": "Sending...",
+      "success": "If an account matches that email, a reset link has been sent.",
+      "error": "Unable to send a reset link right now. Please try again.",
+      "backToLogin": "Back to sign in"
+    },
+    "resetPassword": {
+      "title": "Set a new password",
+      "description": "Choose a new password for your account.",
+      "email": "Email",
+      "password": "New password",
+      "confirmPassword": "Confirm new password",
+      "submit": "Reset password",
+      "submitting": "Resetting...",
+      "success": "Your password was reset. Sign in with your new password.",
+      "error": "Unable to reset the password right now. Please try again.",
+      "missingToken": "The reset token is missing. Open the link from your email again."
     }
   },
   "adminDashboard": {
@@ -241,6 +274,14 @@
   "courseCategories": {
     "title": "Explore course categories",
     "description": "Discover the skills you need and learn from industry experts.",
+    "bestSellingTitle": "Best selling courses in {category}",
+    "popularInstructorsTitle": "Popular instructors in {category}",
+    "courseCount": "{count} courses",
+    "students": "students",
+    "previousTools": "Previous tools",
+    "nextTools": "Next tools",
+    "viewCourseDetails": "View course details for {title}",
+    "loadError": "Unable to load category data. Please try again.",
     "catalog": {
       "title": "All courses",
       "searchPlaceholder": "Search courses...",
@@ -288,7 +329,11 @@
     }
   },
   "dashboard": {
-    "periods": { "today": "Today", "week": "This week", "month": "This month" },
+    "periods": {
+      "today": "Today",
+      "week": "This week",
+      "month": "This month"
+    },
     "sidebar": {
       "dashboard": "Dashboard",
       "createCourse": "Create New Course",
@@ -314,12 +359,12 @@
       "terms": "Terms & Condition"
     },
     "cards": {
-  "recentActivity": "Recent Activity",
-  "revenue": "Revenue",
-  "profileView": "Profile View",
-  "courseRating": "Overall Course Rating",
-  "courseOverview": "Course Overview"
-}
+      "recentActivity": "Recent Activity",
+      "revenue": "Revenue",
+      "profileView": "Profile View",
+      "courseRating": "Overall Course Rating",
+      "courseOverview": "Course Overview"
+    }
   },
   "messages": {
     "sidebar": {
@@ -374,7 +419,6 @@
       "removeNamed": "Remove {name}",
       "deleteNamed": "Delete {name}",
       "editNamed": "Edit {name}"
-      
     },
     "metadata": {
       "advancedTitle": "Create Course | Eduguard",
@@ -747,18 +791,6 @@
       "viewed": "Students viewed"
     }
   },
-  "courseCategories": {
-    "bestSellingTitle": "Best selling courses in {category}",
-    "popularTools": "Popular tools",
-    "popularKeywords": "Popular keywords:",
-    "popularInstructorsTitle": "Popular instructors in {category}",
-    "courseCount": "{count} courses",
-    "students": "students",
-    "previousTools": "Previous tools",
-    "nextTools": "Next tools",
-    "viewCourseDetails": "View course details for {title}",
-    "loadError": "Unable to load category data. Please try again."
-  },
   "ShoppingCart": {
     "home": "Home",
     "pageTitle": "Shopping Cart",
@@ -792,74 +824,169 @@
     }
   },
   "instructorEarning": {
-  "stats": {
-    "totalRevenue": "Total Revenue",
-    "currentBalance": "Current Balance",
-    "totalWithdrawals": "Total Withdrawals",
-    "todayRevenue": "Today Revenue"
-  },
-  "statistic": {
-    "title": "Statistic",
-    "revenue": "Revenue"
-  },
-  "cards": {
-    "title": "Cards",
-    "expires": "Expires",
-    "cardName": "Card name",
-    "addNewCard": "Add new card",
-    "previous": "Previous card",
-    "next": "Next card",
-    "options": "Card options",
-    "copy": "Copy card number"
-  },
-  "withdraw": {
-    "title": "Withdraw your money",
-    "paymentMethod": "Payment method:",
-    "paypalNote": "You will be redirected to the PayPal site after reviewing your order.",
-    "currentBalance": "Current Balance",
-    "withdrawMoney": "Withdraw Money"
-  },
-  "history": {
-    "title": "Withdraw History",
-    "date": "Date",
-    "method": "Method",
-    "amount": "Amount",
-    "status": "Status",
-    "cancelWithdraw": "Cancel Withdraw",
-    "options": "Options",
-    "statuses": {
-      "pending": "Pending",
-      "completed": "Completed",
-      "canceled": "Canceled"
+    "stats": {
+      "totalRevenue": "Total Revenue",
+      "currentBalance": "Current Balance",
+      "totalWithdrawals": "Total Withdrawals",
+      "todayRevenue": "Today Revenue"
+    },
+    "statistic": {
+      "title": "Statistic",
+      "revenue": "Revenue"
+    },
+    "cards": {
+      "title": "Cards",
+      "expires": "Expires",
+      "cardName": "Card name",
+      "addNewCard": "Add new card",
+      "previous": "Previous card",
+      "next": "Next card",
+      "options": "Card options",
+      "copy": "Copy card number"
+    },
+    "withdraw": {
+      "title": "Withdraw your money",
+      "paymentMethod": "Payment method:",
+      "paypalNote": "You will be redirected to the PayPal site after reviewing your order.",
+      "currentBalance": "Current Balance",
+      "withdrawMoney": "Withdraw Money"
+    },
+    "history": {
+      "title": "Withdraw History",
+      "date": "Date",
+      "method": "Method",
+      "amount": "Amount",
+      "status": "Status",
+      "cancelWithdraw": "Cancel Withdraw",
+      "options": "Options",
+      "statuses": {
+        "pending": "Pending",
+        "completed": "Completed",
+        "canceled": "Canceled"
+      }
+    },
+    "addCard": {
+      "title": "New Payment Card",
+      "name": "Name",
+      "namePlaceholder": "Name on card",
+      "cardNumber": "Card Number",
+      "cardNumberPlaceholder": "Label",
+      "expiry": "MM / YY",
+      "cvc": "CVC",
+      "cvcPlaceholder": "Security Code",
+      "cancel": "Cancel",
+      "submit": "Add Card"
     }
   },
-  "addCard": {
-  "title": "New Payment Card",
-  "name": "Name",
-  "namePlaceholder": "Name on card",
-  "cardNumber": "Card Number",
-  "cardNumberPlaceholder": "Label",
-  "expiry": "MM / YY",
-  "cvc": "CVC",
-  "cvcPlaceholder": "Security Code",
-  "cancel": "Cancel",
-  "submit": "Add Card"
-}
-},
-"studentCourses": {
-  "title": "Courses ({count})",
-  "filters": {
-    "search": "Search",
-    "searchPlaceholder": "Search in your courses...",
-    "sortBy": "Sort by",
-    "status": "Status",
-    "teacher": "Teacher"
+  "studentCourses": {
+    "title": "Courses ({count})",
+    "filters": {
+      "search": "Search",
+      "searchPlaceholder": "Search in your courses...",
+      "sortBy": "Sort by",
+      "status": "Status",
+      "teacher": "Teacher"
+    },
+    "sort": {
+      "latest": "Latest",
+      "oldest": "Oldest",
+      "progress": "Progress"
+    },
+    "status": {
+      "all": "All Courses",
+      "inProgress": "In progress",
+      "completed": "Completed"
+    },
+    "teacher": {
+      "all": "All Teachers"
+    },
+    "card": {
+      "watchLecture": "Watch Lecture",
+      "completed": "Completed"
+    }
   },
-  "sort": { "latest": "Latest", "oldest": "Oldest", "progress": "Progress" },
-  "status": { "all": "All Courses", "inProgress": "In progress", "completed": "Completed" },
-  "teacher": { "all": "All Teachers" },
-  "card": { "watchLecture": "Watch Lecture", "completed": "Completed" }
-},
+  "sort": {
+    "latest": "Latest",
+    "oldest": "Oldest",
+    "progress": "Progress"
+  },
+  "status": {
+    "all": "All Courses",
+    "inProgress": "In progress",
+    "completed": "Completed"
+  },
+  "teacher": {
+    "all": "All Teachers"
+  },
+  "card": {
+    "watchLecture": "Watch Lecture",
+    "completed": "Completed"
+  },
+  "topbar": {
+    "greeting": "Good Morning",
+    "settings": "Settings",
+    "search": "Search ...."
+  },
+  "settings": {
+    "accountSettings": "Account Settings",
+    "fullName": "Full name",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "username": "Username",
+    "phoneNumber": "Phone Number",
+    "phonePlaceholder": "Your Phone number...",
+    "title": "Title",
+    "titlePlaceholder": "Your title, profession or small biography",
+    "biography": "Biography",
+    "biographyPlaceholder": "Write a short biography...",
+    "uploadPhoto": "Upload Photo",
+    "imageHint": "Image size should be under 1MB and image ratio needs to be 1:1",
+    "saveChanges": "Save Changes",
+    "deleteAccount": "Delete Account"
+  },
+  "socialProfile": {
+    "title": "Social Profile",
+    "personalWebsite": "Personal Website",
+    "websitePlaceholder": "Personal website or portfolio url...",
+    "usernamePlaceholder": "Username",
+    "phonePlaceholder": "Phone number",
+    "linkedin": "LinkedIn",
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "youtube": "Youtube",
+    "whatsapp": "Whatsapp",
+    "twitter": "Twitter",
+    "saveChanges": "Save Changes"
+  },
+  "changePassword": {
+    "title": "Change password",
+    "currentPassword": "Current Password",
+    "newPassword": "New Password",
+    "confirmPassword": "Confirm Password",
+    "passwordPlaceholder": "Password",
+    "confirmPlaceholder": "Confirm new password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "errCurrent": "Enter your current password.",
+    "errNew": "Enter a new password.",
+    "errMismatch": "Passwords do not match.",
+    "success": "Password changed successfully.",
+    "saving": "Saving...",
+    "saveChanges": "Save Changes"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "buyCourse": "I want to know who buy my course.",
+    "writeReview": "I want to know who write a review on my courses.",
+    "commentLecture": "I want to know who commented on my lecture.",
+    "downloadNotes": "I want to know who download my lecture notes.",
+    "replyComment": "I want to know who replied on my comment.",
+    "profileVisits": "I want to know daily how many people visited my profile.",
+    "downloadAttachment": "I want to know who download my lecture attach file.",
+    "saved": "Notification preferences saved.",
+    "saving": "Saving...",
+    "saveChanges": "Save Changes"
+  },
   "courseListing": {
     "searchPlaceholder": "Search courses...",
     "searchLabel": "Search courses",
@@ -914,11 +1041,11 @@
       },
       "rating": "Rating",
       "ratingOptions": {
-        "5": "5 Star",
-        "4": "4 Star & up",
-        "3": "3 Star & up",
+        "1": "1 Star & up",
         "2": "2 Star & up",
-        "1": "1 Star & up"
+        "3": "3 Star & up",
+        "4": "4 Star & up",
+        "5": "5 Star"
       },
       "courseLevel": "Course Level",
       "levels": {
@@ -953,6 +1080,13 @@
     "emptyDescription": "Try changing your search or filters.",
     "clearFilters": "Clear all filters",
     "students": "Students",
-    "viewCourseDetails": "View course details for {title}"
+    "viewCourseDetails": "View course details for {title}",
+    "relatedCourses": {
+      "title": "Related Courses",
+      "viewAll": "View All",
+      "viewLess": "View Less",
+      "error": "Failed to load related courses.",
+      "empty": "No related courses found."
+    }
   }
 }

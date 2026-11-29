@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 
@@ -10,6 +10,7 @@ import CurriculumFooter from "./curriculum-footer";
 import CurriculumHeader from "./curriculum-header";
 import CurriculumSection from "./curriculum-section";
 
+import { useCourseCreation } from "../../context/course-creation-context";
 import { useCurriculum } from "../../hooks/use-curriculum";
 
 import type { ApiCurriculumSection } from "../../types/curriculum-api.types";
@@ -31,6 +32,7 @@ export default function CurriculumPage({
 }: CurriculumPageProps) {
   const t = useTranslations("createCourse");
   const router = useRouter();
+  const { setCourseId, setCurriculum } = useCourseCreation();
 
   const {
     sections,
@@ -51,6 +53,22 @@ export default function CurriculumPage({
 
     saveNotes,
   } = useCurriculum(courseId, initialCurriculum);
+
+  useEffect(() => {
+    setCourseId(courseId);
+    setCurriculum(
+      sections.map((section) => ({
+        id: String(section.id),
+        title: section.title,
+        lectures: section.lectures.map((lecture) => ({
+          id: String(lecture.id),
+          title: lecture.title,
+          description: lecture.description ?? undefined,
+          lectureNotes: lecture.notes ?? undefined,
+        })),
+      })),
+    );
+  }, [courseId, sections, setCourseId, setCurriculum]);
 
   const [feedback, setFeedback] = useState("");
   const [feedbackError, setFeedbackError] = useState(false);

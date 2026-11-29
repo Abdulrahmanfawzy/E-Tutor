@@ -1,7 +1,10 @@
 import type { StaticImageData } from "next/image";
 import type { ComponentProps } from "react";
+
 import { Button } from "@/components/ui/button";
-import { type LucideIcon } from "lucide-react";
+
+import type { LucideIcon } from "lucide-react";
+
 export type InfoSectionSize = "sm" | "default" | "lg";
 
 export interface InstructorStat {
@@ -42,16 +45,21 @@ export interface InfoSectionProps {
   description: string;
   descriptionClassName?: string;
   bullets?: string[];
+
   image: {
     src: StaticImageData;
     alt: string;
   };
+
   reverse?: boolean;
   className?: string;
   flipImage?: boolean;
+
   button?: {
     label: string;
+    action?: "openInstructorApplication";
     props?: Omit<ComponentProps<typeof Button>, "children">;
   };
+
   size?: InfoSectionSize;
 }

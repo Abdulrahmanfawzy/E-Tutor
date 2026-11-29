@@ -66,6 +66,11 @@ export async function proxy(request: NextRequest) {
     return redirectTo(request, locale, homePath);
   }
 
+  // Student-only areas (courses, wishlist, purchase history) exclude admins.
+  if (isStudentRoute && isAdmin) {
+    return redirectTo(request, locale, homePath);
+  }
+
   return handleLocale(request);
 }
 

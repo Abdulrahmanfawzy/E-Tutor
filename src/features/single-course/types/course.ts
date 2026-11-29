@@ -52,6 +52,8 @@ export interface Course {
   previewVideo?: string;
 
   price: CoursePrice;
+  inCart: boolean;
+  isEnrolled: boolean;
 
   discountPercentage: number;
   offerEndsInDays: number;

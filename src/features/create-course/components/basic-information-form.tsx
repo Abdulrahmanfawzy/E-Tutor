@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+
 import {
   Select,
   SelectContent,
@@ -14,13 +15,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+
 import { useRouter } from "@/i18n/navigation";
 
 import CourseFormField from "./course-form-field";
 
 import {
-  courseCategories,
-  courseSubcategories,
   courseLanguages,
   courseLevels,
   durationUnits,
@@ -33,6 +33,19 @@ import {
 } from "../schemas/course-schema";
 
 import { useCourseCreation } from "../context/course-creation-context";
+import {
+  useCreateCourse,
+  useUpdateCourseBasic,
+} from "../hooks/use-create-course";
+
+import type {
+  CourseCategory,
+  CreateCourseRequest,
+} from "../types/course-api.types";
+
+interface BasicInformationFormProps {
+  categories: CourseCategory[];
+}
 
 const inputClassName =
   "h-12 w-full rounded-none border-gray-100 bg-white px-4 text-sm shadow-none placeholder:text-gray-500 focus-visible:border-orange-400 focus-visible:ring-0";
@@ -40,21 +53,89 @@ const inputClassName =
 const selectTriggerClassName =
   "h-12 w-full rounded-none border-gray-100 bg-white px-4 text-sm font-normal shadow-none focus-visible:border-orange-400 focus-visible:ring-0";
 
-export default function BasicInformationForm() {
+type SubmitMode = "save" | "preview" | "next";
+
+function mapCoursePayload(
+  values: CourseFormValues,
+  categories: CourseCategory[],
+): CreateCourseRequest {
+  const categoryId = Number(values.category);
+
+  const selectedCategory = categories.find(
+    (category) => category.id === categoryId,
+  );
+
+  if (!selectedCategory) {
+    throw new Error("Please select a valid category.");
+  }
+
+  const subcategoryId = Number(values.subcategory);
+  const isValidSubcategory = selectedCategory.children.some(
+    (child) => child.id === subcategoryId,
+  );
+
+  if (!isValidSubcategory) {
+    throw new Error("Please select a valid subcategory for this category.");
+  }
+
+  const payload: CreateCourseRequest = {
+    title: values.title.trim(),
+    subtitle: values.subtitle.trim(),
+    category_id: categoryId,
+    subcategory_id: subcategoryId,
+    topic: values.topic.trim(),
+    language: values.language,
+
+    level:
+      values.level === "advanced"
+        ? "expert"
+        : values.level === "all-levels"
+          ? "all"
+          : (values.level as CreateCourseRequest["level"]),
+
+    duration_value: Number(values.duration),
+
+    duration_unit: values.durationUnit as CreateCourseRequest["duration_unit"],
+  };
+
+  if (values.subtitleLanguage.trim()) {
+    payload.subtitle_language = values.subtitleLanguage.trim();
+  }
+
+  return payload;
+}
+
+export default function BasicInformationForm({
+  categories,
+}: BasicInformationFormProps) {
   const t = useTranslations("createCourse");
   const router = useRouter();
 
-  const { basicInformation, isDraftHydrated, setBasicInformation, clearDraft } =
-    useCourseCreation();
+  const {
+    courseId,
+    basicInformation,
+    isDraftHydrated,
+    setCourseId,
+    setBasicInformation,
+    clearDraft,
+  } = useCourseCreation();
+
+  const createCourse = useCreateCourse();
+  const updateCourse = useUpdateCourseBasic();
 
   const [status, setStatus] = useState("");
+  const [statusError, setStatusError] = useState(false);
 
-  const courseSchema = useMemo(() => createCourseSchema(t), [t]);
+  const courseSchema = useMemo(
+    () => createCourseSchema(t, categories),
+    [t, categories],
+  );
 
   const {
     register,
     control,
     watch,
+    setValue,
     reset,
     handleSubmit,
     formState: { errors, isSubmitting },
@@ -72,36 +153,110 @@ export default function BasicInformationForm() {
 
   const title = watch("title");
   const subtitle = watch("subtitle");
+  const selectedCategoryId = watch("category");
 
-  const onSave = (values: CourseFormValues) => {
+  const selectedCategory = categories.find(
+    (category) => category.id === Number(selectedCategoryId),
+  );
+
+  const subcategories = selectedCategory?.children ?? [];
+  const selectableCategories = categories.filter(
+    (category) => category.children.length > 0,
+  );
+
+  useEffect(() => {
+    const currentSubcategory = watch("subcategory");
+
+    if (
+      currentSubcategory &&
+      !subcategories.some(
+        (subcategory) => subcategory.id === Number(currentSubcategory),
+      )
+    ) {
+      setValue("subcategory", "", {
+        shouldDirty: true,
+        shouldValidate: true,
+      });
+    }
+  }, [selectedCategoryId, subcategories, setValue, watch]);
+
+  const navigateToAdvanced = (id: number) => {
+    router.push(`/instructor/create-course/advanced?courseId=${id}`);
+  };
+
+  const persistCourse = async (values: CourseFormValues, mode: SubmitMode) => {
+    setStatus("");
+    setStatusError(false);
+
     setBasicInformation(values);
-    setStatus(t("basic.status.saved"));
+
+    try {
+      let savedCourseId = courseId;
+
+      const payload = mapCoursePayload(values, categories);
+
+      if (!savedCourseId) {
+        const createdCourse = await createCourse.mutateAsync(payload);
+        savedCourseId = createdCourse.id;
+        setCourseId(savedCourseId);
+      } else {
+        await updateCourse.mutateAsync({
+          courseId: savedCourseId,
+          payload,
+        });
+      }
+
+      if (mode === "next") {
+        navigateToAdvanced(savedCourseId);
+        return;
+      }
+
+      if (mode === "preview") {
+        setStatus(t("basic.status.previewNotConnected"));
+        return;
+      }
+
+      setStatus("Course information saved successfully.");
+    } catch (error) {
+      setStatusError(true);
+
+      setStatus(
+        error instanceof Error
+          ? error.message
+          : "Unable to save course information.",
+      );
+    }
   };
 
   const handleSave = () => {
     setStatus("");
-    void handleSubmit(onSave)();
+
+    void handleSubmit((values) => persistCourse(values, "save"))();
   };
 
   const handleSaveAndPreview = () => {
     setStatus("");
-    void handleSubmit((values) => {
-      setBasicInformation(values);
-      setStatus(t("basic.status.previewNotConnected"));
-    })();
+
+    void handleSubmit((values) => persistCourse(values, "preview"))();
   };
+
+  const handleSaveAndNext = handleSubmit((values) =>
+    persistCourse(values, "next"),
+  );
 
   const handleCancel = () => {
     clearDraft();
     reset(defaultCourseValues);
+
     setStatus("");
+    setStatusError(false);
   };
 
-  const handleSaveAndNext = handleSubmit((values) => {
-    setBasicInformation(values);
-    setStatus("");
-    router.push("/instructor/create-course/advanced");
-  });
+  const isBusy =
+    !isDraftHydrated ||
+    isSubmitting ||
+    createCourse.isPending ||
+    updateCourse.isPending;
 
   return (
     <section className="bg-white">
@@ -117,7 +272,7 @@ export default function BasicInformationForm() {
             size="lg"
             className="rounded-none px-6"
             onClick={handleSave}
-            disabled={!isDraftHydrated || isSubmitting}
+            disabled={isBusy}
           >
             {t("common.save")}
           </Button>
@@ -128,7 +283,7 @@ export default function BasicInformationForm() {
             size="lg"
             className="rounded-none text-orange-400 hover:bg-orange-50 hover:text-orange-500"
             onClick={handleSaveAndPreview}
-            disabled={!isDraftHydrated || isSubmitting}
+            disabled={isBusy}
           >
             {t("common.saveAndPreview")}
           </Button>
@@ -183,6 +338,7 @@ export default function BasicInformationForm() {
           </div>
         </CourseFormField>
 
+        {/* Category and required child category */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <CourseFormField
             label={t("basic.category")}
@@ -193,7 +349,17 @@ export default function BasicInformationForm() {
               name="category"
               control={control}
               render={({ field }) => (
-                <Select value={field.value} onValueChange={field.onChange}>
+                <Select
+                  value={field.value}
+                  onValueChange={(value) => {
+                    field.onChange(value);
+
+                    setValue("subcategory", "", {
+                      shouldDirty: true,
+                      shouldValidate: true,
+                    });
+                  }}
+                >
                   <SelectTrigger
                     id="course-category"
                     aria-invalid={!!errors.category}
@@ -203,9 +369,9 @@ export default function BasicInformationForm() {
                   </SelectTrigger>
 
                   <SelectContent>
-                    {courseCategories.map((option) => (
-                      <SelectItem key={option.value} value={option.value}>
-                        {t(option.labelKey)}
+                    {selectableCategories.map((category) => (
+                      <SelectItem key={category.id} value={String(category.id)}>
+                        {category.name}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -223,7 +389,11 @@ export default function BasicInformationForm() {
               name="subcategory"
               control={control}
               render={({ field }) => (
-                <Select value={field.value} onValueChange={field.onChange}>
+                <Select
+                  value={field.value}
+                  onValueChange={field.onChange}
+                  disabled={!selectedCategory || subcategories.length === 0}
+                >
                   <SelectTrigger
                     id="course-subcategory"
                     aria-invalid={!!errors.subcategory}
@@ -233,9 +403,12 @@ export default function BasicInformationForm() {
                   </SelectTrigger>
 
                   <SelectContent>
-                    {courseSubcategories.map((option) => (
-                      <SelectItem key={option.value} value={option.value}>
-                        {t(option.labelKey)}
+                    {subcategories.map((subcategory) => (
+                      <SelectItem
+                        key={subcategory.id}
+                        value={String(subcategory.id)}
+                      >
+                        {subcategory.name}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -253,6 +426,7 @@ export default function BasicInformationForm() {
           <Input
             id="course-topic"
             {...register("topic")}
+            maxLength={120}
             placeholder={t("basic.topicPlaceholder")}
             aria-invalid={!!errors.topic}
             className={inputClassName}
@@ -360,6 +534,8 @@ export default function BasicInformationForm() {
                 id="course-duration"
                 type="number"
                 min="1"
+                max="1000"
+                step="1"
                 {...register("duration")}
                 placeholder={t("basic.durationPlaceholder")}
                 aria-invalid={!!errors.duration}
@@ -381,7 +557,7 @@ export default function BasicInformationForm() {
                     <SelectContent>
                       {durationUnits.map((option) => (
                         <SelectItem key={option.value} value={option.value}>
-                          {t(option.labelKey)}
+                          {option.label ?? t(option.labelKey!)}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -393,7 +569,12 @@ export default function BasicInformationForm() {
         </div>
 
         {status && (
-          <p role="status" className="text-sm text-green-600">
+          <p
+            role={statusError ? "alert" : "status"}
+            className={
+              statusError ? "text-sm text-red-600" : "text-sm text-green-600"
+            }
+          >
             {status}
           </p>
         )}
@@ -405,6 +586,7 @@ export default function BasicInformationForm() {
             size="lg"
             className="h-14 w-full rounded-none border-gray-100 px-8 text-gray-600 sm:w-auto"
             onClick={handleCancel}
+            disabled={isBusy}
           >
             {t("common.cancel")}
           </Button>
@@ -413,9 +595,11 @@ export default function BasicInformationForm() {
             type="submit"
             size="lg"
             className="h-14 w-full rounded-none px-8 sm:w-auto"
-            disabled={!isDraftHydrated || isSubmitting}
+            disabled={isBusy}
           >
-            {t("common.saveAndNext")}
+            {createCourse.isPending || updateCourse.isPending
+              ? "Saving course..."
+              : t("common.saveAndNext")}
           </Button>
         </div>
       </form>

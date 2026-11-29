@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 
 export interface DashboardCourse {
     id: string;
+    slug?: string;
     title: string;
     instructor: string;
     image: string;
@@ -13,6 +14,16 @@ export interface DashboardCourse {
     lectureId?: number;
     completed?: boolean;
     href?: string;
+}
+
+function slugifyCourseTitle(title: string): string {
+    return title
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
 }
 
 interface DashboardCourseCardProps {
@@ -26,7 +37,7 @@ export default function DashboardCourseCard({
 
     return (
         <Link
-            href={course.href ?? `/courses/${course.id}`}
+            href={course.href ?? `/watch-course/${encodeURIComponent(course.slug || slugifyCourseTitle(course.title))}`}
             className="block h-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6636]"
         >
             <Card className="group flex h-full flex-col gap-0 overflow-hidden rounded-sm border border-gray-100 p-0 transition-shadow hover:shadow-md">

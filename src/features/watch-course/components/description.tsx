@@ -2,11 +2,11 @@ import { SectionHeading } from "./section-heading";
 
 export function DescriptionSection({ paragraphs }: { paragraphs: string[] }) {
   return (
-    <section className="space-y-5">
+    <section className="min-w-0 space-y-4 sm:space-y-5">
       <SectionHeading title="Lectures Description" />
-      <div className="space-y-5 text-xs leading-relaxed text-slate-600">
+      <div className="space-y-4 break-words text-xs leading-relaxed text-slate-600 sm:space-y-5">
         {paragraphs.map((text, i) => (
-          <p key={i}>{text}</p>
+          <p key={i} className="break-words">{text}</p>
         ))}
       </div>
     </section>

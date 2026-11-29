@@ -2,19 +2,10 @@ import Image from "next/image";
 import WhySection from "@/assets/instructor/Image (1).png";
 
 import { instructorBenefits, containerClass } from "../data/instructor.data";
-import {
-  Users,
-  BookOpen,
-  ChartNoAxesCombined,
-  CircleCheck,
-} from "lucide-react";
+import { CircleCheck } from "lucide-react";
+
 
 export function InstructorBenefits() {
-  const icons = {
-    users: Users,
-    book: BookOpen,
-    chart: ChartNoAxesCombined,
-  };
 
   return (
     <section className="overflow-hidden bg-white py-20 sm:py-24">

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import CourseHeaderMenu from "./course-header-menu";
 
 
-type Instructor = { name: string; avatar: string | StaticImageData };
+type Instructor = { name: string; avatar?: string | StaticImageData };
 
 type CourseHeaderData = {
   image: string | StaticImageData;
@@ -20,6 +20,14 @@ type CourseHeaderData = {
   revenue: number;
 };
 
+const formatDate = (date: string) => {
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  }).format(new Date(date));
+};
+
 export default function CourseHeader({ course }: { course: CourseHeaderData }) {
   const t = useTranslations("instructorCourseDetails.header");
 
@@ -31,8 +39,8 @@ export default function CourseHeader({ course }: { course: CourseHeaderData }) {
 
       <div className="flex flex-1 flex-col gap-4">
         <div className="flex flex-wrap gap-4 text-label-sm text-gray-500">
-          <span>{t("uploaded")} {course.uploadedAt}</span>
-          <span>{t("lastUpdated")} {course.updatedAt}</span>
+          <span>{t("uploaded")} {formatDate(course.uploadedAt)}</span>
+          <span>{t("lastUpdated")} {formatDate(course.updatedAt)}</span>
         </div>
 
         <div className="flex flex-col gap-1">
@@ -44,14 +52,16 @@ export default function CourseHeader({ course }: { course: CourseHeaderData }) {
           <div className="flex items-center gap-3">
             <div className="flex -space-x-2 rtl:space-x-reverse">
               {course.instructors.map(({ name, avatar }) => (
-                <Image
-                  key={name}
-                  src={avatar}
-                  alt={name}
-                  width={32}
-                  height={32}
-                  className="rounded-full border-2 border-white"
-                />
+                  avatar ? (
+    <Image
+      key={name}
+      src={avatar}
+      alt={name}
+      width={32}
+      height={32}
+      className="rounded-full border-2 border-white"
+    />
+  ) : null
               ))}
             </div>
             <div className="text-label-sm">

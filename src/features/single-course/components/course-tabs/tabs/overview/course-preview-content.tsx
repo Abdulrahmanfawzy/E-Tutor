@@ -29,16 +29,10 @@ export function CoursePreviewContent({
             <section className="space-y-3">
                 <PreviewSectionTitle title={t("description")} />
 
-                <div className="space-y-3">
-                    {content.description.map((paragraph, index) => (
-                        <p
-                            key={index}
-                            className="text-xs leading-6 text-slate-600"
-                        >
-                            {paragraph}
-                        </p>
-                    ))}
-                </div>
+                <div
+                    className="space-y-3 text-xs leading-6 text-slate-600 [&>p]:mb-3"
+                    dangerouslySetInnerHTML={{ __html: content.description }}
+                />
             </section>
 
             {/* Learning Outcomes */}

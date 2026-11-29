@@ -17,9 +17,32 @@ export async function GET(request: NextRequest) {
         Authorization: `Bearer ${accessToken}`,
       },
     }
-  );
 
-  const data = await response.json();
+    const response = await fetch(
+      `${process.env.API}api/v1/instructor/dashboard/activity?filter=${filter}&limit=${limit}`,
+      {
+        headers: {
+          Accept: "application/json",
+          Authorization: `Bearer ${accessToken}`,
+        },
+        cache: "no-store",
+      }
+    );
 
+<<<<<<< HEAD
   return NextResponse.json(data, { status: response.status });
 }
+=======
+    const data = await response.json();
+
+    return NextResponse.json(data, { status: response.status });
+  } catch (error) {
+    console.error("Dashboard activity error:", error);
+
+    return NextResponse.json(
+      { message: "Failed to fetch dashboard activity" },
+      { status: 500 }
+    );
+  }
+}
+>>>>>>> 3fd28925dde0e1b2ba1d686c8f50104ebba57a13

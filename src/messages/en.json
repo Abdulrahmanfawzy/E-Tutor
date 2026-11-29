@@ -1080,6 +1080,13 @@
     "emptyDescription": "Try changing your search or filters.",
     "clearFilters": "Clear all filters",
     "students": "Students",
-    "viewCourseDetails": "View course details for {title}"
+    "viewCourseDetails": "View course details for {title}",
+    "relatedCourses": {
+      "title": "Related Courses",
+      "viewAll": "View All",
+      "viewLess": "View Less",
+      "error": "Failed to load related courses.",
+      "empty": "No related courses found."
+    }
   }
 }

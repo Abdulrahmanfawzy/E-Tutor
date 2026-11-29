@@ -1,3 +1,4 @@
+import { getAccessToken } from "@/features/auth/hooks/get-access-token";
 import { NextRequest, NextResponse } from "next/server";
 
 type Props = {
@@ -6,25 +7,34 @@ type Props = {
   }>;
 };
 
-export async function PATCH(
-  request: NextRequest,
-  { params }: Props
-) {
-  const { id } = await params;
+export async function PATCH(_request: NextRequest, { params }: Props) {
+  try {
+    const accessToken = await getAccessToken();
 
-  const response = await fetch(
-    `${process.env.API}api/v1/notifications/${id}/read`,
-    {
-      method: "PATCH",
-      headers: {
-        Accept: "application/json",
-        Authorization: `Bearer ${process.env.TOKEN}`,
-      },
-      cache: "no-store",
+    if (!accessToken) {
+      return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
-  );
 
-  const data = await response.json();
+    const { id } = await params;
+    const response = await fetch(
+      `${process.env.API}api/v1/notifications/${encodeURIComponent(id)}/read`,
+      {
+        method: "PATCH",
+        headers: {
+          Accept: "application/json",
+          Authorization: `Bearer ${accessToken}`,
+        },
+        cache: "no-store",
+      }
+    );
 
-  return NextResponse.json(data, { status: response.status });
+    const data = await response.json();
+    return NextResponse.json(data, { status: response.status });
+  } catch (error) {
+    console.error("Mark notification as read error:", error);
+    return NextResponse.json(
+      { message: "Failed to mark notification as read" },
+      { status: 500 }
+    );
+  }
 }

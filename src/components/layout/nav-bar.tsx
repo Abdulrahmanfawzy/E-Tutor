@@ -18,11 +18,14 @@ import { useTranslations } from "next-intl";
 import GraduationCap from "@/assets/images(1)/GraduationCap.svg";
 import { useCurrentUser } from "@/features/auth/hooks/use-current-user";
 import { UserAccountMenu } from "@/features/auth/components/user-account-menu";
+import { useCart } from "@/features/shopping-cart/hooks/use-cart";
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const t = useTranslations("auth.nav");
   const { user, status, dashboardHref, logout } = useCurrentUser();
+  const { data: cart } = useCart();
+  const cartCount = cart?.summary.items_count ?? 0;
 
   return (
     <header className="relative border-b border-gray-100 bg-white">
@@ -83,9 +86,19 @@ export default function Navbar() {
             <Heart size={20} />
           </button>
 
-          <button aria-label="Cart" className="hover:text-orange-400">
+          <Link
+            href="/cart"
+            aria-label="Cart"
+            className="relative hover:text-orange-400"
+          >
             <ShoppingCart size={20} />
-          </button>
+
+            {cartCount > 0 && (
+              <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#FF6636] px-1 text-[10px] font-medium leading-none text-white">
+                {cartCount}
+              </span>
+            )}
+          </Link>
         </div>
 
         {/* Desktop Buttons */}

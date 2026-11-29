@@ -1,10 +1,14 @@
 import Image from "next/image";
+import { getTranslations } from "next-intl/server";
+
 import hero from "@/assets/instructor/Image.png";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
 import { containerClass } from "../data/instructor.data";
 
-export function InstructorHero() {
+import { InstructorApplicationTrigger } from "./instructor-application-dialog";
+
+export async function InstructorHero() {
+  const t = await getTranslations("instructor");
+
   return (
     <section className="relative overflow-hidden bg-white">
       <div
@@ -14,26 +18,23 @@ export function InstructorHero() {
         <div className="relative z-10 max-w-142.5">
           <h1
             className="text-4xl font-semibold leading-[1.12] tracking-tight 
-                  text-gray-900 sm:text-5xl lg:text-heading-4"
+            text-gray-900 sm:text-5xl lg:text-heading-4"
           >
-            Become an Instructor
+            {t("hero.title")}
           </h1>
 
           <p className="mt-6 max-w-127.5 text-base leading-8 text-gray-600 sm:text-lg">
-            Turn your knowledge and experience into meaningful learning
-            experiences. Teach what you love, inspire learners, and grow with
-            Eduguard.
+            {t("hero.description")}
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-5">
-            <Button
-              render={<Link href="/create-instructor" />}
+            <InstructorApplicationTrigger
               variant="primary"
               size="lg"
               className="h-14 rounded-lg px-7"
             >
-              Get Started
-            </Button>
+              {t("info.getStarted")}
+            </InstructorApplicationTrigger>
           </div>
         </div>
 
@@ -41,11 +42,11 @@ export function InstructorHero() {
           <div className="relative min-h-107.5 sm:min-h-125">
             <div
               className="absolute right-4 top-4 h-97.5 w-[78%] overflow-hidden 
-            sm:right-8 sm:h-112.5"
+              sm:right-8 sm:h-112.5"
             >
               <Image
                 src={hero}
-                alt="Instructor ready to share her knowledge"
+                alt={t("info.imageAlt")}
                 fill
                 priority
                 sizes="(max-width: 768px) 80vw, 450px"

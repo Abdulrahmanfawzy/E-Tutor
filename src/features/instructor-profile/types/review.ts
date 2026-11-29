@@ -5,6 +5,7 @@ export interface Review {
     postedAt: string;
     rating: number;
     comment: string;
+    courseTitle?: string;
   }
   
   export interface RatingFilterOption {

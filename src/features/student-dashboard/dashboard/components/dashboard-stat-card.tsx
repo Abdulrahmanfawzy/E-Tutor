@@ -1,9 +1,16 @@
-import { dashboardStats } from "../data/dashboard.mock";
+import type { LucideIcon } from "lucide-react";
 
-type DashboardStat = (typeof dashboardStats)[number];
+export interface DashboardStatTile {
+    id: string;
+    title: string;
+    value: number;
+    icon: LucideIcon;
+    iconColor: string;
+    bgColor: string;
+}
 
 interface DashboardStatCardProps {
-    stat: DashboardStat;
+    stat: DashboardStatTile;
 }
 
 export default function DashboardStatCard({

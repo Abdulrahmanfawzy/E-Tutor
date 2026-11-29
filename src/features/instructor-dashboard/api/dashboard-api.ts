@@ -6,7 +6,7 @@ export async function getInstructorDashboard(): Promise<InstructorDashboardRespo
   const accessToken = await getAccessToken();
 
   if (!accessToken) {
-    throw new Error("Unauthorized");
+    throw new Error("You are not signed in.");
   }
 
   const response = await fetch(

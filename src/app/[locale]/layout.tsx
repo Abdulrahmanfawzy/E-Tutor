@@ -8,6 +8,7 @@ import { routing } from "@/i18n/routing";
 
 import "../globals.css";
 import { Toaster } from "@/components/ui/sonner";
+import GuestCartSync from "@/features/shopping-cart/components/guest-cart-sync";
 
 
 const geistSans = Geist({
@@ -77,6 +78,7 @@ export default async function LocaleLayout({
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>
           <QueryProvider>
+            <GuestCartSync />
             {children}
             <Toaster richColors position="top-right" />
           </QueryProvider>

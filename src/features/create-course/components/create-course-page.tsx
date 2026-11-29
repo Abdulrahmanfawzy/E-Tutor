@@ -1,11 +1,17 @@
-
 import BasicInformationForm from "./basic-information-form";
 
-export default function CreateCoursePage() {
+import type { CourseCategory } from "../types/course-api.types";
+
+interface CreateCoursePageProps {
+  categories: CourseCategory[];
+}
+
+export default function CreateCoursePage({
+  categories,
+}: CreateCoursePageProps) {
   return (
     <div className="min-h-screen bg-white">
-          <BasicInformationForm />
-          
+      <BasicInformationForm categories={categories} />
     </div>
   );
 }

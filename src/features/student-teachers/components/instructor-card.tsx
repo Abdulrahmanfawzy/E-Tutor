@@ -16,7 +16,15 @@ export function InstructorCard({ instructor }: InstructorCardProps) {
   return (
     <Card className="gap-0 overflow-hidden rounded-sm border-slate-200 py-0 shadow-none">
       <div className="relative aspect-square w-full bg-slate-100">
-        <Image src={avatarUrl} alt={name} fill sizes="(min-width: 1024px) 240px, 50vw" className="object-cover" />
+        {avatarUrl && (
+          <Image
+            src={avatarUrl}
+            alt={name}
+            fill
+            sizes="(min-width: 1024px) 240px, 50vw"
+            className="object-cover"
+          />
+        )}
       </div>
 
       <div className="space-y-1 px-3 py-3 text-center">

@@ -1,4 +1,4 @@
-import type { Course, Instructor } from "@/types/instructor";
+import type { Course, Instructor } from "../types/instructor-types";
 
 const img = (id: string) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=600&q=70`;

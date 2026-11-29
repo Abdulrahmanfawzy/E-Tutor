@@ -57,6 +57,7 @@ export function useLogin() {
           .json()
           .catch(() => null)) as {
           dashboardHref?: unknown;
+          message?: unknown;
         } | null;
         const validDashboardHrefs: DashboardHref[] = [
           "/admin/dashboard",
@@ -70,7 +71,10 @@ export function useLogin() {
         if (!destinationResponse.ok || !dashboardHref) {
           console.error(
             "[auth] Sign-in succeeded, but a dashboard destination could not be resolved.",
-            destinationResponse.status,
+            {
+              status: destinationResponse.status,
+              message: destinationData?.message,
+            },
           );
           toast.error(t("loginError"));
           return;

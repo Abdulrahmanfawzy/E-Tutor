@@ -6,25 +6,34 @@ import { COURSE_CATEGORY_STYLES } from "../lib/course-category";
 import { formatCompact, formatCurrency } from "../lib/format";
 import { cn } from "@/lib/utils";
 import type { Course } from "../types/instructor-types";
+import Link from "next/link";
 
 interface CourseCardProps {
   course: Course;
 }
 
 export function CourseCard({ course }: CourseCardProps) {
-  const { title, category, price, rating, students, imageUrl } = course;
-  const style = COURSE_CATEGORY_STYLES[category];
+  const { title, subtitle, category, price, rating, students, imageUrl , id } = course;
+  const style = COURSE_CATEGORY_STYLES[category] ?? {
+    label: category.replace(/[-_]+/g, " ").toUpperCase(),
+    className: "bg-slate-100 text-slate-700",
+  };
 
   return (
     <Card className="gap-0 overflow-hidden rounded-sm border-slate-200 py-0 shadow-none">
-      <div className="relative aspect-[4/3] w-full">
-        <Image
-          src={imageUrl}
-          alt={title}
-          fill
-          sizes="(min-width: 1280px) 400px, (min-width: 1024px) 32vw, (min-width: 640px) 50vw, 100vw"
-          className="object-cover"
-        />
+      <Link href={`/instructor/courses/${id}`}> 
+         <div className="relative aspect-[4/3] w-full">
+        {imageUrl ? (
+          <Image
+            src={imageUrl}
+            alt={title}
+            fill
+            sizes="(min-width: 1280px) 400px, (min-width: 1024px) 32vw, (min-width: 640px) 50vw, 100vw"
+            className="object-cover"
+          />
+        ) : (
+          <div className="size-full bg-slate-100" aria-hidden />
+        )}
       </div>
 
       <div className="space-y-2 p-3">
@@ -35,6 +44,7 @@ export function CourseCard({ course }: CourseCardProps) {
           <span className="text-base font-bold text-orange-500">{formatCurrency(price)}</span>
         </div>
         <h3 className="line-clamp-2 min-h-8 text-xs font-medium leading-4 text-slate-900">{title}</h3>
+        {subtitle && <p className="line-clamp-2 text-[11px] leading-4 text-slate-500">{subtitle}</p>}
       </div>
 
       <div className="flex items-center justify-between border-t px-3 py-2 text-xs text-slate-500">
@@ -47,6 +57,8 @@ export function CourseCard({ course }: CourseCardProps) {
           {formatCompact(students)} students
         </span>
       </div>
+      </Link>
+   
     </Card>
   );
 }

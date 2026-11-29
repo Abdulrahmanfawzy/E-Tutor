@@ -1,10 +1,7 @@
-import {
-  getApiBaseUrl,
-  getInstructorApiToken,
-} from "@/features/create-course/api/api-config";
+import { getAccessToken } from "@/features/auth/hooks/get-access-token";
+import { getApiBaseUrl } from "@/features/create-course/api/api-config";
 
 export const runtime = "nodejs";
-
 export const dynamic = "force-dynamic";
 
 const ALLOWED_RESOURCES = new Set([
@@ -16,7 +13,7 @@ const ALLOWED_RESOURCES = new Set([
 
 interface RouteContext {
   params: Promise<{
-    courseId: string;
+    id: string;
     lectureId: string;
     resource: string[];
   }>;
@@ -24,9 +21,9 @@ interface RouteContext {
 
 export async function POST(request: Request, context: RouteContext) {
   try {
-    const { courseId, lectureId, resource } = await context.params;
+    const { id, lectureId, resource } = await context.params;
 
-    const courseIdNumber = Number(courseId);
+    const courseIdNumber = Number(id);
     const lectureIdNumber = Number(lectureId);
 
     if (
@@ -80,6 +77,19 @@ export async function POST(request: Request, context: RouteContext) {
       );
     }
 
+    const accessToken = await getAccessToken();
+
+    if (!accessToken) {
+      return Response.json(
+        {
+          success: false,
+          message: "You must be authenticated to upload lecture resources.",
+          data: null,
+        },
+        { status: 401 },
+      );
+    }
+
     const endpoint =
       `/api/v1/instructor/courses/${courseIdNumber}` +
       `/lectures/${lectureIdNumber}/${resource[0]}`;
@@ -87,10 +97,9 @@ export async function POST(request: Request, context: RouteContext) {
     const headers = new Headers();
 
     headers.set("Accept", "application/json");
+    headers.set("Authorization", `Bearer ${accessToken}`);
 
-    headers.set("Authorization", `Bearer ${getInstructorApiToken()}`);
-
-    // Preserve the original multipart boundary.
+    // Preserve the original multipart boundary from the incoming request.
     headers.set("Content-Type", contentType);
 
     const contentLength = request.headers.get("content-length");
@@ -103,14 +112,11 @@ export async function POST(request: Request, context: RouteContext) {
       method: "POST",
       headers,
       body: request.body,
-
-      // Required by Node's fetch for streaming request bodies.
       duplex: "half",
       cache: "no-store",
     } as RequestInit & { duplex: "half" });
 
     const responseHeaders = new Headers();
-
     const upstreamContentType = upstreamResponse.headers.get("content-type");
 
     if (upstreamContentType) {

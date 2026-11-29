@@ -1,18 +1,15 @@
 import { getCourseInstructors } from "@/features/create-course/api/course.api";
 
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
-
 interface RouteContext {
   params: Promise<{
-    courseId: string;
+    id: string;
   }>;
 }
 
 export async function GET(_request: Request, context: RouteContext) {
   try {
-    const { courseId } = await context.params;
-    const courseIdNumber = Number(courseId);
+    const { id } = await context.params;
+    const courseIdNumber = Number(id);
 
     if (!Number.isSafeInteger(courseIdNumber) || courseIdNumber <= 0) {
       return Response.json(

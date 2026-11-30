@@ -1,101 +1,151 @@
-
 "use client";
 
-
+import { useId } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { ChevronDown } from "lucide-react";
 import Image from "next/image";
+import { useFormatter, useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
+import { getPurchaseDetails } from "./api";
+import type { PurchaseSummary } from "./types";
 
-import type { Purchase } from "@/app/[locale]/(website)/student/purchase-history/types"; 
+function PurchaseDetailsPanel({ orderId, userId }: { orderId: number; userId?: string }) {
+  const t = useTranslations("purchaseHistory");
+  const format = useFormatter();
+  const details = useQuery({
+    queryKey: ["purchase-history", userId, "order", orderId],
+    queryFn: () => getPurchaseDetails(orderId),
+    staleTime: 60_000,
+  });
 
-type Props = {
-  purchase: Purchase;
-  open: boolean;
-  onToggle: () => void;
-};
+  if (details.isPending) {
+    return <p role="status" className="border-t border-gray-100 p-4 text-sm text-gray-500">{t("loadingDetails")}</p>;
+  }
 
-export default function PurchaseItem({ purchase, open, onToggle }: Props) {
-  return (
-    <div className={`border-b border-gray-100 ${open ? "shadow-md" : ""}`}>
-      {/* Header row */}
-      <div className="flex items-center justify-between px-4 py-4">
-        <div>
-          <p className={`text-sm ${open ? "text-orange-500" : "text-gray-900"}`}>
-            {purchase.date}
-          </p>
-          <div className="mt-2 flex items-center gap-6 text-xs text-gray-600">
-            <span>{purchase.coursesCount} Courses</span>
-            <span className="text-orange-500">{purchase.total}</span>
-            <span className="text-green-600">{purchase.method}</span>
-          </div>
-        </div>
-
-        <button
-          onClick={onToggle}
-          aria-expanded={open}
-          className={`flex h-8 w-8 items-center justify-center rounded border text-sm transition ${
-            open
-              ? "border-orange-500 bg-orange-500 text-white"
-              : "border-gray-200 text-gray-600"
-          }`}
-        >
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            className={`transition-transform ${open ? "rotate-180" : ""}`}
-          >
-            <path d="M6 9l6 6 6-6" />
-          </svg>
-        </button>
+  if (details.isError) {
+    return (
+      <div role="alert" className="space-y-3 border-t border-gray-100 p-4 text-sm text-red-700">
+        <p>{t("detailsError")}</p>
+        <Button type="button" size="sm" variant="outline" onClick={() => void details.refetch()}>{t("retry")}</Button>
       </div>
+    );
+  }
 
-      {/* Details */}
-      {open && purchase.courses.length > 0 && (
-        <div className="flex flex-col border-t border-gray-100 md:flex-row">
-          <div className="flex-1 space-y-4 p-4">
-            {purchase.courses.map((c) => (
-              <div key={c.id} className="flex gap-4">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={c.image}
-                  alt={c.title}
-                  className="h-16 w-24 rounded object-cover bg-gray-200"
-                />
-                <div className="flex flex-1 items-start justify-between gap-4">
-                  <div>
-                    <p className="text-xs text-gray-600">
-                      <span className="text-amber-500">★ {c.rating}</span> ({c.reviews})
-                    </p>
-                    <p className="text-sm font-medium text-gray-900">{c.title}</p>
-                    <p className="text-xs text-gray-500">Course by: {c.instructor}</p>
-                  </div>
-                  <span className="text-sm font-semibold text-orange-500">
-                    ${c.price.toFixed(2)}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
+  const order = details.data;
+  const amount = (value: number) => format.number(value, { style: "currency", currency: order.currency });
+  const paymentMethod = order.payment?.method;
 
-          <div className="border-t border-gray-100 p-6 md:w-80 md:border-l md:border-t-0">
-            <p className="text-lg text-gray-900">{purchase.date}</p>
-            <div className="mt-2 flex items-center gap-6 text-xs text-gray-600">
-              <span>{purchase.coursesCount} Courses</span>
-              <span className="text-orange-500">{purchase.total}</span>
-              <span className="text-green-600">{purchase.method}</span>
-            </div>
-            {purchase.card && (
-              <div className="mt-4 flex items-center justify-between text-xs text-gray-700">
-                <span>{purchase.card.holder}</span>
-                <span className="font-medium">{purchase.card.number}</span>
-                <span className="text-gray-500">{purchase.card.expiry}</span>
+  return (
+    <div className="grid gap-4 border-t border-gray-100 md:grid-cols-[minmax(0,1fr)_minmax(16rem,20rem)]">
+      <ul className="divide-y divide-gray-100 px-4">
+        {order.items.map(({ id, course, gift, price, original_price }) => (
+          <li key={id} className="flex items-start gap-3 py-4">
+            {course?.thumbnail_url && (
+              <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded bg-gray-100">
+                <Image src={course.thumbnail_url} alt="" fill sizes="80px" className="object-cover" />
               </div>
             )}
+            <div className="min-w-0 flex-1 space-y-1">
+              <p className="text-sm font-medium text-gray-900">
+                {course?.slug ? (
+                  <Link href={`/course-list/${course.slug}`} className="hover:underline">{course.title}</Link>
+                ) : course?.title ?? t("courseUnavailable")}
+              </p>
+              {course?.instructor && <p className="text-xs text-gray-600">{t("courseBy", { name: course.instructor.name })}</p>}
+              {gift && (
+                <p className="break-words text-xs text-gray-600">
+                  {t("giftFor", { recipient: gift.recipient_name || gift.recipient_email || t("recipient") })}
+                  {" · "}
+                  {t.has(`giftStatus.${gift.status}`) ? t(`giftStatus.${gift.status}`) : gift.status}
+                </p>
+              )}
+            </div>
+            <div className="shrink-0 text-end text-xs">
+              <span className="block font-semibold text-orange-700">{amount(price)}</span>
+              {original_price > price && <del className="text-gray-500">{amount(original_price)}</del>}
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div className="space-y-4 border-t border-gray-100 p-4 md:border-s md:border-t-0">
+        <h3 className="text-sm font-semibold text-gray-900">{t("orderDetails")}</h3>
+        <dl className="space-y-2 text-sm text-gray-700">
+          <div className="flex justify-between gap-4"><dt>{t("subtotal")}</dt><dd>{amount(order.subtotal)}</dd></div>
+          {order.discount > 0 && (
+            <div className="flex justify-between gap-4">
+              <dt>{t("discount")} {order.coupon_code && <bdi>({order.coupon_code})</bdi>}</dt>
+              <dd>{amount(-order.discount)}</dd>
+            </div>
+          )}
+          <div className="flex justify-between gap-4"><dt>{t("tax")}</dt><dd>{amount(order.tax)}</dd></div>
+          <div className="flex justify-between gap-4 border-t border-gray-100 pt-2 font-semibold text-gray-900">
+            <dt>{t("total")}</dt><dd>{amount(order.total)}</dd>
           </div>
-        </div>
-      )}
+        </dl>
+        {paymentMethod && (
+          <div className="space-y-1 border-t border-gray-100 pt-3 text-xs text-gray-600">
+            <p className="font-medium text-gray-900">
+              {t.has(`methods.${paymentMethod}`) ? t(`methods.${paymentMethod}`) : paymentMethod}
+              {order.payment?.brand && <span className="ms-2 uppercase">{order.payment.brand}</span>}
+            </p>
+            {order.payment?.masked && <p><bdi>{order.payment.masked}</bdi></p>}
+            {order.payment?.holder_name && <p>{order.payment.holder_name}</p>}
+          </div>
+        )}
+      </div>
     </div>
+  );
+}
+
+interface PurchaseItemProps {
+  purchase: PurchaseSummary;
+  userId?: string;
+  open: boolean;
+  onToggle: () => void;
+}
+
+export default function PurchaseItem({ purchase, userId, open, onToggle }: PurchaseItemProps) {
+  const t = useTranslations("purchaseHistory");
+  const format = useFormatter();
+  const panelId = useId();
+  const date = new Date(purchase.paid_at ?? purchase.created_at);
+  const method = purchase.paymentMethod;
+
+  return (
+    <article className="border-b border-gray-100">
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        aria-controls={panelId}
+        className="flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-4 text-start hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-orange-500"
+      >
+        <span className="min-w-0 space-y-2">
+          <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-gray-900">
+            <bdi>{purchase.number}</bdi>
+            {Number.isFinite(date.getTime()) && (
+              <time dateTime={date.toISOString()} className="text-xs font-normal text-gray-600">
+                {format.dateTime(date, { dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Cairo" })}
+              </time>
+            )}
+          </span>
+          <span className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-600">
+            <span>{t("courses", { count: purchase.items_count })}</span>
+            <span className="font-medium text-orange-700">
+              {format.number(purchase.total, { style: "currency", currency: purchase.currency })}
+            </span>
+            <span>{t.has(`status.${purchase.status}`) ? t(`status.${purchase.status}`) : purchase.status}</span>
+            {method && <span>{t.has(`methods.${method}`) ? t(`methods.${method}`) : method}</span>}
+            {purchase.is_gift && <span>{t("gift")}</span>}
+          </span>
+        </span>
+        <ChevronDown className={`size-4 shrink-0 transition-transform ${open ? "rotate-180 text-orange-700" : "text-gray-500"}`} aria-hidden="true" />
+      </button>
+      <div id={panelId} hidden={!open}>
+        {open && <PurchaseDetailsPanel orderId={purchase.id} userId={userId} />}
+      </div>
+    </article>
   );
 }

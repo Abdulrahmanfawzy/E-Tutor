@@ -1395,5 +1395,46 @@
     "recipientEmailInvalid": "أدخل بريدًا إلكترونيًا صالحًا.",
     "messageTooLong": "يجب ألا تتجاوز رسالة الإهداء 500 حرف.",
     "fixErrors": "يرجى مراجعة الحقول المحددة."
+  },
+  "purchaseHistory": {
+    "title": "سجل المشتريات",
+    "loading": "جارٍ تحميل مشترياتك…",
+    "signIn": "سجّل الدخول لعرض سجل مشترياتك.",
+    "unavailable": "سجل المشتريات غير متاح لحسابك.",
+    "loadError": "تعذّر تحميل سجل المشتريات.",
+    "retry": "إعادة المحاولة",
+    "empty": "لا توجد مشتريات بعد.",
+    "pagination": "صفحات سجل المشتريات",
+    "previous": "السابق",
+    "next": "التالي",
+    "page": "صفحة {current, number} من {total, number}",
+    "loadingDetails": "جارٍ تحميل تفاصيل الطلب…",
+    "detailsError": "تعذّر تحميل تفاصيل هذا الطلب.",
+    "courseUnavailable": "الدورة غير متاحة",
+    "courseBy": "دورة من {name}",
+    "giftFor": "هدية لـ {recipient}",
+    "recipient": "المستلم",
+    "giftStatus": {
+      "sent": "تم الإرسال",
+      "redeemed": "تم الاسترداد",
+      "pending": "قيد الانتظار"
+    },
+    "methods": {
+      "card": "بطاقة",
+      "paypal": "PayPal"
+    },
+    "status": {
+      "paid": "مدفوع",
+      "pending": "قيد الانتظار",
+      "failed": "فشل",
+      "refunded": "مسترد"
+    },
+    "gift": "هدية",
+    "orderDetails": "تفاصيل الطلب",
+    "subtotal": "المجموع الفرعي",
+    "discount": "الخصم",
+    "tax": "الضريبة",
+    "total": "الإجمالي",
+    "courses": "{count, plural, one {# دورة} other {# دورات}}"
   }
 }

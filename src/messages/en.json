@@ -1387,5 +1387,46 @@
     "recipientEmailInvalid": "Enter a valid email address.",
     "messageTooLong": "Gift message must be 500 characters or fewer.",
     "fixErrors": "Please check the highlighted fields."
+  },
+  "purchaseHistory": {
+    "title": "Purchase History",
+    "loading": "Loading your purchases…",
+    "signIn": "Sign in to view your purchase history.",
+    "unavailable": "Purchase history is not available for your account.",
+    "loadError": "We couldn't load your purchase history.",
+    "retry": "Try again",
+    "empty": "You have no purchases yet.",
+    "pagination": "Purchase history pages",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {current, number} of {total, number}",
+    "loadingDetails": "Loading order details…",
+    "detailsError": "We couldn't load this order's details.",
+    "courseUnavailable": "Course unavailable",
+    "courseBy": "Course by {name}",
+    "giftFor": "Gift for {recipient}",
+    "recipient": "recipient",
+    "giftStatus": {
+      "sent": "Sent",
+      "redeemed": "Redeemed",
+      "pending": "Pending"
+    },
+    "methods": {
+      "card": "Card",
+      "paypal": "PayPal"
+    },
+    "status": {
+      "paid": "Paid",
+      "pending": "Pending",
+      "failed": "Failed",
+      "refunded": "Refunded"
+    },
+    "gift": "Gift",
+    "orderDetails": "Order details",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "tax": "Tax",
+    "total": "Total",
+    "courses": "{count, plural, one {# course} other {# courses}}"
   }
 }

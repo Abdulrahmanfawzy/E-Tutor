@@ -27,6 +27,7 @@ export const mapHomeCategory = (
 ): Category => ({
   id: category.id,
   name: category.name,
+  slug: category.slug,
   coursesCount: `${category.courses_count.toLocaleString()} Courses`,
   icon: category.icon,
   color: categoryColors[category.id] ?? "bg-slate-100 text-slate-600",

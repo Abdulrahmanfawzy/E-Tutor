@@ -33,7 +33,7 @@ export function HeroSection() {
             fill
             priority
             sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover"
+            className="object-cover object-[38%_50%]"
           />
         </div>
       </div>

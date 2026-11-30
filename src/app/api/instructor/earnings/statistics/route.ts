@@ -1,10 +1,12 @@
-import { NextRequest, NextResponse } from "next/server";
+import { connection, NextRequest, NextResponse } from "next/server";
 import { getAccessToken } from "@/features/auth/hooks/get-access-token";
 import type { EarningPeriod } from "@/features/instructor-earning/types/earning.types";
 
 const allowedPeriods: EarningPeriod[] = ["week", "month", "year"];
 
 export async function GET(request: NextRequest) {
+  await connection();
+
   try {
     const accessToken = await getAccessToken();
 

@@ -78,6 +78,7 @@ export interface HomeResponse {
 export interface Category {
   id: number;
   name: string;
+  slug: string;
   coursesCount: string;
   icon: string;
   color: string;

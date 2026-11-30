@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { ArrowRight, Code, Briefcase, CreditCard, Palette } from "lucide-react";
 
+import { Link } from "@/i18n/navigation";
 import type { Category } from "../types/home.types";
 import { SectionTitle } from "./section-title";
 
@@ -74,9 +75,9 @@ export function CategoriesSection({
             const style = categoryStyles[category.id] ?? defaultStyle;
 
             return (
-              <button
+              <Link
                 key={category.id}
-                type="button"
+                href={`/categories/${category.slug}`}
                 className={`flex min-h-22.5 items-center gap-4 border p-4 text-left transition hover:-translate-y-1 hover:shadow-md ${style.background} ${style.border}`}
               >
                 <span
@@ -98,7 +99,7 @@ export function CategoriesSection({
                     {category.coursesCount}
                   </span>
                 </span>
-              </button>
+              </Link>
             );
           })}
         </div>

@@ -14,7 +14,6 @@ import {
   Layers,
   Star,
   ShoppingCart,
-  Heart,
   Gift,
   FileText,
   Monitor,
@@ -27,6 +26,7 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { WishlistButton } from "@/features/student-wishlist/components/wishlist-button";
 import { useAddToCart, useCart } from "@/features/shopping-cart/hooks/use-cart";
 import {
     addGuestCourse,
@@ -80,7 +80,6 @@ export function CoursePurchaseCard({
     isAdmin,
     canAddToCart,
     canGiftCourse,
-    canUseWishlist,
   } = useRolePermissions();
 
   // The API marks courses the viewer already owns; never offer to buy them again.
@@ -154,15 +153,6 @@ export function CoursePurchaseCard({
         query: { course_id: courseId },
       });
     });
-  };
-
-  const handleWishlist = () => {
-    if (!canUseWishlist) {
-      router.push("/login");
-      return;
-    }
-
-    router.push("/student/wishlist");
   };
 
   const handleGift = () => {
@@ -335,14 +325,10 @@ export function CoursePurchaseCard({
         {!isAdmin && (
           <div className="grid grid-cols-2 gap-2">
 
-            <Button
-              variant="outline"
-              onClick={handleWishlist}
+            <WishlistButton
+              courseId={Number(course.id)}
               className="h-8 rounded-sm px-1 text-[10px] font-normal cursor-pointer"
-            >
-              <Heart className="size-3" />
-              {t("addToWishlist")}
-            </Button>
+            />
 
             <Button
               variant="outline"

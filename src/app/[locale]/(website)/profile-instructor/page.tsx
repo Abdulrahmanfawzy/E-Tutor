@@ -1,4 +1,6 @@
 import { getServerSession } from "next-auth";
+import { Suspense } from "react";
+import LoadingSkeleton from "@/components/common/loading-skeleton";
 import { authOptions } from "@/lib/auth";
 import { AboutCard } from "@/features/instructor-profile/components/about-card";
 import { CourseList } from "@/features/instructor-profile/components/course-list";
@@ -14,7 +16,15 @@ import {
 } from "@/api/instructor-profile";
 import type { Instructor } from "@/features/instructor-profile/types/instructor-types";
 
-export default async function InstructorPage() {
+export default function InstructorPage() {
+  return (
+    <Suspense fallback={<LoadingSkeleton className="mx-auto max-w-7xl px-4 py-16" />}>
+      <InstructorProfile />
+    </Suspense>
+  );
+}
+
+async function InstructorProfile() {
   const session = await getServerSession(authOptions);
   const username = session?.user.username;
 

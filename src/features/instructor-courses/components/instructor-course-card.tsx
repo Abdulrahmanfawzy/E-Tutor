@@ -94,7 +94,7 @@ export default function InstructorCourseCard({
     </p>
   )}
 
-  <CourseActionsMenu slug={slug}   />
+  <CourseActionsMenu id={id}  />
 </div>
     </Card>
   );

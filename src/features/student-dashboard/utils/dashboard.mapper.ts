@@ -16,14 +16,16 @@ export function mapInProgressCourses(
         .map((item) => {
             const course = item.course;
             const lectureId = item.current_lecture?.id;
-            const query = new URLSearchParams({ course_id: String(course.id) });
+            const query = new URLSearchParams();
 
             if (lectureId !== undefined) {
                 query.set("lecture_id", String(lectureId));
             }
+            const queryString = query.toString();
 
             return {
                 id: String(course.id),
+                slug: course.slug,
                 title: course.title,
                 instructor: course.instructor?.name ?? "",
                 image: course.thumbnail_url || defaultCourseImage.src,
@@ -31,7 +33,7 @@ export function mapInProgressCourses(
                 currentLecture: item.current_lecture?.title,
                 lectureId,
                 completed: item.completed,
-                href: `/watch-course?${query.toString()}`,
+                href: `/watch-course/${encodeURIComponent(course.slug)}${queryString ? `?${queryString}` : ""}`,
             };
         });
 }

@@ -2,33 +2,32 @@
 import { Layers, Wallet, CreditCard, Crown } from "lucide-react";
 import type { BankCardData, EarningStat, PaymentMethod, WithdrawRecord } from "@/features/instructor-earning/types/earning.types";
 
-export const EARNING_STATS: EarningStat[] = [
+export const EARNING_STATS_CONFIG = [
   {
     labelKey: "totalRevenue",
-    value: "$13,804.00",
+    key: "total_revenue",
     icon: Layers,
     iconClassName: "bg-orange-50 text-orange-400",
   },
   {
     labelKey: "currentBalance",
-    value: "$16,593.00",
+    key: "current_balance",
     icon: Wallet,
     iconClassName: "bg-purple-50 text-purple-400",
   },
   {
     labelKey: "totalWithdrawals",
-    value: "$13,184.00",
+    key: "total_withdrawals",
     icon: CreditCard,
     iconClassName: "bg-red-50 text-red-400",
   },
   {
     labelKey: "todayRevenue",
-    value: "$162.00",
+    key: "today_revenue",
     icon: Crown,
     iconClassName: "bg-green-50 text-green-400",
   },
-];
-
+] as const;
 
 export const BANK_CARDS: BankCardData[] = [
   { id: 1, number: "4855 **** **** ****", expires: "04/24", name: "Vako Shvili" },

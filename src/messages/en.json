@@ -978,6 +978,39 @@
       "signIn": "Sign In"
     }
   },
+
+"instructorDashboard": {
+  "enrolledCourses": "Enrolled Courses",
+  "activeCourses": "Active Courses",
+  "courseInstructors": "Course Instructors",
+  "completedCourses": "Completed Courses",
+  "students": "Students",
+  "onlineCourses": "Online Courses",
+  "totalEarning": "USD Total Earning",
+  "courseSold": "Courses Sold",
+  "overallCourseRating": "Overall Course Rating",
+"overallRating": "Overall Rating",
+"reviews": "Reviews",
+"star": "Star",
+"courseOverview": "Course Overview",
+"comments": "Comments",
+"sales": "Sales",
+"revenue": "Revenue",
+"week": "Week",
+"month": "Month",
+"year": "Year",
+"views": "Views",
+"maximum": "Maximum",
+"profileView": "Profile Views",
+"totalProfileViews": "Total Profile Views",
+"loadingProfileViews": "Loading profile views...",
+"failedProfileViews": "Failed to load profile views.",
+"loadingActivities": "Loading activities...",
+"failedActivities": "Failed to load activities.",
+"recentActivity": "Recent Activity",
+"viewAll": "View All"
+},
+
   "instructorEarning": {
     "stats": {
       "totalRevenue": "Total Revenue",

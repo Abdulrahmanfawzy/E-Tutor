@@ -933,6 +933,39 @@
       "comments": "إجمالي التعليقات"
     }
   },
+
+"instructorDashboard": {
+  "enrolledCourses": "الكورسات المسجل بها",
+  "activeCourses": "الكورسات النشطة",
+  "courseInstructors": "مدربو الكورسات",
+  "completedCourses": "الكورسات المكتملة",
+  "students": "الطلاب",
+  "onlineCourses": "الكورسات أونلاين",
+  "totalEarning": "إجمالي الأرباح بالدولار",
+  "courseSold": "الكورسات المباعة",
+  "overallCourseRating": "تقييم الكورسات",
+"overallRating": "التقييم العام",
+"reviews": "تقييمات",
+"star": "نجوم",
+"courseOverview": "نظرة عامة على الكورسات",
+"comments": "التعليقات",
+"sales": "المبيعات",
+"revenue": "الإيرادات",
+"week": "أسبوع",
+"month": "شهر",
+"year": "سنة",
+"views": "المشاهدات",
+"maximum": "الحد الأقصى",
+"profileView": "مشاهدات الملف الشخصي",
+"totalProfileViews": "إجمالي مشاهدات الملف الشخصي",
+"loadingProfileViews": "جاري تحميل المشاهدات...",
+"failedProfileViews": "فشل تحميل مشاهدات الملف الشخصي.",
+"loadingActivities": "جاري تحميل الأنشطة...",
+"failedActivities": "فشل تحميل الأنشطة.",
+"recentActivity": "أحدث الأنشطة",
+"viewAll": "عرض الكل"
+},
+
   "instructorEarning": {
     "stats": {
       "totalRevenue": "إجمالي الإيرادات",

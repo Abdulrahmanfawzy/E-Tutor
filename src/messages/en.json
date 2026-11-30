@@ -1158,7 +1158,10 @@
     "uploadPhoto": "Upload Photo",
     "imageHint": "Image size should be under 1MB and image ratio needs to be 1:1",
     "saveChanges": "Save Changes",
-    "deleteAccount": "Delete Account"
+    "deleteAccount": "Delete Account",
+    "changesSaved": "Changes saved.",
+    "saving": "Saving...",
+    "profilePhoto": "Profile photo"
   },
   "socialProfile": {
     "title": "Social Profile",

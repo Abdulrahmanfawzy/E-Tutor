@@ -1113,7 +1113,10 @@
     "uploadPhoto": "رفع صورة",
     "imageHint": "يجب ألا يزيد حجم الصورة عن 1 ميجابايت، ويجب أن تكون نسبتها 1:1",
     "saveChanges": "حفظ التغييرات",
-    "deleteAccount": "حذف الحساب"
+    "deleteAccount": "حذف الحساب",
+    "changesSaved": "تم حفظ التغييرات.",
+    "saving": "جارٍ الحفظ...",
+    "profilePhoto": "صورة الملف الشخصي"
   },
   "socialProfile": {
     "title": "الحسابات الاجتماعية",

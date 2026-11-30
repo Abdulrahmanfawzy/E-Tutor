@@ -16,6 +16,7 @@ export interface WishlistCourse {
   instructors: string[];
 }
 
+
 export interface WishlistData {
   student: StudentProfile;
   courses: WishlistCourse[];

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRef, useState } from "react";
@@ -14,12 +13,17 @@ import {
   Users,
 } from "lucide-react";
 
-import { courses } from "../data/home.mock";
 import type { Course } from "../types/home.types";
 import { CourseCard } from "./course-card";
 import { SectionTitle } from "./section-title";
 
-export function RecentlyAddedSection() {
+interface RecentlyAddedSectionProps {
+  courses: Course[];
+}
+
+export function RecentlyAddedSection({
+  courses,
+}: RecentlyAddedSectionProps) {
   const t = useTranslations("home.recentlyAdded");
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -67,7 +71,7 @@ export function RecentlyAddedSection() {
 
   return (
     <section className="bg-white py-12">
-  <div className="mx-auto w-full max-w-6xl px-6">
+      <div className="mx-auto w-full max-w-6xl px-6">
         <SectionTitle title={t("title")} />
 
         <div
@@ -118,7 +122,7 @@ export function RecentlyAddedSection() {
                   <div className="flex items-center gap-2">
                     <div className="relative h-9 w-9 overflow-hidden rounded-full">
                       <Image
-                        src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200"
+                        src={hoveredCourse.instructorImage}
                         alt={hoveredCourse.instructor}
                         fill
                         sizes="36px"
@@ -144,7 +148,9 @@ export function RecentlyAddedSection() {
                       {hoveredCourse.rating.toFixed(1)}
                     </span>
 
-                    <span className="text-gray-400">(357,914)</span>
+                    <span className="text-gray-400">
+                      ({hoveredCourse.ratingCount.toLocaleString()})
+                    </span>
                   </div>
                 </div>
 
@@ -152,33 +158,42 @@ export function RecentlyAddedSection() {
                 <div className="mt-4 grid grid-cols-3 gap-2 border-y border-gray-100 py-3 text-[10px] text-gray-500">
                   <span className="flex items-center gap-1">
                     <Users className="h-3.5 w-3.5 text-[#564FFD]" />
-                    {t("students")}
+                    {hoveredCourse.students}
                   </span>
 
                   <span className="flex items-center gap-1">
                     <BarChart3 className="h-3.5 w-3.5 text-red-500" />
-                    {t("beginner")}
+                    {hoveredCourse.level}
                   </span>
 
                   <span className="flex items-center gap-1">
                     <Clock3 className="h-3.5 w-3.5 text-green-500" />
-                    {t("duration")}
+                    {hoveredCourse.duration}
                   </span>
                 </div>
 
                 {/* Price */}
                 <div className="mt-4 flex items-center gap-3">
                   <span className="text-2xl font-semibold text-gray-900">
-                    $14.00
+                    {hoveredCourse.isFree
+                      ? "Free"
+                      : `$${hoveredCourse.price}`}
                   </span>
 
-                  <span className="text-sm text-gray-400 line-through">
-                    $26.00
-                  </span>
+                  {!hoveredCourse.isFree &&
+                    hoveredCourse.originalPrice > hoveredCourse.price && (
+                      <>
+                        <span className="text-sm text-gray-400 line-through">
+                          ${hoveredCourse.originalPrice}
+                        </span>
 
-                  <span className="bg-[#FFF0EB] px-2 py-2 text-xs font-semibold text-[#FF6636]">
-                    56% OFF
-                  </span>
+                        {hoveredCourse.discountPercent > 0 && (
+                          <span className="bg-[#FFF0EB] px-2 py-2 text-xs font-semibold text-[#FF6636]">
+                            {hoveredCourse.discountPercent}% OFF
+                          </span>
+                        )}
+                      </>
+                    )}
 
                   <button
                     aria-label="Add to wishlist"
@@ -202,7 +217,6 @@ export function RecentlyAddedSection() {
                       className="flex items-start gap-2 text-[11px] leading-5 text-gray-500"
                     >
                       <Check className="mt-0.5 h-4 w-4 shrink-0 text-green-500" />
-
                       {point}
                     </li>
                   ))}

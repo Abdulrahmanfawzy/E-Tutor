@@ -1,99 +1,92 @@
-import { ArrowRight } from "lucide-react";
-import { useTranslations } from "next-intl";
+"use client";
 
-import { categories } from "../data/home.mock";
+import { useTranslations } from "next-intl";
+import { ArrowRight, Code, Briefcase, CreditCard, Palette } from "lucide-react";
+
+import type { Category } from "../types/home.types";
 import { SectionTitle } from "./section-title";
+
+interface CategoriesSectionProps {
+  categories: Category[];
+}
 
 const categoryStyles: Record<
   number,
-  { background: string; border: string; iconColor: string; iconBackground?: string }
+  {
+    background: string;
+    border: string;
+    iconBackground?: string;
+    iconColor: string;
+  }
 > = {
   1: {
-    background: "bg-[#EBEBFF]",
-    border: "border-[#E5E5FF]",
-    iconColor: "text-[#6555FF]",
+    background: "bg-violet-50",
+    border: "border-violet-100",
+    iconBackground: "bg-violet-100",
+    iconColor: "text-violet-500",
   },
   2: {
-    background: "bg-[#E2F7E5]",
-    border: "border-[#D9F0DD]",
-    iconColor: "text-[#00B82E]",
+    background: "bg-green-50",
+    border: "border-green-100",
+    iconBackground: "bg-green-100",
+    iconColor: "text-green-500",
   },
   3: {
-    background: "bg-[#FFF2E5]",
-    border: "border-[#F9EBDD]",
-    iconColor: "text-[#FF8A00]",
+    background: "bg-orange-50",
+    border: "border-orange-100",
+    iconBackground: "bg-orange-100",
+    iconColor: "text-orange-500",
   },
   4: {
-    background: "bg-[#FFF0F0]",
-    border: "border-[#F9E5E5]",
-    iconColor: "text-[#F04444]",
-  },
-  5: {
-    background: "bg-white",
-    border: "border-gray-100",
-    iconColor: "text-white",
-    iconBackground: "bg-[#FF6636]",
-  },
-  6: {
-    background: "bg-[#F4F6F8]",
-    border: "border-[#ECEEF1]",
-    iconColor: "text-[#1D2026]",
-  },
-  7: {
-    background: "bg-[#EBEBFF]",
-    border: "border-[#E5E5FF]",
-    iconColor: "text-[#6555FF]",
-  },
-  8: {
-    background: "bg-[#F4F6F8]",
-    border: "border-[#ECEEF1]",
-    iconColor: "text-[#1D2026]",
-  },
-  9: {
-    background: "bg-[#FFF2E5]",
-    border: "border-[#F9EBDD]",
-    iconColor: "text-[#FF8A00]",
-  },
-  10: {
-    background: "bg-[#FFF0EB]",
-    border: "border-[#F9E5DF]",
-    iconColor: "text-[#FF6636]",
-  },
-  11: {
-    background: "bg-[#E2F7E5]",
-    border: "border-[#D9F0DD]",
-    iconColor: "text-[#00B82E]",
-  },
-  12: {
-    background: "bg-[#FFF2E5]",
-    border: "border-[#F9EBDD]",
-    iconColor: "text-[#FF8A00]",
+    background: "bg-rose-50",
+    border: "border-rose-100",
+    iconBackground: "bg-rose-100",
+    iconColor: "text-rose-500",
   },
 };
 
-export function CategoriesSection() {
+const defaultStyle = {
+  background: "bg-gray-50",
+  border: "border-gray-100",
+  iconBackground: "bg-gray-100",
+  iconColor: "text-gray-500",
+};
+
+const categoryIcons: Record<string, React.ReactNode> = {
+  cpu: <Code className="h-7 w-7" />,
+  handshake: <Briefcase className="h-7 w-7" />,
+  "credit-card": <CreditCard className="h-7 w-7" />,
+  palette: <Palette className="h-7 w-7" />,
+};
+
+export function CategoriesSection({
+  categories,
+}: CategoriesSectionProps) {
   const t = useTranslations("home.categories");
 
   return (
     <section className="bg-white py-14">
-  <div className="mx-auto w-full max-w-6xl px-6">
+      <div className="mx-auto w-full max-w-6xl px-6">
         <SectionTitle title={t("title")} />
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {categories.map((category, index) => {
-  const style = categoryStyles[category.id];
+          {categories.map((category) => {
+            const style = categoryStyles[category.id] ?? defaultStyle;
+
             return (
-              
               <button
                 key={category.id}
+                type="button"
                 className={`flex min-h-22.5 items-center gap-4 border p-4 text-left transition hover:-translate-y-1 hover:shadow-md ${style.background} ${style.border}`}
               >
                 <span
-                  className={`flex h-15 w-15 shrink-0 items-center justify-center text-2xl ${
+                  className={`flex h-15 w-15 shrink-0 items-center justify-center ${
                     style.iconBackground ?? "bg-white"
                   } ${style.iconColor}`}
                 >
-                  {category.icon}
+                  {categoryIcons[category.icon] ?? (
+                    <Code className="h-7 w-7" />
+                  )}
                 </span>
 
                 <span className="min-w-0">
@@ -112,8 +105,12 @@ export function CategoriesSection() {
 
         <p className="mt-7 text-center text-xs text-gray-500">
           {t("more")}
-          <button className="ms-2 font-semibold text-[#FF6636]">
-            {t("browseAll")} <ArrowRight className="ms-1 inline h-3 w-3" />
+          <button
+            type="button"
+            className="ms-2 font-semibold text-[#FF6636]"
+          >
+            {t("browseAll")}{" "}
+            <ArrowRight className="ms-1 inline h-3 w-3" />
           </button>
         </p>
       </div>

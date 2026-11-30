@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import LoadingSkeleton from "@/components/common/loading-skeleton";
 import { getInstructorDashboard } from "@/features/instructor-dashboard/api/dashboard-api";
 import CourseOverviewChart from "@/features/instructor-dashboard/components/course-overview-chart";
 import CourseRating from "@/features/instructor-dashboard/components/course-rating";
@@ -8,7 +10,15 @@ import RevenueChart from "@/features/instructor-dashboard/components/revenue-cha
 import StatsCards from "@/features/instructor-dashboard/components/stats-card";
 
 
-export default async function Page() {
+export default function Page() {
+  return (
+    <Suspense fallback={<LoadingSkeleton />}>
+      <DashboardContent />
+    </Suspense>
+  );
+}
+
+async function DashboardContent() {
   const response = await getInstructorDashboard();
 
   if (!response?.success || !response?.data?.tiles) {

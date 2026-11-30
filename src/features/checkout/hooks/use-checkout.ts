@@ -8,12 +8,15 @@ import { paymentMethodsQueryKey } from "./use-payment-methods";
 import {
     getCheckoutSummaryAction,
     payForCheckoutAction,
+    payForGiftCheckoutAction,
 } from "../actions/checkout.action";
 import type {
     CheckoutPayload,
     CheckoutQuery,
+    CheckoutRequestPayload,
     CheckoutResult,
     CheckoutSummaryData,
+    GiftCheckoutPayload,
 } from "../types/checkout.types";
 
 export const checkoutSummaryQueryKey = (params: CheckoutQuery) =>
@@ -47,12 +50,19 @@ export function useCheckoutSummary(params: CheckoutQuery) {
     });
 }
 
-/** Pays for the order and refreshes the cart cache afterwards. */
-export function useCheckout(onPaid?: (result: CheckoutResult) => void) {
+/** Pays for the order and refreshes the cart cache afterwards. The same flow
+ * serves checkout and gift checkout; only the endpoint changes. */
+export function useCheckout<T extends CheckoutRequestPayload = CheckoutPayload>(
+    onPaid?: (result: CheckoutResult) => void,
+    gift = false,
+) {
     const queryClient = useQueryClient();
 
-    return useMutation<CheckoutResult, Error, CheckoutPayload>({
-        mutationFn: payForCheckoutAction,
+    return useMutation<CheckoutResult, Error, T>({
+        mutationFn: (payload) =>
+            gift
+                ? payForGiftCheckoutAction(payload as GiftCheckoutPayload)
+                : payForCheckoutAction(payload as CheckoutPayload),
         onSuccess: (result) => {
             queryClient.invalidateQueries({ queryKey: cartQueryKey });
             queryClient.invalidateQueries({ queryKey: paymentMethodsQueryKey });

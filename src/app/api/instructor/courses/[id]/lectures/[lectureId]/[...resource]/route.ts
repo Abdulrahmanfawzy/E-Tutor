@@ -1,9 +1,6 @@
 import { getAccessToken } from "@/features/auth/hooks/get-access-token";
 import { getApiBaseUrl } from "@/features/create-course/api/api-config";
 
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
-
 const ALLOWED_RESOURCES = new Set([
   "video",
   "attachments",

@@ -21,6 +21,6 @@ export interface LectureDetails {
   commentsCount: number;
   description: string[];
   notes: ContentBlock[];
-  notesUrl: string;
+  notesUrl?: string | null;
   attachments: Attachment[];
 }

@@ -6,7 +6,7 @@ type LectureMetaBarProps = Pick<LectureDetails, "watchersCount" | "watcherAvatar
 
 export function LectureMetaBar({ watchersCount, watcherAvatars, lastUpdated, commentsCount }: LectureMetaBarProps) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-4 py-3">
+    <div className="flex flex-col gap-3 border-b border-slate-100 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
       <div className="flex items-center gap-3">
         <div className="flex -space-x-2">
           {watcherAvatars.map((src, i) => (
@@ -22,8 +22,8 @@ export function LectureMetaBar({ watchersCount, watcherAvatars, lastUpdated, com
         </div>
       </div>
 
-      <div className="flex items-center gap-6 text-[11px] text-slate-400">
-        <span>Last updated: <b className="font-medium text-slate-700">{lastUpdated}</b></span>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] text-slate-400 sm:gap-x-6 sm:text-[11px]">
+        <span className="break-words">Last updated: <b className="font-medium text-slate-700">{lastUpdated}</b></span>
         <span>Comments: <b className="font-medium text-slate-700">{commentsCount}</b></span>
       </div>
     </div>

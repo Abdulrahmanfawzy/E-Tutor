@@ -104,6 +104,10 @@ export const authOptions: NextAuthOptions = {
         async session({ session, token }) {
             if (session.user) {
                 session.user.id = token.sub ?? "";
+<<<<<<< HEAD
+=======
+                session.user.accessToken = token.accessToken ?? "";
+>>>>>>> 2b2b01bddac60ddf7838d2bf20edd10b17af182b
                 session.user.roles = token.roles ?? [];
                 session.user.isInstructor = token.isInstructor ?? false;
                 session.user.isAdmin = token.isAdmin ?? false;

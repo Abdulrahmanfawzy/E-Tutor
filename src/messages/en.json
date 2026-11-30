@@ -13,6 +13,7 @@
   "Permissions": {
     "adminCheckoutNotAllowed": "This account cannot use checkout.",
     "adminGiftNotAllowed": "This account cannot gift courses.",
+    "adminRedeemNotAllowed": "This account cannot redeem gift courses.",
     "adminWishlistNotAllowed": "This account cannot use the wishlist.",
     "adminStudentAreaNotAllowed": "This account cannot use the student area."
   },
@@ -39,7 +40,9 @@
     "courseCategoriesTitle": "Course Categories | E-Tutor",
     "courseCategoriesDescription": "Browse thousands of online courses across our top categories.",
     "giftCourseTitle": "Gift a Course | E-Tutor",
-    "giftCourseDescription": "Give the gift of learning to someone special."
+    "giftCourseDescription": "Give the gift of learning to someone special.",
+    "giftRedeemTitle": "Redeem a Gift | E-Tutor",
+    "giftRedeemDescription": "Preview a gift course and redeem its code."
   },
   "auth": {
     "nav": {
@@ -329,13 +332,13 @@
     "breadcrumbCourse": "Course",
     "containerTitle": "Gift a Course",
     "recipient": {
-      "title": "Recipient Information",
-      "name": "Recipient name",
-      "namePlaceholder": "Enter recipient's name",
-      "email": "Recipient email",
-      "emailPlaceholder": "Enter recipient's email",
-      "message": "Personal message",
-      "messagePlaceholder": "Write a personal message (optional)"
+      "title": "Recipient's Information",
+      "name": "Recipient's Name",
+      "namePlaceholder": "Full name",
+      "email": "Recipient's Email",
+      "emailPlaceholder": "Email Address",
+      "message": "Gift Message",
+      "messagePlaceholder": "Add your personal message here..."
     },
     "card": {
       "title": "Course",
@@ -343,6 +346,44 @@
       "price": "Price",
       "total": "Total",
       "placeOrder": "Place Order"
+    }
+  },
+  "giftRedeem": {
+    "home": "Home",
+    "redeemGift": "Redeem a Gift",
+    "title": "Redeem a Gift",
+    "subtitle": "Enter the gift code from your email to enroll in the course.",
+    "previewTitle": "Your Gift",
+    "previewCurrent": "Gift Preview",
+    "codeLabel": "Gift code",
+    "codePlaceholder": "Enter gift code",
+    "enterCode": "Enter a gift code.",
+    "redeemButton": "Redeem gift",
+    "redeeming": "Redeeming...",
+    "redeemSuccess": "Gift redeemed. The course is now in your learning list.",
+    "redeemAnother": "Have another gift code? Redeem it here",
+    "giftBadge": "Gift course",
+    "detailsTitle": "Gift details",
+    "fromLabel": "From",
+    "recipientLabel": "Recipient",
+    "priceLabel": "Course price",
+    "courseBy": "Course by:",
+    "signIn": "Sign In",
+    "signInToRedeem": "Sign in with your account to redeem this gift.",
+    "alreadyRedeemedNote": "This gift has already been redeemed.",
+    "loadErrorTitle": "Gift couldn't load",
+    "loadError": "This gift link is unavailable right now. Please try again later.",
+    "status": {
+      "sent": "Ready to redeem",
+      "redeemed": "Redeemed"
+    },
+    "errors": {
+      "notFound": "We couldn't find this gift code. Check it and try again.",
+      "alreadyRedeemed": "This gift code has already been redeemed.",
+      "alreadyOwned": "You already own this course, so this gift cannot be redeemed.",
+      "ownCourse": "You cannot redeem a gift for a course you created.",
+      "unauthorized": "This account cannot redeem gift courses.",
+      "unavailable": "We couldn't redeem this gift right now. Please try again."
     }
   },
   "dashboard": {
@@ -1185,6 +1226,10 @@
     "signInRequired": "Sign in to complete your purchase.",
     "signIn": "Sign In",
     "loadError": "We couldn't load your order summary. Please try again.",
+    "loadErrorTitle": "Checkout couldn't load",
+    "giftLoadErrorTitle": "Gift checkout couldn't load",
+    "giftLoadError": "We couldn't load this gift's course or order details. Please try again.",
+    "summaryUnavailable": "Live totals aren't available right now. You can still review the details below; the final total will be confirmed when you place the order.",
     "retry": "Try again",
     "courses": "Courses",
     "courseBy": "Course by:",
@@ -1250,6 +1295,11 @@
     "holderNameRequired": "Enter the cardholder name.",
     "holderNameShort": "Cardholder name is too short.",
     "paypalEmailInvalid": "Enter a valid email address.",
+    "recipientNameRequired": "Enter the recipient's name.",
+    "recipientNameTooLong": "Recipient's name must be 100 characters or fewer.",
+    "recipientEmailRequired": "Enter the recipient's email address.",
+    "recipientEmailInvalid": "Enter a valid email address.",
+    "messageTooLong": "Gift message must be 500 characters or fewer.",
     "fixErrors": "Please check the highlighted fields."
   }
 }

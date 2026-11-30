@@ -7,6 +7,7 @@ import type {
     CheckoutQuery,
     CheckoutResult,
     CheckoutSummaryData,
+    GiftCheckoutPayload,
 } from "../types/checkout.types";
 
 interface CheckoutErrorResponse {
@@ -94,9 +95,9 @@ export async function getCheckoutSummary(
     return result.data;
 }
 
-/** Pays for the cart, or for one course when course_id is provided. */
-export async function payForCheckout(
-    payload: CheckoutPayload,
+async function postCheckout(
+    path: "checkout" | "checkout/gift",
+    payload: CheckoutPayload | GiftCheckoutPayload,
 ): Promise<CheckoutResult> {
     const accessToken = await getAccessToken();
 
@@ -107,7 +108,7 @@ export async function payForCheckout(
     let response: Response;
 
     try {
-        response = await fetch(`${process.env.API}api/v1/checkout`, {
+        response = await fetch(`${process.env.API}api/v1/${path}`, {
             method: "POST",
             headers: {
                 Accept: "application/json",
@@ -130,4 +131,18 @@ export async function payForCheckout(
     }
 
     return result.data;
+}
+
+/** Pays for the cart, or for one course when course_id is provided. */
+export function payForCheckout(
+    payload: CheckoutPayload,
+): Promise<CheckoutResult> {
+    return postCheckout("checkout", payload);
+}
+
+/** Buys a course for someone else using the dedicated gift checkout endpoint. */
+export function payForGiftCheckout(
+    payload: GiftCheckoutPayload,
+): Promise<CheckoutResult> {
+    return postCheckout("checkout/gift", payload);
 }

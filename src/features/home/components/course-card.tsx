@@ -1,7 +1,9 @@
+"use client";
 
 import Image from "next/image";
 import { Star, Users } from "lucide-react";
 import type { Course } from "../types/home.types";
+import { AddToCartButton } from "./add-to-cart-button";
 
 interface CourseCardProps {
   course: Course;
@@ -54,6 +56,10 @@ if (!course) {
             <Users className="h-3.5 w-3.5 text-[#564FFD]" />
             {course.students}
           </span>
+        </div>
+
+        <div className="mt-3">
+          <AddToCartButton course={course} />
         </div>
       </div>
     </article>

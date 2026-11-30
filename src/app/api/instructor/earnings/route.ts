@@ -1,8 +1,10 @@
 
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { getAccessToken } from "@/features/auth/hooks/get-access-token";
 
 export async function GET() {
+  await connection();
+
   try {
     const accessToken = await getAccessToken();
 

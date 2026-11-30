@@ -1,7 +1,9 @@
 import { getAccessToken } from "@/features/auth/hooks/get-access-token";
-import { NextRequest, NextResponse } from "next/server";
+import { connection, NextRequest, NextResponse } from "next/server";
 
 export async function GET(request: NextRequest) {
+  await connection();
+
   try {
     const accessToken = await getAccessToken();
 
@@ -35,6 +37,54 @@ export async function GET(request: NextRequest) {
     console.error("Instructor courses route error:", error);
     return NextResponse.json(
       { message: "Failed to fetch courses" },
+      { status: 500 }
+    );
+  }
+}
+
+
+type Context = {
+  params: Promise<{ id: string }>;
+};
+
+export async function DELETE(
+  request: NextRequest,
+  { params }: Context
+) {
+  const { id } = await params;
+
+  try {
+    const accessToken = await getAccessToken();
+
+    if (!accessToken) {
+      return NextResponse.json(
+        { message: "Unauthorized" },
+        { status: 401 }
+      );
+    }
+
+    const response = await fetch(
+      `${process.env.API}api/v1/instructor/courses/${id}`,
+      {
+        method: "DELETE",
+        headers: {
+          Accept: "application/json",
+          Authorization: `Bearer ${accessToken}`,
+        },
+        cache: "no-store",
+      }
+    );
+
+    const data = await response.json();
+
+    return NextResponse.json(data, {
+      status: response.status,
+    });
+  } catch (error) {
+    console.error("Delete course error:", error);
+
+    return NextResponse.json(
+      { message: "Failed to delete course" },
       { status: 500 }
     );
   }

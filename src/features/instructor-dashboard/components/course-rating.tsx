@@ -13,6 +13,7 @@ import { getOverallCourseRating } from "../api/overall-course-rating-api";
 import { Rating } from "@/features/instructor-courses/types/course-analytics";
 import LoadingSkeleton from "@/components/common/loading-skeleton";
 import ErrorState from "@/components/common/error-state";
+import { useTranslations } from "next-intl";
 
 function Stars({ count, size = 14 }: { count: number; size?: number }) {
   return (
@@ -36,31 +37,32 @@ type CourseRatingProps = {
   chartData?: Rating;
 };
 
-export default function CourseRating({chartData}:CourseRatingProps) {
+export default function CourseRating({ chartData }: CourseRatingProps) {
+  const t = useTranslations("instructorDashboard");
   const [period, setPeriod] = useState("year");
 
-  const { data, error, isLoading ,refetch} = useQuery({
+  const { data, error, isLoading, refetch } = useQuery({
     queryKey: ["overall-course-rating", period],
     queryFn: () => getOverallCourseRating(period),
     enabled: !chartData,
   });
 
-  const rating =chartData ?? data?.data;
+  const rating = chartData ?? data?.data;
 
-  if (!chartData && isLoading) return <LoadingSkeleton/> ;
-  if (!chartData && error) return <ErrorState onRetry={refetch} /> ;
+  if (!chartData && isLoading) return <LoadingSkeleton />;
+  if (!chartData && error) return <ErrorState onRetry={refetch} />;
 
   return (
     <DashboardCard
-      title="Overall Course Rating"
+      title={t("overallCourseRating")}
       action={
-  !chartData ? (
-    <PeriodSelect
-      defaultValue="year"
-      onChange={setPeriod}
-    />
-  ) : undefined
-}
+        !chartData ? (
+          <PeriodSelect
+            defaultValue="year"
+            onChange={setPeriod}
+          />
+        ) : undefined
+      }
     >
       <div className="flex flex-col gap-6">
         <div className="flex items-center gap-6">
@@ -72,11 +74,11 @@ export default function CourseRating({chartData}:CourseRatingProps) {
             <Stars count={Math.round(rating?.average ?? 0)} />
 
             <p className="text-label-sm font-semibold">
-              Overall Rating
+              {t("overallRating")}
             </p>
 
             <p className="text-label-xs text-gray-500">
-              {rating?.count ?? 0} Reviews
+              {rating?.count ?? 0} {t("reviews")}
             </p>
           </div>
 
@@ -91,7 +93,7 @@ export default function CourseRating({chartData}:CourseRatingProps) {
               <Stars count={stars} size={12} />
 
               <span className="w-12 whitespace-nowrap text-label-sm text-gray-700">
-                {stars} Star
+                {stars} {t("star")}
               </span>
 
               <Progress

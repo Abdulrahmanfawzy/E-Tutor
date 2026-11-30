@@ -1,10 +1,11 @@
-import { useQuery } from "@tanstack/react-query";
-import { getHomeData } from "../services/home.service";
+"use client";
 
-export function useHomeData() {
+import { useQuery } from "@tanstack/react-query";
+import { getHome } from "../services/home.service";
+
+export const useHome = () => {
   return useQuery({
     queryKey: ["home"],
-    queryFn: getHomeData,
-    staleTime: 5 * 60 * 1000,
+    queryFn: getHome,
   });
-}
+};

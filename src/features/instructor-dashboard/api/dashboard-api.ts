@@ -1,7 +1,6 @@
-import "server-only";
 
-import { getAccessToken } from "@/features/auth/hooks/get-access-token";
 import type { InstructorDashboardResponse } from "../types/dashboard";
+import { getAccessToken } from "@/features/auth/hooks/get-access-token";
 
 export async function getInstructorDashboard(): Promise<InstructorDashboardResponse> {
   const accessToken = await getAccessToken();
@@ -24,7 +23,7 @@ export async function getInstructorDashboard(): Promise<InstructorDashboardRespo
   const data: InstructorDashboardResponse = await response.json();
 
   if (!response.ok) {
-    throw new Error(data.message || "Failed to fetch instructor dashboard.");
+    throw new Error(data.message || "Failed to fetch dashboard");
   }
 
   return data;

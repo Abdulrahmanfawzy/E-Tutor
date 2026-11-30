@@ -1,6 +1,8 @@
+
 "use client";
 
 import { useContacts } from "../hooks/use-contacts";
+
 import { ContactHero } from "./contact-hero";
 import { BranchesSection } from "./branches-section";
 import { ContactInfo } from "./contact-info";
@@ -28,14 +30,48 @@ export function ContactsPage() {
     );
   }
 
+  const { page, branches, contact_info } = data.data;
+
+  const heroContent = page.content.find(
+    (item) => item.type === "hero",
+  );
+
+  const branchesContent = page.content.find(
+    (item) => item.type === "branches",
+  );
+
+  const mapContent = page.content.find(
+    (item) => item.type === "map",
+  );
+
+  const heroData = {
+    title: heroContent?.title ?? page.title,
+    description: heroContent?.body ?? "",
+    email: contact_info.emails[0] ?? "",
+    image: "/images/contacts/contact-hero.png",
+  };
+
+  const branchesData = branches.map((branch) => ({
+    id: branch.id,
+    name: branch.name,
+    address: branch.address,
+    image: branch.image_url,
+  }));
+
+  const mapLocation = {
+    lat: mapContent?.lat ?? 0,
+    lng: mapContent?.lng ?? 0,
+    zoom: mapContent?.zoom ?? 12,
+  };
+
   return (
     <main>
-      <ContactHero data={data.hero} />
+      <ContactHero data={heroData} />
 
       <BranchesSection
-        title={data.branchesTitle}
-        description={data.branchesDescription}
-        branches={data.branches}
+        title={branchesContent?.title ?? ""}
+        description={branchesContent?.body ?? ""}
+        branches={branchesData}
       />
 
       <section className="bg-gray-50 py-12 md:py-16">
@@ -45,13 +81,15 @@ export function ContactsPage() {
           </h2>
 
           <div className="grid items-start gap-10 md:grid-cols-2 md:gap-16">
-            <ContactInfo data={data.contactInfo} />
+            <ContactInfo data={contact_info} />
             <ContactForm />
           </div>
         </div>
       </section>
 
-      <ContactMap location={data.mapLocation} />
+      {mapContent?.lat != null && mapContent?.lng != null && (
+        <ContactMap location={mapLocation} />
+      )}
     </main>
   );
 }

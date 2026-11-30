@@ -15,18 +15,18 @@ const images = {
 };
 
 export const categories: Category[] = [
-  { id: 1, name: "Label", coursesCount: "63,476 Courses", icon: "◈", color: "bg-violet-100 text-violet-500" },
-  { id: 2, name: "Business", coursesCount: "52,822 Courses", icon: "♧", color: "bg-green-100 text-green-600" },
-  { id: 3, name: "Finance & Accounting", coursesCount: "33,441 Courses", icon: "▤", color: "bg-orange-100 text-orange-500" },
-  { id: 4, name: "IT & Software", coursesCount: "22,949 Courses", icon: "⚑", color: "bg-rose-100 text-rose-500" },
-  { id: 5, name: "Personal Development", coursesCount: "20,126 Courses", icon: "♙", color: "bg-orange-100 text-orange-500" },
-  { id: 6, name: "Office Productivity", coursesCount: "11,932 Courses", icon: "▥", color: "bg-slate-100 text-slate-600" },
-  { id: 7, name: "Marketing", coursesCount: "12,000 Courses", icon: "⚑", color: "bg-indigo-100 text-indigo-500" },
-  { id: 8, name: "Photography & Video", coursesCount: "6,196 Courses", icon: "▣", color: "bg-slate-100 text-slate-600" },
-  { id: 9, name: "Lifestyle", coursesCount: "2,735 Courses", icon: "⬡", color: "bg-orange-100 text-orange-500" },
-  { id: 10, name: "Design", coursesCount: "2,600 Courses", icon: "✎", color: "bg-rose-100 text-rose-500" },
-  { id: 11, name: "Health & Fitness", coursesCount: "1,678 Courses", icon: "✚", color: "bg-green-100 text-green-600" },
-  { id: 12, name: "Music", coursesCount: "989 Courses", icon: "♫", color: "bg-orange-100 text-orange-500" },
+  { id: 1, name: "Label", slug: "label", coursesCount: "63,476 Courses", icon: "◈", color: "bg-violet-100 text-violet-500" },
+  { id: 2, name: "Business", slug: "business", coursesCount: "52,822 Courses", icon: "♧", color: "bg-green-100 text-green-600" },
+  { id: 3, name: "Finance & Accounting", slug: "finance-accounting", coursesCount: "33,441 Courses", icon: "▤", color: "bg-orange-100 text-orange-500" },
+  { id: 4, name: "IT & Software", slug: "it-software", coursesCount: "22,949 Courses", icon: "⚑", color: "bg-rose-100 text-rose-500" },
+  { id: 5, name: "Personal Development", slug: "personal-development", coursesCount: "20,126 Courses", icon: "♙", color: "bg-orange-100 text-orange-500" },
+  { id: 6, name: "Office Productivity", slug: "office-productivity", coursesCount: "11,932 Courses", icon: "▥", color: "bg-slate-100 text-slate-600" },
+  { id: 7, name: "Marketing", slug: "marketing", coursesCount: "12,000 Courses", icon: "⚑", color: "bg-indigo-100 text-indigo-500" },
+  { id: 8, name: "Photography & Video", slug: "photography-video", coursesCount: "6,196 Courses", icon: "▣", color: "bg-slate-100 text-slate-600" },
+  { id: 9, name: "Lifestyle", slug: "lifestyle", coursesCount: "2,735 Courses", icon: "⬡", color: "bg-orange-100 text-orange-500" },
+  { id: 10, name: "Design", slug: "design", coursesCount: "2,600 Courses", icon: "✎", color: "bg-rose-100 text-rose-500" },
+  { id: 11, name: "Health & Fitness", slug: "health-fitness", coursesCount: "1,678 Courses", icon: "✚", color: "bg-green-100 text-green-600" },
+  { id: 12, name: "Music", slug: "music", coursesCount: "989 Courses", icon: "♫", color: "bg-orange-100 text-orange-500" },
 ];
 
 const courseTitles = [

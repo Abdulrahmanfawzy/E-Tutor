@@ -1,6 +1,8 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useSession } from "next-auth/react";
+import { useRouter } from "@/i18n/navigation";
 import { CourseContents } from "./course-constants";
 import { CommentsSection } from "./comments";
 import { LectureMetaBar } from "./Lecture-Meta";
@@ -212,6 +214,8 @@ export function WatchCourseView({
   initialLectureId,
   initialLectureError = null,
 }: WatchCourseViewProps) {
+  const { status: sessionStatus } = useSession();
+  const router = useRouter();
   const [lecture, setLecture] = useState(initialLecture);
   const [selectedLectureId, setSelectedLectureId] = useState(initialLectureId);
   const [lectureError, setLectureError] = useState(initialLectureError);
@@ -240,6 +244,16 @@ export function WatchCourseView({
   );
   const lastProgressSavedAtRef = useRef(0);
   const completionInFlightRef = useRef(new Set<string>());
+
+  useEffect(() => {
+    if (sessionStatus !== "unauthenticated") return;
+
+    requestId.current += 1;
+    setLecture(null);
+    setSelectedLectureId(null);
+    latestPositionRef.current = 0;
+    router.replace("/login");
+  }, [router, sessionStatus]);
 
   const course = useMemo(
     () => mapCourseOverview(coursePlayer, progressPercent),
@@ -445,6 +459,18 @@ export function WatchCourseView({
   const details = lectureDetails.description.length
     ? lectureDetails
     : { ...lectureDetails, description: ["Select a lecture to view its details."] };
+
+  if (sessionStatus !== "authenticated") {
+    return (
+      <main className="flex min-h-[50vh] items-center justify-center px-4 py-12 text-center">
+        <p role="status" className="text-sm text-slate-600">
+          {sessionStatus === "unauthenticated"
+            ? "Your session has ended. Redirecting to sign in..."
+            : "Checking your session..."}
+        </p>
+      </main>
+    );
+  }
 
   return (
     <main className="mx-auto min-h-screen w-full max-w-[1440px] bg-white">

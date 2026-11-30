@@ -74,12 +74,27 @@ export interface PaymentSelection {
     paypalEmail: string;
 }
 
+export interface GiftRecipientDetails {
+    name: string;
+    email: string;
+    message: string;
+}
+
+export interface GiftCheckoutPayload extends CheckoutPayload {
+    recipient_name: string;
+    recipient_email: string;
+    message?: string;
+}
+
 export type CheckoutField =
     | "coupon"
     | "savedCard"
     | "cardToken"
     | "holderName"
-    | "paypalEmail";
+    | "paypalEmail"
+    | "recipientName"
+    | "recipientEmail"
+    | "message";
 
 export type CheckoutValidationKey =
     | "couponTooLong"
@@ -89,7 +104,12 @@ export type CheckoutValidationKey =
     | "holderNameRequired"
     | "holderNameShort"
     | "paypalEmailRequired"
-    | "paypalEmailInvalid";
+    | "paypalEmailInvalid"
+    | "recipientNameRequired"
+    | "recipientNameTooLong"
+    | "recipientEmailRequired"
+    | "recipientEmailInvalid"
+    | "messageTooLong";
 
 export type CheckoutFieldErrors = Partial<
     Record<CheckoutField, CheckoutValidationKey>
@@ -105,6 +125,8 @@ export interface CheckoutPayload {
     remember_card?: boolean;
     paypal_email?: string;
 }
+
+export type CheckoutRequestPayload = CheckoutPayload | GiftCheckoutPayload;
 
 export interface CheckoutOrderItem {
     id: number;

@@ -19,11 +19,14 @@ import GraduationCap from "@/assets/images(1)/GraduationCap.svg";
 import { useCurrentUser } from "@/features/auth/hooks/use-current-user";
 import { UserAccountMenu } from "@/features/auth/components/user-account-menu";
 import { useCart } from "@/features/shopping-cart/hooks/use-cart";
+import { useRolePermissions } from "@/lib/permissions/client";
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const t = useTranslations("auth.nav");
+  const wishlistT = useTranslations("wishlist");
   const { user, status, dashboardHref, logout } = useCurrentUser();
+  const { isAdmin } = useRolePermissions();
   const { data: cart } = useCart();
   const cartCount = cart?.summary.items_count ?? 0;
 
@@ -82,9 +85,16 @@ export default function Navbar() {
             <Bell size={20} />
           </button>
 
-          <button aria-label="Wishlist" className="hover:text-orange-400">
-            <Heart size={20} />
-          </button>
+          {!isAdmin && (
+            <Link
+              href="/student/wishlist"
+              prefetch={false}
+              aria-label={wishlistT("title")}
+              className="hover:text-orange-400"
+            >
+              <Heart size={20} />
+            </Link>
+          )}
 
           <Link
             href="/cart"

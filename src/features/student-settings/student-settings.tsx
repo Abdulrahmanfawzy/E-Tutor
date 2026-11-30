@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Upload, User } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { toast } from "sonner";
 import { Card, CardTitle, Field, TextInput, SaveButton } from "@/components/ui/form";
 import { getStudentProfile, updateStudentProfile } from "./api";
 import type { StudentProfile } from "./types";
@@ -95,8 +96,11 @@ export default function StudentSettings() {
       setAvatarFile(null);
       setPreview(null);
       setSaved(true);
+      toast.success(t("changesSaved"));
     } catch (err) {
-      setError((err as Error).message);
+      const message = (err as Error).message;
+      setError(message);
+      toast.error(message);
     } finally {
       setSaving(false);
     }

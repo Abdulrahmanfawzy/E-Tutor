@@ -10,6 +10,7 @@ import {
 import type { Course } from "../types/home.types";
 import { AddToCartButton } from "./add-to-cart-button";
 import { SectionTitle } from "./section-title";
+import { WishlistButton } from "@/features/student-wishlist/components/wishlist-button";
 
 interface FeaturedCoursesSectionProps {
   courses: Course[];
@@ -39,6 +40,11 @@ export function FeaturedCoursesSection({
                   fill
                   sizes="(max-width: 768px) 40vw, 20vw"
                   className="object-cover"
+                />
+                <WishlistButton
+                  courseId={course.id}
+                  iconOnly
+                  className="absolute end-2 top-2 bg-white shadow-sm"
                 />
               </div>
 

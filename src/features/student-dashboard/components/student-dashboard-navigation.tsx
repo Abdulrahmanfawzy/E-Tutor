@@ -1,6 +1,7 @@
 "use client";
 
 import { Link, usePathname } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 const navigationItems = [
   {
@@ -35,6 +36,7 @@ const navigationItems = [
 
 const StudentDashboardNavigation = () => {
   const pathname = usePathname();
+  const t = useTranslations("wishlist");
   const normalizedPathname =
     pathname !== "/" && pathname.endsWith("/")
       ? pathname.slice(0, -1)
@@ -65,7 +67,7 @@ const StudentDashboardNavigation = () => {
                 }
               `}
             >
-              {item.label}
+              {item.href === "/student/wishlist" ? t("title") : item.label}
 
               {isActive && (
                 <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[#FF6636]" />

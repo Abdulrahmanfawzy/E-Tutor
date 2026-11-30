@@ -14,6 +14,7 @@ function isPathUnder(pathname: string, prefix: string) {
 function redirectTo(request: NextRequest, locale: string, pathname: string) {
   return NextResponse.redirect(
     new URL(`/${locale}${pathname}`, request.url),
+    { headers: { "Cache-Control": "private, no-store" } },
   );
 }
 

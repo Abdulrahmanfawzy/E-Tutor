@@ -88,6 +88,7 @@ export default function Navbar() {
           {!isAdmin && (
             <Link
               href="/student/wishlist"
+              prefetch={false}
               aria-label={wishlistT("title")}
               className="hover:text-orange-400"
             >

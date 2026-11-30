@@ -222,6 +222,18 @@
       "onlineCourses": "Online courses",
       "certifiedInstructor": "Certified Instructor",
       "successRate": "Success Rate"
+    },
+    "cartActions": {
+      "addToCart": "Add to cart",
+      "adding": "Adding...",
+      "goToCart": "Go to cart",
+      "addedToCart": "Course added to cart",
+      "addFailed": "Couldn't add the course to your cart. Please try again.",
+      "adminNotAllowed": "Admins can't purchase courses.",
+      "loginTitle": "Sign in required",
+      "loginDescription": "Please sign in to add this course to your cart.",
+      "login": "Sign in",
+      "cancel": "Cancel"
     }
   },
   "contact": {

@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 
 import type { Course } from "../types/home.types";
+import { AddToCartButton } from "./add-to-cart-button";
 import { SectionTitle } from "./section-title";
 
 interface FeaturedCoursesSectionProps {
@@ -49,9 +50,17 @@ export function FeaturedCoursesSection({
                     {course.tag}
                   </span>
 
-                  <span className="text-sm font-semibold text-[#FF6636]">
-                    {course.isFree ? "Free" : `$${course.price}`}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-semibold text-[#FF6636]">
+                      {course.isFree ? "Free" : `$${course.price}`}
+                    </span>
+
+                    <AddToCartButton
+                      course={course}
+                      iconOnly
+                      className="size-7"
+                    />
+                  </div>
                 </div>
 
                 {/* Course Title */}

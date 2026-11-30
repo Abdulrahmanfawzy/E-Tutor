@@ -8,9 +8,9 @@ export async function apiRequest<T>(
   endpoint: string,
   options: ApiOptions = {},
 ): Promise<T> {
-  if (!API_URL) {
-    throw new Error("NEXT_PUBLIC_API_URL is not configured.");
-  }
+  // if (!API_URL) {
+  //   throw new Error("NEXT_PUBLIC_API_URL is not configured.");
+  // }
 
   const { token, headers, ...requestOptions } = options;
 
@@ -26,7 +26,7 @@ export async function apiRequest<T>(
     requestHeaders.set("Authorization", `Bearer ${token}`);
   }
 
-  const response = await fetch(`${API_URL}/${endpoint.replace(/^\/+/, "")}`, {
+  const response = await fetch(`${API_URL}/api/v1/${endpoint.replace(/^\/+/, "")}`, {
     ...requestOptions,
     headers: requestHeaders,
   });

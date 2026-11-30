@@ -9,6 +9,7 @@ import {
 } from "../untils/home.mapper";
 
 import { HeroSection } from "./hero-section";
+import { HomeSkeleton } from "./home-skeleton";
 import { CategoriesSection } from "./categories-section";
 import { BestSellingSection } from "./best-selling-section";
 import { FeaturedCoursesSection } from "./featured-courses-section";
@@ -22,11 +23,7 @@ export default function HomePage() {
   const { data, isLoading, isError, refetch } = useHome();
 
   if (isLoading) {
-    return (
-      <main className="flex min-h-[400px] items-center justify-center">
-        <p>Loading...</p>
-      </main>
-    );
+    return <HomeSkeleton />;
   }
 
   if (isError || !data?.success) {

@@ -8,12 +8,12 @@ import {
   Check,
   Clock3,
   Heart,
-  ShoppingCart,
   Star,
   Users,
 } from "lucide-react";
 
 import type { Course } from "../types/home.types";
+import { AddToCartButton } from "./add-to-cart-button";
 import { CourseCard } from "./course-card";
 import { SectionTitle } from "./section-title";
 
@@ -28,6 +28,7 @@ export function RecentlyAddedSection({
   const containerRef = useRef<HTMLDivElement>(null);
 
   const [hoveredCourse, setHoveredCourse] = useState<Course | null>(null);
+  const [isCartDialogOpen, setIsCartDialogOpen] = useState(false);
 
   const [popupPosition, setPopupPosition] = useState({
     left: 0,
@@ -77,7 +78,10 @@ export function RecentlyAddedSection({
         <div
           ref={containerRef}
           className="relative"
-          onMouseLeave={() => setHoveredCourse(null)}
+          onMouseLeave={() => {
+            // Keep the popup mounted while the sign-in dialog is open.
+            if (!isCartDialogOpen) setHoveredCourse(null);
+          }}
         >
           {/* Recently Added Courses */}
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -225,10 +229,14 @@ export function RecentlyAddedSection({
 
               {/* Actions */}
               <div className="space-y-2 px-5 pb-5">
-                <button className="flex w-full items-center justify-center gap-2 bg-[#FF6636] py-3 text-xs font-semibold text-white transition hover:bg-[#e95327]">
-                  <ShoppingCart className="h-4 w-4" />
-                  Add To Cart
-                </button>
+                <AddToCartButton
+                  course={hoveredCourse}
+                  className="gap-2 bg-[#FF6636] py-3 text-xs text-white hover:bg-[#e95327]"
+                  onLoginDialogOpenChange={(open) => {
+                    setIsCartDialogOpen(open);
+                    if (!open) setHoveredCourse(null);
+                  }}
+                />
 
                 <button className="w-full bg-[#FFF0EB] py-3 text-xs font-semibold text-[#FF6636] transition hover:bg-[#FFE2D9]">
                   Course Detail

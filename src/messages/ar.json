@@ -222,6 +222,18 @@
       "onlineCourses": "دورات عبر الإنترنت",
       "certifiedInstructor": "مدرب معتمد",
       "successRate": "معدل النجاح"
+    },
+    "cartActions": {
+      "addToCart": "أضف إلى السلة",
+      "adding": "جارٍ الإضافة...",
+      "goToCart": "اذهب إلى السلة",
+      "addedToCart": "تمت إضافة الدورة إلى السلة",
+      "addFailed": "تعذر إضافة الدورة إلى السلة. يرجى المحاولة مرة أخرى.",
+      "adminNotAllowed": "لا يمكن للمشرفين شراء الدورات.",
+      "loginTitle": "تسجيل الدخول مطلوب",
+      "loginDescription": "يرجى تسجيل الدخول لإضافة هذه الدورة إلى السلة.",
+      "login": "تسجيل الدخول",
+      "cancel": "إلغاء"
     }
   },
   "contact": {

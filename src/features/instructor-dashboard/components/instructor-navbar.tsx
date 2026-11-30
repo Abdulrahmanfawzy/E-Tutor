@@ -179,7 +179,9 @@ const markAllAsReadMutation = useMutation({
   <DropdownMenuContent align="end" className="w-48">
     <DropdownMenuItem>
       <UserRound size={16} />
-      Profile
+       <Link href={`/${locale}/instructor/profile-instructor`}>
+           Profile
+       </Link>
     </DropdownMenuItem>
 
     <DropdownMenuSeparator />

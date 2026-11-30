@@ -1,6 +1,6 @@
-import { homeData } from "../data/home.mock";
+import { apiRequest } from "@/lib/api";
+import type { HomeResponse } from "../types/home.types";
 
-export const getHomeData = async () => {
-  // Replace this mock with the real API request when the endpoint is ready.
-  return homeData;
+export const getHome = async (): Promise<HomeResponse> => {
+  return apiRequest<HomeResponse>("/home");
 };

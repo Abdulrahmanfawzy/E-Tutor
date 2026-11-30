@@ -2,6 +2,7 @@
 
 import { Globe } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { Suspense } from "react";
 
 import { usePathname, useRouter } from "@/i18n/navigation";
 
@@ -10,6 +11,14 @@ import { usePathname, useRouter } from "@/i18n/navigation";
  * page, including its query parameters and URL fragment.
  */
 export default function LanguageSwitcher() {
+  return (
+    <Suspense fallback={<span aria-hidden className="inline-block h-9 w-20 align-middle" />}>
+      <LanguageSwitcherButton />
+    </Suspense>
+  );
+}
+
+function LanguageSwitcherButton() {
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();

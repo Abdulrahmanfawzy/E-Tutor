@@ -1,5 +1,6 @@
 
 import { Mail, MapPin, Phone } from "lucide-react";
+
 import type { ContactInfo as ContactInfoType } from "../types/contacts.types";
 
 interface ContactInfoProps {
@@ -9,10 +10,6 @@ interface ContactInfoProps {
 export function ContactInfo({ data }: ContactInfoProps) {
   return (
     <div>
-      <p className="max-w-sm text-base leading-6 text-gray-800">
-        {data.description}
-      </p>
-
       <div className="mt-7 space-y-5">
         <div className="grid grid-cols-[100px_1fr] gap-3 border-b border-gray-200 pb-5">
           <span className="text-xs font-medium uppercase text-orange-400">
@@ -21,11 +18,7 @@ export function ContactInfo({ data }: ContactInfoProps) {
 
           <div className="flex gap-2 text-xs leading-5 text-gray-600">
             <MapPin size={15} className="mt-0.5 shrink-0" />
-            <div>
-              {data.address.map((item) => (
-                <p key={item}>{item}</p>
-              ))}
-            </div>
+            <p>{data.address}</p>
           </div>
         </div>
 
@@ -35,7 +28,7 @@ export function ContactInfo({ data }: ContactInfoProps) {
           </span>
 
           <div className="space-y-1 text-xs text-gray-600">
-            {data.phoneNumbers.map((phone) => (
+            {data.phones.map((phone) => (
               <a
                 key={phone}
                 href={`tel:${phone}`}

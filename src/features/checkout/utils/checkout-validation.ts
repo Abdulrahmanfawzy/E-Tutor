@@ -2,6 +2,8 @@ import type {
     CheckoutFieldErrors,
     CheckoutPayload,
     CheckoutSummaryData,
+    GiftCheckoutPayload,
+    GiftRecipientDetails,
     PaymentSelection,
 } from "../types/checkout.types";
 
@@ -21,6 +23,41 @@ export function validateCouponCode(value: string): CheckoutFieldErrors {
     if (code.length > 50) return { coupon: "couponTooLong" };
 
     return {};
+}
+
+export const emptyGiftRecipient: GiftRecipientDetails = {
+    name: "",
+    email: "",
+    message: "",
+};
+
+/** Recipient details are validated locally before the gift checkout request. */
+export function validateRecipient(
+    recipient: GiftRecipientDetails,
+): CheckoutFieldErrors {
+    const errors: CheckoutFieldErrors = {};
+
+    const name = recipient.name.trim();
+
+    if (!name) {
+        errors.recipientName = "recipientNameRequired";
+    } else if (name.length > 100) {
+        errors.recipientName = "recipientNameTooLong";
+    }
+
+    if (recipient.message.trim().length > 500) {
+        errors.message = "messageTooLong";
+    }
+
+    const email = recipient.email.trim();
+
+    if (!email) {
+        errors.recipientEmail = "recipientEmailRequired";
+    } else if (!EMAIL_PATTERN.test(email)) {
+        errors.recipientEmail = "recipientEmailInvalid";
+    }
+
+    return errors;
 }
 
 /** Resolves the method the user actually sees when no saved cards exist. */
@@ -122,4 +159,19 @@ export function buildCheckoutPayload({
     }
 
     return payload;
+}
+
+/** Adds recipient data to the shared checkout payload for the gift endpoint. */
+export function buildGiftCheckoutPayload(
+    paymentPayload: CheckoutPayload,
+    recipient: GiftRecipientDetails,
+): GiftCheckoutPayload {
+    const message = recipient.message.trim();
+
+    return {
+        ...paymentPayload,
+        recipient_name: recipient.name.trim().slice(0, 100),
+        recipient_email: recipient.email.trim(),
+        ...(message ? { message: message.slice(0, 500) } : {}),
+    };
 }

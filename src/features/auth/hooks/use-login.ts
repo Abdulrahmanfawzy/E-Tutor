@@ -1,19 +1,19 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { signIn } from "next-auth/react";
 import type { SignInResponse } from "next-auth/react";
 import { toast } from "sonner";
 
-import { useRouter } from "@/i18n/navigation";
+import { getPathname } from "@/i18n/navigation";
 import type { LoginFormValues } from "@/features/auth/schema/Vaildations";
 import type { DashboardHref } from "@/features/auth/utils/auth-destination";
 
 type LoginCredentials = Pick<LoginFormValues, "email" | "password">;
 
 export function useLogin() {
-  const router = useRouter();
+  const locale = useLocale();
   const t = useTranslations("auth.login");
   const [isPending, setIsPending] = useState(false);
 
@@ -81,7 +81,8 @@ export function useLogin() {
         }
 
         toast.success(t("loginSuccess"));
-        router.replace(dashboardHref);
+        // Start with a fresh router cache once NextAuth has set the session cookie.
+        window.location.replace(getPathname({ href: dashboardHref, locale }));
       } catch (error) {
         console.error("[auth] Unexpected sign-in flow error:", error);
         toast.error(t("loginError"));
@@ -89,7 +90,7 @@ export function useLogin() {
         setIsPending(false);
       }
     },
-    [router, t],
+    [locale, t],
   );
 
   return { login, isPending };

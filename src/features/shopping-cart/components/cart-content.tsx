@@ -6,6 +6,7 @@ import { useRouter } from "@/i18n/navigation";
 import { toast } from "sonner";
 
 import { useRolePermissions } from "@/lib/permissions/client";
+import { useWishlistUpdate } from "@/features/student-wishlist/hooks/use-wishlist";
 import {
     useCart,
     useClearCart,
@@ -20,6 +21,7 @@ import CartSummary from "./cart-summary";
 
 export default function CartContent() {
     const t = useTranslations("ShoppingCart");
+    const wishlistT = useTranslations("wishlist");
     const router = useRouter();
     const { role, status, canUseWishlist } = useRolePermissions();
 
@@ -28,11 +30,13 @@ export default function CartContent() {
         isLoading: isCartLoading,
         isError,
     } = useCart();
-    const { mutate: removeCourse } = useRemoveFromCart();
+    const { mutate: removeCourse, mutateAsync: removeCourseAsync } = useRemoveFromCart();
     const { mutate: clearCart, isPending: isClearing } = useClearCart();
+    const { mutateAsync: saveToWishlist } = useWishlistUpdate();
 
     const guestCart = useGuestCart();
     const [removingIds, setRemovingIds] = useState<number[]>([]);
+    const [movingId, setMovingId] = useState<number | null>(null);
 
     const isGuest = role === "guest";
     const isAdminBlocked = role === "admin";
@@ -43,7 +47,7 @@ export default function CartContent() {
     const isLoading = status === "loading" || (!isGuest && isCartLoading);
 
     const handleRemoveCourse = (courseId: number) => {
-        if (removingIds.includes(courseId)) return;
+        if (movingId !== null || isClearing || removingIds.includes(courseId)) return;
 
         if (isGuest) {
             guestCart.remove(courseId);
@@ -61,6 +65,8 @@ export default function CartContent() {
     };
 
     const handleClearCart = () => {
+        if (movingId !== null || removingIds.length > 0) return;
+
         if (isGuest) {
             guestCart.clear();
             toast.success(t("cartCleared"));
@@ -73,13 +79,32 @@ export default function CartContent() {
         });
     };
 
-    const handleMoveToWishlist = () => {
+    const handleMoveToWishlist = async (courseId: number) => {
+        if (movingId !== null || isClearing || removingIds.length > 0) return;
+
         if (!canUseWishlist) {
             router.push("/login");
             return;
         }
 
-        router.push("/student/wishlist");
+        setMovingId(courseId);
+        try {
+            await saveToWishlist({ operation: "add", id: courseId });
+        } catch {
+            setMovingId(null);
+            return;
+        }
+
+        try {
+            setRemovingIds([courseId]);
+            await removeCourseAsync(courseId);
+            toast.success(wishlistT("moved"));
+        } catch {
+            toast.error(wishlistT("cartRemovalError"));
+        } finally {
+            setRemovingIds([]);
+            setMovingId(null);
+        }
     };
 
     if (isAdminBlocked) {
@@ -116,6 +141,7 @@ export default function CartContent() {
                         onMoveToWishlist={handleMoveToWishlist}
                         onClearCart={handleClearCart}
                         isClearing={isClearing}
+                        movingId={movingId}
                         removingIds={removingIds}
                     />
 

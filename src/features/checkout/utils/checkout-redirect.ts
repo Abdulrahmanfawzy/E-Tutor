@@ -2,15 +2,21 @@ export type CheckoutRedirectTarget =
     | { kind: "internal"; path: string }
     | { kind: "external"; url: string };
 
-const DEFAULT_PATH = "/student/courses";
+const DEFAULT_PATH = "/student/purchase-history";
 const MY_COURSES_PATTERN =
     /^(my[-_]?courses?|student\/(my[-_]?courses?|courses))$/i;
+const PURCHASE_HISTORY_PATTERN =
+    /^(purchase[-_]?history|student\/purchase[-_]?history)$/i;
 
 function toInternalPath(raw: string): string {
     const path = raw.split(/[?#]/)[0].replace(/^\/+/, "");
     const withoutLocale = path.replace(/^(en|ar)\//i, "");
 
-    if (!withoutLocale || MY_COURSES_PATTERN.test(withoutLocale)) {
+    if (
+        !withoutLocale ||
+        MY_COURSES_PATTERN.test(withoutLocale) ||
+        PURCHASE_HISTORY_PATTERN.test(withoutLocale)
+    ) {
         return DEFAULT_PATH;
     }
 

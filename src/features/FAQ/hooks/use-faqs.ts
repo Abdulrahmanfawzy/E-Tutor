@@ -1,12 +1,11 @@
-
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { getFaqsData } from "../services/faqs.service";
+import { getFaqs } from "../services/faqs.service";
 
-export function useFaqs() {
+export const useFaqs = (audience: "student" | "instructor" = "student") => {
   return useQuery({
-    queryKey: ["faqs"],
-    queryFn: getFaqsData,
+    queryKey: ["faqs", audience],
+    queryFn: () => getFaqs(audience),
   });
-}
+};

@@ -1,7 +1,8 @@
 
-import { contactsMockData } from "../data/contacts.mock";
-import type { ContactsData } from "../types/contacts.types";
+import { apiRequest } from "@/lib/api";
 
-export async function getContactsData(): Promise<ContactsData> {
-  return contactsMockData;
-}
+import type { ContactResponse } from "../types/contacts.types";
+
+export const getContacts = () => {
+  return apiRequest<ContactResponse>("/contact");
+};

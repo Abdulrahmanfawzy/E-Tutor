@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { Suspense } from "react";
 
 import Navbar from "./layout/Navbar";
 
@@ -24,7 +25,9 @@ export async function generateMetadata({
 export default function AuthLayout({ children }: AuthLayoutProps) {
   return (
     <div className="flex min-h-svh flex-col">
-      <Navbar />
+      <Suspense fallback={<div aria-hidden className="h-20 w-full bg-white shadow-sm" />}>
+        <Navbar />
+      </Suspense>
       <div className="flex-1">{children}</div>
     </div>
   );

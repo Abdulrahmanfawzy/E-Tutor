@@ -16,18 +16,7 @@ import PeriodSelect from "./period-select";
 import type { Overview } from "@/features/instructor-courses/types/course-analytics";
 import LoadingSkeleton from "@/components/common/loading-skeleton";
 import ErrorState from "@/components/common/error-state";
-
-
-const chartConfig = {
-  comments: {
-    label: "Comments",
-    color: "var(--color-purple-400)",
-  },
-  sales: {
-    label: "Sales",
-    color: "var(--color-orange-400)",
-  },
-} satisfies ChartConfig;
+import { useTranslations } from "next-intl";
 
 type CourseOverviewChartProps = {
   chartData?: Overview;
@@ -36,40 +25,49 @@ type CourseOverviewChartProps = {
 export default function CourseOverviewChart({
   chartData,
 }: CourseOverviewChartProps) {
+  const t = useTranslations("instructorDashboard");
   const [period, setPeriod] = useState("month");
 
-  const { data, error, isLoading,refetch } = useQuery({
+  const chartConfig = {
+    comments: {
+      label: t("comments"),
+      color: "var(--color-purple-400)",
+    },
+    sales: {
+      label: t("sales"),
+      color: "var(--color-orange-400)",
+    },
+  } satisfies ChartConfig;
+
+  const { data, error, isLoading, refetch } = useQuery({
     queryKey: ["course-overview", period],
     queryFn: () => getCourseOverview(period),
-     enabled: !chartData,
+    enabled: !chartData,
   });
 
   const overview = chartData ?? data?.data;
-  if (!chartData && isLoading) return <LoadingSkeleton/>;
-  if (!chartData && error) return <ErrorState onRetry={refetch}/>;
+
+  if (!chartData && isLoading) return <LoadingSkeleton />;
+  if (!chartData && error) return <ErrorState onRetry={refetch} />;
 
   return (
     <DashboardCard
-      title="Course Overview"
-     action={
-  !chartData ? (
-    <PeriodSelect
-      defaultValue="month"
-      onChange={setPeriod}
-    />
-  ) : undefined
-}
+      title={t("courseOverview")}
+      action={
+        !chartData ? (
+          <PeriodSelect
+            defaultValue="month"
+            onChange={setPeriod}
+          />
+        ) : undefined
+      }
     >
       <ChartContainer config={chartConfig} className="h-64 w-full">
         <LineChart data={overview?.series ?? []}>
           <CartesianGrid vertical={false} strokeDasharray="3 3" />
-
           <XAxis dataKey="label" tickLine={false} axisLine={false} />
-
           <YAxis tickLine={false} axisLine={false} width={40} />
-
           <ChartTooltip content={<ChartTooltipContent />} />
-
           <Line
             dataKey="comments"
             type="monotone"
@@ -77,7 +75,6 @@ export default function CourseOverviewChart({
             strokeWidth={2}
             dot={false}
           />
-
           <Line
             dataKey="sales"
             type="monotone"

@@ -10,6 +10,7 @@ export type Permission =
     | "enrollInCourse"
     | "checkout"
     | "giftCourse"
+    | "viewPurchaseHistory"
     | "useWishlist";
 
 const ALLOWED_ROLES: Record<Permission, readonly AppRole[]> = {
@@ -21,6 +22,7 @@ const ALLOWED_ROLES: Record<Permission, readonly AppRole[]> = {
     enrollInCourse: ["student", "instructor"],
     checkout: ["student", "instructor"],
     giftCourse: ["student", "instructor"],
+    viewPurchaseHistory: ["student", "instructor"],
     useWishlist: ["student", "instructor"],
 };
 

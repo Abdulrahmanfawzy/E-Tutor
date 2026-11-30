@@ -2,6 +2,8 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 
+import heroStudentsImage from "@/assets/images(1)/home/hero-students.png";
+
 export function HeroSection() {
   const t = useTranslations("home.hero");
 
@@ -26,12 +28,12 @@ export function HeroSection() {
 
 <div className="relative h-[280px] overflow-hidden md:h-full w-full md:w-[49.5vw] [clip-path:polygon(7%_0,100%_0,100%_100%,0_100%)]">
       <Image
-            src="/images/hero-students.png"
+            src={heroStudentsImage}
             alt={t("imageAlt")}
             fill
             priority
             sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover"
+            className="object-cover object-[38%_50%]"
           />
         </div>
       </div>

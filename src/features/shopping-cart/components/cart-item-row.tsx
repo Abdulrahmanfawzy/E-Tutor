@@ -11,6 +11,9 @@ interface CartItemRowProps {
     onRemove: (id: number) => void;
     onMoveToWishlist?: (id: number) => void;
     isRemoving?: boolean;
+    isMoving?: boolean;
+    disableRemove?: boolean;
+    disableMove?: boolean;
 }
 
 export default function CartItemRow({
@@ -18,6 +21,9 @@ export default function CartItemRow({
     onRemove,
     onMoveToWishlist,
     isRemoving = false,
+    isMoving = false,
+    disableRemove = false,
+    disableMove = false,
 }: CartItemRowProps) {
     const t = useTranslations("ShoppingCart");
 
@@ -33,7 +39,7 @@ export default function CartItemRow({
             <div className="flex gap-3">
                 <button
                     onClick={() => onRemove(course.id)}
-                    disabled={isRemoving}
+                    disabled={isRemoving || disableRemove}
                     aria-label={t("removeCourse")}
                     className="mt-1 shrink-0 text-gray-400 hover:text-red-500 disabled:cursor-wait disabled:opacity-60"
                 >
@@ -97,9 +103,10 @@ export default function CartItemRow({
             <Button
                 variant="ghost"
                 onClick={() => onMoveToWishlist?.(course.id)}
-                disabled={isRemoving}
+                disabled={isRemoving || disableMove}
                 className="h-8 rounded-sm bg-[#FFF0EB] px-3 text-[10px] font-normal cursor-pointer text-[#FF6636] hover:bg-[#FFE1D6] hover:text-[#FF6636]"
             >
+                {isMoving && <Loader2 size={15} className="animate-spin" aria-hidden="true" />}
                 {t("moveToWishlist")}
             </Button>
         </div>

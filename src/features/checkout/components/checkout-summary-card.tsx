@@ -64,7 +64,7 @@ export default function CheckoutSummaryCard({
             <div className="space-y-4 border-t border-gray-100 p-4">
                 <div className="space-y-1">
                     <div className="flex flex-wrap gap-2">
-                        <div className="min-w-[130px] flex-1">
+                        <div className="min-w-32.5 flex-1">
                             <Input
                                 id={couponFieldId}
                                 value={couponInput}

@@ -1,18 +1,9 @@
-import type { DefaultSession } from "next-auth";
+
+import NextAuth, { DefaultSession } from "next-auth";
 
 declare module "next-auth" {
-  interface User {
-    username: string;
-    accessToken: string;
-    tokenType: string;
-    roles: string[];
-    isInstructor: boolean;
-    isAdmin: boolean;
-    emailVerified: boolean;
-    status: string;
-  }
-
   interface Session {
+    accessToken?: string;
     user: {
       id: string;
       username: string;
@@ -21,7 +12,18 @@ declare module "next-auth" {
       isAdmin: boolean;
       emailVerified: boolean;
       status: string;
-    } & NonNullable<DefaultSession["user"]>;
+    } & DefaultSession["user"];
+  }
+
+  interface User {
+    accessToken: string;
+    tokenType: string;
+    username: string;
+    roles: string[];
+    isInstructor: boolean;
+    isAdmin: boolean;
+    emailVerified: boolean;
+    status: string;
   }
 }
 

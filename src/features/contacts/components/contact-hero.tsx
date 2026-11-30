@@ -1,6 +1,7 @@
 
 import Image from "next/image";
 import { Mail } from "lucide-react";
+
 import type { ContactHeroData } from "../types/contacts.types";
 
 interface ContactHeroProps {
@@ -9,6 +10,8 @@ interface ContactHeroProps {
 
 export function ContactHero({ data }: ContactHeroProps) {
   const handleCopyEmail = async () => {
+    if (!data.email) return;
+
     await navigator.clipboard.writeText(data.email);
   };
 
@@ -27,7 +30,8 @@ export function ContactHero({ data }: ContactHeroProps) {
           <button
             type="button"
             onClick={handleCopyEmail}
-            className="mt-5 inline-flex items-center gap-2 bg-orange-400 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-orange-500"
+            disabled={!data.email}
+            className="mt-5 inline-flex items-center gap-2 bg-orange-400 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-orange-500 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Mail size={15} />
             Copy Email
@@ -41,7 +45,7 @@ export function ContactHero({ data }: ContactHeroProps) {
             fill
             priority
             sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-contain object-bottom  drop-shadow-[12px_18px_12px_rgba(0,0,0,0.25)]"
+            className="object-contain object-bottom drop-shadow-[12px_18px_12px_rgba(0,0,0,0.25)]"
           />
         </div>
       </div>

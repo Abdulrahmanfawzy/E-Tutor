@@ -10,17 +10,22 @@ import { FaqAccordion } from "./faq-accordion";
 import { FaqForm } from "./faq-form";
 
 export function FaqsPage() {
-  const { data, isLoading, isError } = useFaqs();
+  const { data, isLoading, isError } = useFaqs("student");
 
-  const [activeCategoryId, setActiveCategoryId] = useState(1);
-  const [openFaqId, setOpenFaqId] = useState<number | null>(4);
+  const categories = data?.data.categories ?? [];
+
+  const [activeCategoryId, setActiveCategoryId] = useState<number | null>(null);
+  const [openFaqId, setOpenFaqId] = useState<number | null>(null);
+
+  const selectedCategoryId =
+    activeCategoryId ?? categories[0]?.id ?? null;
 
   const filteredFaqs = useMemo(
     () =>
-      data?.faqs.filter(
-        (faq) => faq.categoryId === activeCategoryId,
-      ) ?? [],
-    [data, activeCategoryId],
+      categories.find(
+        (category) => category.id === selectedCategoryId,
+      )?.faqs ?? [],
+    [categories, selectedCategoryId],
   );
 
   const handleCategoryChange = (id: number) => {
@@ -62,14 +67,14 @@ export function FaqsPage() {
             </h2>
 
             <select
-              value={activeCategoryId}
+              value={selectedCategoryId ?? ""}
               onChange={(event) =>
                 handleCategoryChange(Number(event.target.value))
               }
               className="w-full border border-gray-100 bg-white px-3 py-2.5 text-xs text-gray-600 outline-none focus:border-orange-400 sm:w-32"
               aria-label="Select FAQ category"
             >
-              {data.categories.map((category) => (
+              {categories.map((category) => (
                 <option key={category.id} value={category.id}>
                   {category.name}
                 </option>
@@ -77,21 +82,27 @@ export function FaqsPage() {
             </select>
           </div>
 
-          <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-[162px_minmax(0,1fr)] lg:grid-cols-[162px_minmax(0,1fr)_213px]">
-            <FaqCategories
-              categories={data.categories}
-              activeCategoryId={activeCategoryId}
-              onSelect={handleCategoryChange}
-            />
+          {categories.length === 0 ? (
+            <p className="py-8 text-center text-sm text-gray-500">
+              No FAQs available at the moment.
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-[162px_minmax(0,1fr)] lg:grid-cols-[162px_minmax(0,1fr)_213px]">
+              <FaqCategories
+                categories={categories}
+                activeCategoryId={selectedCategoryId ?? 0}
+                onSelect={handleCategoryChange}
+              />
 
-            <FaqAccordion
-              faqs={filteredFaqs}
-              openFaqId={openFaqId}
-              onToggle={handleFaqToggle}
-            />
+              <FaqAccordion
+                faqs={filteredFaqs}
+                openFaqId={openFaqId}
+                onToggle={handleFaqToggle}
+              />
 
-            <FaqForm />
-          </div>
+              <FaqForm />
+            </div>
+          )}
         </div>
       </section>
     </main>

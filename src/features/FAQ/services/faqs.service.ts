@@ -1,7 +1,8 @@
+import { apiRequest } from "@/lib/api";
+import type { FaqsResponse } from "../types/faqs.types";
 
-import { faqsMockData } from "../data/faqs.mock";
-import type { FaqsData } from "../types/faqs.types";
-
-export async function getFaqsData(): Promise<FaqsData> {
-  return faqsMockData;
-}
+export const getFaqs = (audience: "student" | "instructor") => {
+  return apiRequest<FaqsResponse>(
+    `/faqs?audience=${audience}`
+  );
+};

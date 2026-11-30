@@ -99,8 +99,7 @@ export const authOptions: NextAuthOptions = {
                 token.roles = user.roles;
                 token.isInstructor = user.isInstructor;
                 token.isAdmin = user.isAdmin;
-                token.emailVerified = user.emailVerified;
-                token.status = user.status;
+                token.emailVerified = user.emailVerified === true; token.status = user.status;
             }
             return token;
         },
@@ -114,6 +113,7 @@ export const authOptions: NextAuthOptions = {
                 session.user.emailVerified = token.emailVerified === true;
                 session.user.status = token.status ?? "";
             }
+            session.accessToken = token.accessToken;
             return session;
         },
     },

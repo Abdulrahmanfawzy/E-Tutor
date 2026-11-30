@@ -3,6 +3,8 @@
     "title": "Wishlist",
     "add": "Add to wishlist",
     "remove": "Remove from wishlist",
+    "added": "Course added to your wishlist.",
+    "removed": "Course removed from your wishlist.",
     "removeCourse": "Remove {title} from wishlist",
     "loading": "Loading your wishlist…",
     "loadError": "We couldn't load your wishlist.",

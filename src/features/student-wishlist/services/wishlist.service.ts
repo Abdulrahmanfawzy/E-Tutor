@@ -133,12 +133,19 @@ export async function updateWishlist(operation: WishlistOperation, courseId: num
       }
       return;
     }
-    case "toggle":
-      await request("wishlist/toggle", token, "POST", courseId);
-      return;
+    case "toggle": {
+      const result = await request<{ in_wishlist: boolean }>(
+        "wishlist/toggle", token, "POST", courseId,
+      );
+      const isSaved = result?.data?.in_wishlist;
+      if (typeof isSaved === "boolean") return isSaved;
+
+      const ids = await fetchCourseIds(token).catch(() => undefined);
+      return ids?.includes(courseId);
+    }
     case "remove":
       await request(`wishlist/${courseId}`, token, "DELETE");
-      return;
+      return false;
     default:
       throw new Error("Invalid wishlist operation.");
   }

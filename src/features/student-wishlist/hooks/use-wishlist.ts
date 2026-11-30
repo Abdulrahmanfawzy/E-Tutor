@@ -52,6 +52,11 @@ export function useWishlistUpdate(courseId?: number) {
       operation: Parameters<typeof updateWishlist>[0];
       id: number;
     }) => updateWishlist(operation, id),
+    onSuccess: (isSaved) => {
+      if (typeof isSaved === "boolean") {
+        toast.success(t(isSaved ? "added" : "removed"));
+      }
+    },
     onError: () => toast.error(t("updateError")),
     onSettled: () => client.invalidateQueries({ queryKey }),
   });

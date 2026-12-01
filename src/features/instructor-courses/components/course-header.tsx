@@ -93,12 +93,6 @@ export default function CourseHeader({ course }: { course: CourseHeaderData }) {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <Button className="bg-button-primary px-6 text-white hover:bg-button-primary-hover">
-              {t("withdraw")}
-            </Button>
-            <CourseHeaderMenu />
-          </div>
         </div>
       </div>
     </section>

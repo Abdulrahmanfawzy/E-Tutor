@@ -467,24 +467,70 @@
     }
   },
   "messages": {
+    "studentTitle": "Messages",
+    "instructorTitle": "Messages",
+    "loading": "Loading...",
+    "common": {
+      "close": "Close",
+      "cancel": "Cancel"
+    },
     "sidebar": {
       "title": "Messages",
       "searchPlaceholder": "Search messages...",
-      "newMessage": "New message"
+      "searchAriaLabel": "Search conversations",
+      "newMessage": "New message",
+      "noConversations": "No conversations yet.",
+      "unreadMessages": "Unread messages"
     },
     "header": {
       "back": "Back to conversations",
       "viewInfo": "View information",
-      "online": "Online"
+      "options": "Conversation options",
+      "online": "Online",
+      "offline": "Offline"
+    },
+    "delete": {
+      "action": "Delete conversation",
+      "deleting": "Deleting...",
+      "confirm": "Are you sure you want to delete this conversation?"
+    },
+    "thread": {
+      "ariaLabel": "Conversation messages",
+      "today": "Today",
+      "startConversation": "Start a conversation with {name}."
     },
     "composer": {
       "placeholder": "Type a message...",
+      "inputAriaLabel": "Message input",
       "attach": "Attach a file",
-      "send": "Send message"
+      "attachUnavailable": "File attachments are unavailable",
+      "send": "Send message",
+      "sending": "Sending..."
     },
     "empty": {
       "title": "No conversation selected",
       "description": "Select a conversation to start chatting."
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again."
+    },
+    "newMessage": {
+      "title": "New message",
+      "searchLabel": "Search contacts",
+      "searchPlaceholder": "Search by name...",
+      "teacherLabel": "Select teacher",
+      "studentLabel": "Select student",
+      "selectRecipient": "Choose a recipient",
+      "noRecipients": "No recipients found.",
+      "messageLabel": "Message",
+      "messagePlaceholder": "Write your message here...",
+      "send": "Send message",
+      "sending": "Sending..."
+    },
+    "validation": {
+      "recipientRequired": "Please select a recipient.",
+      "messageRequired": "Please enter a message.",
+      "messageMax": "Message cannot exceed 2000 characters."
     }
   },
   "createCourse": {

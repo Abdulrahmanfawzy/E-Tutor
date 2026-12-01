@@ -1,12 +1,16 @@
 "use client";
 
+import { useMemo } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Paperclip, Send } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
-import { messageSchema, type MessageFormValues } from "@/schema/message-schema";
+import {
+  createMessageSchema,
+  type MessageFormValues,
+} from "@/schema/message-schema";
 
 interface MessageComposerProps {
   onSend: (values: MessageFormValues) => Promise<void>;
@@ -19,13 +23,22 @@ export function MessageComposer({
 }: MessageComposerProps) {
   const t = useTranslations("messages");
 
+  const schema = useMemo(
+    () =>
+      createMessageSchema({
+        messageRequired: t("validation.messageRequired"),
+        messageMax: t("validation.messageMax"),
+      }),
+    [t],
+  );
+
   const {
     control,
     handleSubmit,
     reset,
     formState: { isSubmitting },
   } = useForm<MessageFormValues>({
-    resolver: zodResolver(messageSchema),
+    resolver: zodResolver(schema),
     defaultValues: {
       message: "",
     },

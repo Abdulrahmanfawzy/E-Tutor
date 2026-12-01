@@ -33,6 +33,7 @@ import {
   markAllNotificationsAsRead,
 } from "@/features/instructor-dashboard/api/notifications-api";
 import Link from "next/link";
+import { useCurrentUser } from "@/features/auth/hooks/use-current-user";
 
 
 export default function InstructorNavbar() {
@@ -64,6 +65,8 @@ const markAllAsReadMutation = useMutation({
     });
   },
 });
+
+const { logout } = useCurrentUser();
   return (
    <>
    <nav className="flex flex-row  items-center justify-between bg-white px-8 py-2 ">
@@ -90,7 +93,7 @@ const markAllAsReadMutation = useMutation({
     </span>
   )}
 </DropdownMenuTrigger>
-  <DropdownMenuContent align="end" className="w-80">
+  <DropdownMenuContent align="end" className="flex max-h-[50vh] w-80 flex-col ">
   
     <div className="flex items-center justify-between px-3 py-2">
       <p className="font-semibold">Notifications</p>
@@ -186,12 +189,13 @@ const markAllAsReadMutation = useMutation({
 
     <DropdownMenuSeparator />
 
-      <Link href={`/${locale}/login`}>
-      <DropdownMenuItem className="text-red-500 focus:text-red-500">
-      <LogOut size={16} />
-      Logout
-    </DropdownMenuItem>
-      </Link>
+     <DropdownMenuItem
+  onClick={() => logout()}
+  className="text-red-500 focus:text-red-500"
+>
+  <LogOut size={16} />
+  Logout
+</DropdownMenuItem>
   </DropdownMenuContent>
 </DropdownMenu>
     </div>

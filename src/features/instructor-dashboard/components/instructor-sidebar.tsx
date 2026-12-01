@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
+import { useCurrentUser } from "@/features/auth/hooks/use-current-user";
+
 const NAV_ITEMS = [
   { labelKey: "dashboard", href: "/instructor/dashboard", icon: LayoutDashboard },
   { labelKey: "createCourse", href: "/instructor/create-course", icon: SquarePlus },
@@ -27,6 +29,7 @@ export default function InstructorSidebar() {
   const pathname = usePathname();
   const  {locale}  = useParams();
   const t= useTranslations("dashboard.sidebar")
+const { logout } = useCurrentUser();
   return (
     <aside className="sticky top-0 flex h-screen w-60 shrink-0 flex-col bg-gray-900 text-gray-300">
       {/* Logo */}
@@ -67,12 +70,13 @@ export default function InstructorSidebar() {
 
       {/* Sign out */}
       <button
-        type="button"
-        className="flex items-center gap-3 px-6 py-5 text-sm font-medium transition-colors hover:bg-gray-800 hover:text-white"
-      >
-        <LogOut size={18} />
-      {t("signOut")}
-      </button>
+  type="button"
+  onClick={() => logout()}
+  className="flex items-center gap-3 px-6 py-5 text-sm font-medium transition-colors hover:bg-gray-800 hover:text-white"
+>
+  <LogOut size={18} />
+  Sign out
+</button>
     </aside>
   );
 }

@@ -25,7 +25,7 @@ export default async function StudentDashboardLayout({
 
     return (
         <main className="min-h-screen bg-white  ">
-            <section className="relative h-[200px] bg-orange-50 pt-8 ">
+            <section className="relative h-50 bg-orange-50 pt-8 ">
                 <div className="mx-auto w-full max-w-285 px-4 sm:px-6 lg:px-8">
                     <div className="translate-y-1/6">
                         <StudentDashboardHeader
@@ -41,7 +41,7 @@ export default async function StudentDashboardLayout({
                                 null
                             }
                             actionLabel="Become Instructor"
-                            actionHref="/become-instructor"
+                            actionHref="/instructor"
                         />
                     </div>
                 </div>

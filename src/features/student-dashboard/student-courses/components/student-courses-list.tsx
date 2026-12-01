@@ -50,7 +50,7 @@ export default function StudentCoursesList() {
         status,
         instructor_id:
           teacher === "all" ? undefined : Number(teacher),
-        per_page: 12,
+        per_page: 8,
         page,
       }),
   });

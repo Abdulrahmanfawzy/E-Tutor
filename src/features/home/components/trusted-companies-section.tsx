@@ -38,7 +38,7 @@ export function TrustedCompaniesSection() {
           {companies.map((company) => (
             <div
               key={company.name}
-              className="flex h-20 items-center justify-center bg-white p-3 shadow-sm"
+              className="flex h-20 items-center justify-center rounded-sm bg-white p-3 shadow-sm"
             >
               <div className="relative h-18 w-18">
                 <Image

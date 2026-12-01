@@ -50,7 +50,7 @@ export default function Navbar() {
         <div className="relative hidden md:block">
           <select
             defaultValue="browse"
-            className="h-12 w-32 appearance-none border border-gray-100 bg-white pl-4 pr-10 text-sm text-gray-700 outline-none focus:border-orange-400"
+            className="h-12 w-32 appearance-none border border-gray-100 rounded-sm bg-white pl-4 pr-10 text-sm text-gray-700 outline-none focus:border-orange-400"
           >
             <option value="browse">Browse</option>
             <option value="development">Development</option>
@@ -73,7 +73,7 @@ export default function Navbar() {
           <input
             type="text"
             placeholder="What do you want learn..."
-            className="h-12 w-full border border-gray-100 bg-white pl-11 pr-4 text-sm text-gray-900 outline-none placeholder:text-gray-500 focus:border-orange-400"
+            className="h-12 w-full border border-gray-100  rounded-sm bg-white pl-11 pr-4 text-sm text-gray-900 outline-none placeholder:text-gray-500 focus:border-orange-400"
           />
         </div>
 
@@ -125,14 +125,14 @@ export default function Navbar() {
             <>
               <Link
                 href="/register"
-                className="flex h-10 items-center bg-button-primary-soft px-4 text-button-sm text-button-primary-soft-foreground transition-colors hover:bg-button-primary hover:text-white md:h-12 md:px-6"
+                className="flex h-10 items-center bg-button-primary-soft px-4  rounded-sm text-button-sm text-button-primary-soft-foreground transition-colors hover:bg-button-primary hover:text-white md:h-12 md:px-6"
               >
                 {t("createAccount")}
               </Link>
 
               <Link
                 href="/login"
-                className="flex h-10 items-center bg-button-primary px-4 text-button-sm text-button-primary-foreground transition-colors hover:bg-button-primary-hover md:h-12 md:px-6"
+                className="flex h-10 items-center bg-button-primary px-4 text-button-sm  rounded-sm text-button-primary-foreground transition-colors hover:bg-button-primary-hover md:h-12 md:px-6"
               >
                 {t("signIn")}
               </Link>

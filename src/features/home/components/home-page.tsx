@@ -34,7 +34,7 @@ export default function HomePage() {
         <button
           type="button"
           onClick={() => refetch()}
-          className="rounded-md bg-primary px-5 py-2 text-white"
+          className="rounded-sm bg-primary px-5 py-2 text-white"
         >
           Try Again
         </button>

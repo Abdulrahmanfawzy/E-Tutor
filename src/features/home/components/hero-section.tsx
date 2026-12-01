@@ -21,7 +21,7 @@ export function HeroSection() {
             {t("description")}
           </p>
 
-          <button className="mt-7 bg-[#FF6636] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#e95327]">
+          <button className="mt-7 rounded-sm bg-[#FF6636] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#e95327]">
             {t("createAccount")}
           </button>
         </div>

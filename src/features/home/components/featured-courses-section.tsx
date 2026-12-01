@@ -30,10 +30,10 @@ export function FeaturedCoursesSection({
           {courses.slice(0, 4).map((course) => (
             <article
               key={course.id}
-              className="flex min-w-0 border border-gray-100 bg-white transition hover:shadow-md"
+              className="flex min-w-0 rounded-sm border border-gray-100 bg-white transition hover:shadow-md"
             >
               {/* Course Image */}
-              <div className="relative min-h-[155px] w-[38%] shrink-0">
+              <div className="relative min-h-[155px] w-[38%] shrink-0 overflow-hidden rounded-s-sm">
                 <Image
                   src={course.image}
                   alt={course.title}
@@ -52,7 +52,7 @@ export function FeaturedCoursesSection({
               <div className="flex min-w-0 flex-1 flex-col p-3">
                 {/* Category, Rating and Price */}
                 <div className="flex items-center justify-between gap-2">
-                  <span className="border border-green-100 bg-green-50 px-2 py-1 text-[9px] font-semibold text-green-600">
+                  <span className="rounded-sm border border-green-100 bg-green-50 px-2 py-1 text-[9px] font-semibold text-green-600">
                     {course.tag}
                   </span>
 

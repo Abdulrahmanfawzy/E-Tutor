@@ -20,7 +20,7 @@ export function InstructorsSection({
           {instructors.map((instructor) => (
             <article
               key={instructor.id}
-              className="overflow-hidden border border-gray-100 text-center"
+              className="overflow-hidden rounded-sm border border-gray-100 text-center"
             >
               <div className="relative h-40 w-full">
                 <Image

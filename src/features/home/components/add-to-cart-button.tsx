@@ -104,7 +104,7 @@ export function AddToCartButton({
           aria-label={label}
           title={label}
           className={cn(
-            "flex size-8 shrink-0 items-center justify-center bg-[#FFF0EB] text-[#FF6636] transition hover:bg-[#FFE2D9] disabled:cursor-not-allowed disabled:opacity-60",
+            "flex size-8 shrink-0 items-center justify-center rounded-sm bg-[#FFF0EB] text-[#FF6636] transition hover:bg-[#FFE2D9] disabled:cursor-not-allowed disabled:opacity-60",
             className,
           )}
         >
@@ -120,7 +120,7 @@ export function AddToCartButton({
           onClick={handleClick}
           disabled={isDisabled}
           className={cn(
-            "flex w-full items-center justify-center gap-2 bg-[#FFF0EB] py-2.5 text-[11px] font-semibold text-[#FF6636] transition hover:bg-[#FFE2D9] disabled:cursor-not-allowed disabled:opacity-60",
+            "flex w-full items-center justify-center gap-2 rounded-sm bg-[#FFF0EB] py-2.5 text-[11px] font-semibold text-[#FF6636] transition hover:bg-[#FFE2D9] disabled:cursor-not-allowed disabled:opacity-60",
             className,
           )}
         >

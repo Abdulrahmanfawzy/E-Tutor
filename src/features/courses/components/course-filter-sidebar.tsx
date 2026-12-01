@@ -21,6 +21,10 @@ interface CourseFilterSidebarProps {
     isError: boolean;
     onRetry: () => void;
     onFiltersChange: (filters: CourseListingFilters) => void;
+    activeFilterCount?: number;
+    onClearFilters?: () => void;
+    /** Renders without the floating card frame, for use inside the mobile drawer. */
+    embedded?: boolean;
 }
 
 const LEVEL_LABELS: Record<string, CourseLevel> = {
@@ -45,6 +49,9 @@ export default function CourseFilterSidebar({
     isError,
     onRetry,
     onFiltersChange,
+    activeFilterCount = 0,
+    onClearFilters,
+    embedded = false,
 }: CourseFilterSidebarProps) {
     const t = useTranslations("courseListing");
     const locale = useLocale();
@@ -83,12 +90,31 @@ export default function CourseFilterSidebar({
         return t.has(translationKey) ? t(translationKey) : fallback;
     };
 
-    const panelClassName =
-        "w-full rounded-sm border border-gray-100 bg-white px-4 sm:px-5 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto";
+    const panelClassName = embedded
+        ? "w-full bg-white px-4 sm:px-5"
+        : "w-full rounded-sm border border-gray-100 bg-white px-4 sm:px-5 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto";
+
+    const header = !embedded ? (
+        <div className="flex items-center justify-between gap-3 border-b border-gray-100 py-4">
+            <h2 className="text-sm font-semibold uppercase text-[#1D2026]">
+                {t("filtersButton")}
+            </h2>
+            {activeFilterCount > 0 && onClearFilters ? (
+                <button
+                    type="button"
+                    onClick={onClearFilters}
+                    className="text-xs font-medium text-[#FF6636] hover:underline"
+                >
+                    {t("clearFilters")}
+                </button>
+            ) : null}
+        </div>
+    ) : null;
 
     if (isLoading) {
         return (
             <aside className={panelClassName} aria-busy="true">
+                {header}
                 <span className="sr-only">{t("filtersLoading")}</span>
                 {Array.from({ length: 5 }, (_, index) => (
                     <div
@@ -107,6 +133,7 @@ export default function CourseFilterSidebar({
     if (isError || !facets) {
         return (
             <aside className={panelClassName}>
+                {header}
                 <div className="py-6 text-center">
                     <p role="alert" className="text-sm text-gray-500">
                         {t("facetLoadError")}
@@ -148,6 +175,7 @@ export default function CourseFilterSidebar({
 
     return (
         <aside className={panelClassName}>
+            {header}
             <CourseFilterSection title={t("filters.category")}>
                 <div className="space-y-3">
                     {facets.categories.map((category) => {

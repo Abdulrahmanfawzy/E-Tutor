@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Star, Users, CirclePlay } from "lucide-react";
+import { Star, Users } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import playCircle from '@/assets/images/play-circle.svg'
+import playCircle from '@/assets/images/courses/play-circle.svg'
 import type { CourseInstructor } from "../../../../types/instructor";
 import Image from "next/image";
 

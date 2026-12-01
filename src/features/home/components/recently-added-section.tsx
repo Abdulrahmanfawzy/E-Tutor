@@ -105,7 +105,7 @@ export function RecentlyAddedSection({
           {/* Course Details Popup */}
           {hoveredCourse && (
             <div
-              className="absolute z-30 hidden w-[340px] border border-gray-200 bg-white shadow-xl lg:block"
+              className="absolute z-30 hidden w-[340px] rounded-sm border border-gray-200 bg-white shadow-xl lg:block"
               style={{
                 left: popupPosition.left,
                 top: popupPosition.top,
@@ -113,7 +113,7 @@ export function RecentlyAddedSection({
             >
               {/* Course Header */}
               <div className="p-5">
-                <span className="inline-block bg-[#564FFD]/10 px-2 py-1 text-[10px] font-semibold text-[#564FFD]">
+                <span className="inline-block rounded-sm bg-[#564FFD]/10 px-2 py-1 text-[10px] font-semibold text-[#564FFD]">
                   {hoveredCourse.tag}
                 </span>
 
@@ -192,7 +192,7 @@ export function RecentlyAddedSection({
                         </span>
 
                         {hoveredCourse.discountPercent > 0 && (
-                          <span className="bg-[#FFF0EB] px-2 py-2 text-xs font-semibold text-[#FF6636]">
+                          <span className="rounded-sm bg-[#FFF0EB] px-2 py-2 text-xs font-semibold text-[#FF6636]">
                             {hoveredCourse.discountPercent}% OFF
                           </span>
                         )}
@@ -237,7 +237,7 @@ export function RecentlyAddedSection({
                   }}
                 />
 
-                <button className="w-full bg-[#FFF0EB] py-3 text-xs font-semibold text-[#FF6636] transition hover:bg-[#FFE2D9]">
+                <button className="w-full rounded-sm bg-[#FFF0EB] py-3 text-xs font-semibold text-[#FF6636] transition hover:bg-[#FFE2D9]">
                   Course Detail
                 </button>
               </div>
@@ -247,7 +247,7 @@ export function RecentlyAddedSection({
 
         {/* Browse All Courses */}
         <div className="mt-8 text-center">
-          <button className="bg-[#FFF0EB] px-6 py-3 text-xs font-semibold text-[#FF6636] transition hover:bg-[#FFE2D9]">
+          <button className="rounded-sm bg-[#FFF0EB] px-6 py-3 text-xs font-semibold text-[#FF6636] transition hover:bg-[#FFE2D9]">
             Browse All Course →
           </button>
         </div>

@@ -8,7 +8,7 @@ export interface DashboardCourse {
     slug?: string;
     title: string;
     instructor: string;
-    instructorId: number;
+    instructorId?: number;
     image: string;
     progress: number;
     currentLecture?: string;

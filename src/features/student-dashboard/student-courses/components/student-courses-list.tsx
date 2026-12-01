@@ -132,11 +132,17 @@ export default function StudentCoursesList() {
 
           <Select
             value={sort}
-            onValueChange={(value) =>
-              reset(setSort)(value as typeof sort)
-            }
+            onValueChange={(value) => {
+              if (
+                value === "latest" ||
+                value === "oldest" ||
+                value === "progress"
+              ) {
+                reset(setSort)(value);
+              }
+            }}
           >
-            <SelectTrigger className="h-10 w-40">
+            <SelectTrigger className="h-10  data-[size=default]:h-10 w-40">
               <SelectValue />
             </SelectTrigger>
 
@@ -164,11 +170,17 @@ export default function StudentCoursesList() {
 
           <Select
             value={status}
-            onValueChange={(value) =>
-              reset(setStatus)(value as typeof status)
-            }
+            onValueChange={(value) => {
+              if (
+                value === "all" ||
+                value === "in_progress" ||
+                value === "completed"
+              ) {
+                reset(setStatus)(value);
+              }
+            }}
           >
-            <SelectTrigger className="h-10 w-40">
+            <SelectTrigger className="h-10 data-[size=default]:h-10 w-40">
               <SelectValue />
             </SelectTrigger>
 
@@ -197,10 +209,10 @@ export default function StudentCoursesList() {
           <Select
             value={teacher}
             onValueChange={(value) =>
-              reset(setTeacher)(value)
+              reset(setTeacher)(value ?? "all")
             }
           >
-            <SelectTrigger className="h-10 w-44">
+            <SelectTrigger className="h-10  data-[size=default]:h-10 w-44">
               <SelectValue />
             </SelectTrigger>
 

@@ -1,4 +1,4 @@
-import defaultCourseImage from "@/assets/images/Course Thumbnail.svg";
+import defaultCourseImage from "@/assets/images/course-thumbnail.svg";
 import type { DashboardCourse } from "@/components/common/dashboard-course-card/dashboard-course-card";
 import type { StudentDashboardInProgressItem } from "../types/student-dashboard.types";
 

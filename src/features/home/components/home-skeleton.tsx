@@ -11,7 +11,7 @@ function SectionTitleSkeleton() {
 function CourseCardSkeleton() {
   return (
     <div className="overflow-hidden border border-gray-100 bg-white">
-      <Skeleton className="h-44 w-full rounded-none" />
+      <Skeleton className="h-44 w-full rounded-sm" />
 
       <div className="space-y-3 p-4">
         <div className="flex items-center justify-between gap-2">
@@ -31,7 +31,7 @@ function CourseCardSkeleton() {
           <Skeleton className="h-3 w-10 rounded-sm" />
         </div>
 
-        <Skeleton className="h-9 w-full rounded-none" />
+        <Skeleton className="h-9 w-full rounded-sm" />
       </div>
     </div>
   );
@@ -40,7 +40,7 @@ function CourseCardSkeleton() {
 function FeaturedCourseSkeleton() {
   return (
     <div className="flex min-w-0 border border-gray-100 bg-white">
-      <Skeleton className="min-h-[155px] w-[38%] shrink-0 rounded-none" />
+      <Skeleton className="min-h-[155px] w-[38%] shrink-0 rounded-sm" />
 
       <div className="flex min-w-0 flex-1 flex-col gap-3 p-3">
         <div className="flex items-center justify-between gap-2">
@@ -84,10 +84,10 @@ export function HomeSkeleton() {
             <Skeleton className="h-10 w-3/5 rounded-sm" />
             <Skeleton className="mt-6 h-4 w-full max-w-md rounded-sm" />
             <Skeleton className="h-4 w-2/3 max-w-sm rounded-sm" />
-            <Skeleton className="mt-7 h-11 w-36 rounded-none" />
+            <Skeleton className="mt-7 h-11 w-36 rounded-sm" />
           </div>
 
-          <Skeleton className="h-[280px] w-full rounded-none md:h-[370px]" />
+          <Skeleton className="h-[280px] w-full rounded-sm md:h-[370px]" />
         </div>
       </section>
 
@@ -102,7 +102,7 @@ export function HomeSkeleton() {
                 key={index}
                 className="flex min-h-22.5 items-center gap-4 border border-gray-100 p-4"
               >
-                <Skeleton className="size-15 shrink-0 rounded-none" />
+                <Skeleton className="size-15 shrink-0 rounded-sm" />
 
                 <div className="min-w-0 flex-1 space-y-2">
                   <Skeleton className="h-4 w-24 rounded-sm" />
@@ -160,10 +160,10 @@ export function HomeSkeleton() {
             <Skeleton className="h-8 w-2/3 rounded-sm" />
             <Skeleton className="h-4 w-full rounded-sm" />
             <Skeleton className="h-4 w-5/6 rounded-sm" />
-            <Skeleton className="mt-5 h-11 w-40 rounded-none" />
+            <Skeleton className="mt-5 h-11 w-40 rounded-sm" />
           </div>
 
-          <Skeleton className="h-[260px] w-full rounded-none" />
+          <Skeleton className="h-[260px] w-full rounded-sm" />
         </div>
       </section>
 
@@ -178,7 +178,7 @@ export function HomeSkeleton() {
                 key={index}
                 className="overflow-hidden border border-gray-100 text-center"
               >
-                <Skeleton className="h-40 w-full rounded-none" />
+                <Skeleton className="h-40 w-full rounded-sm" />
 
                 <div className="space-y-2 p-3">
                   <Skeleton className="mx-auto h-3.5 w-3/4 rounded-sm" />
@@ -217,8 +217,8 @@ export function HomeSkeleton() {
             <Skeleton className="h-7 w-3/4 max-w-sm rounded-sm bg-white/20" />
 
             <div className="mt-6 flex flex-wrap gap-3">
-              <Skeleton className="h-10 w-32 rounded-none bg-white/20" />
-              <Skeleton className="h-10 w-36 rounded-none bg-white/10" />
+              <Skeleton className="h-10 w-32 rounded-sm bg-white/20" />
+              <Skeleton className="h-10 w-36 rounded-sm bg-white/10" />
             </div>
           </div>
 

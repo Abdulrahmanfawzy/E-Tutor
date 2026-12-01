@@ -445,24 +445,70 @@
     }
   },
   "messages": {
+    "studentTitle": "الرسائل",
+    "instructorTitle": "الرسائل",
+    "loading": "جار التحميل...",
+    "common": {
+      "close": "إغلاق",
+      "cancel": "إلغاء"
+    },
     "sidebar": {
       "title": "الرسائل",
       "searchPlaceholder": "ابحث في الرسائل...",
-      "newMessage": "رسالة جديدة"
+      "searchAriaLabel": "ابحث في المحادثات",
+      "newMessage": "رسالة جديدة",
+      "noConversations": "لا توجد محادثات بعد.",
+      "unreadMessages": "رسائل غير مقروءة"
     },
     "header": {
       "back": "العودة إلى المحادثات",
       "viewInfo": "عرض المعلومات",
-      "online": "متصل"
+      "options": "خيارات المحادثة",
+      "online": "متصل",
+      "offline": "غير متصل"
+    },
+    "delete": {
+      "action": "حذف المحادثة",
+      "deleting": "جارٍ الحذف...",
+      "confirm": "هل أنت متأكد من أنك تريد حذف هذه المحادثة؟"
+    },
+    "thread": {
+      "ariaLabel": "رسائل المحادثة",
+      "today": "اليوم",
+      "startConversation": "ابدأ محادثة مع {name}."
     },
     "composer": {
       "placeholder": "اكتب رسالة...",
+      "inputAriaLabel": "حقل كتابة الرسالة",
       "attach": "إرفاق ملف",
-      "send": "إرسال الرسالة"
+      "attachUnavailable": "إرفاق الملفات غير متاح",
+      "send": "إرسال الرسالة",
+      "sending": "جارٍ الإرسال..."
     },
     "empty": {
       "title": "لا توجد محادثة محددة",
       "description": "اختر محادثة لبدء الدردشة."
+    },
+    "errors": {
+      "generic": "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+    },
+    "newMessage": {
+      "title": "رسالة جديدة",
+      "searchLabel": "البحث في جهات الاتصال",
+      "searchPlaceholder": "ابحث بالاسم...",
+      "teacherLabel": "اختر المعلم",
+      "studentLabel": "اختر الطالب",
+      "selectRecipient": "اختر المستلم",
+      "noRecipients": "لم يتم العثور على مستلمين.",
+      "messageLabel": "الرسالة",
+      "messagePlaceholder": "اكتب رسالتك هنا...",
+      "send": "إرسال الرسالة",
+      "sending": "جارٍ الإرسال..."
+    },
+    "validation": {
+      "recipientRequired": "يرجى اختيار المستلم.",
+      "messageRequired": "يرجى إدخال رسالة.",
+      "messageMax": "لا يمكن أن تتجاوز الرسالة 2000 حرف."
     }
   },
   "createCourse": {

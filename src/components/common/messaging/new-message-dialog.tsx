@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Dialog } from "@base-ui/react/dialog";
@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/select";
 
 import {
-  newMessageSchema,
+  createNewMessageSchema,
   type NewMessageFormValues,
 } from "@/schema/message-schema";
 
@@ -53,13 +53,23 @@ export function NewMessageDialog({
 }: NewMessageDialogProps) {
   const t = useTranslations("messages");
 
+  const schema = useMemo(
+    () =>
+      createNewMessageSchema({
+        recipientRequired: t("validation.recipientRequired"),
+        messageRequired: t("validation.messageRequired"),
+        messageMax: t("validation.messageMax"),
+      }),
+    [t],
+  );
+
   const {
     control,
     handleSubmit,
     reset,
     formState: { isSubmitting },
   } = useForm<NewMessageFormValues>({
-    resolver: zodResolver(newMessageSchema),
+    resolver: zodResolver(schema),
     defaultValues: {
       teacherId: "",
       message: "",

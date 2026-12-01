@@ -15,6 +15,7 @@ interface CartItemsListProps {
     onMoveToWishlist: (id: number) => void;
     onClearCart: () => void;
     isClearing?: boolean;
+    movingId: number | null;
     removingIds?: number[];
 }
 
@@ -24,6 +25,7 @@ export default function CartItemsList({
     onMoveToWishlist,
     onClearCart,
     isClearing = false,
+    movingId,
     removingIds = [],
 }: CartItemsListProps) {
     const t = useTranslations("ShoppingCart");
@@ -50,6 +52,9 @@ export default function CartItemsList({
                         onRemove={onRemove}
                         onMoveToWishlist={onMoveToWishlist}
                         isRemoving={removingIds.includes(course.id)}
+                        isMoving={movingId === course.id}
+                        disableRemove={isClearing || movingId !== null}
+                        disableMove={isClearing || movingId !== null || removingIds.length > 0}
                     />
                 ))
             ) : (
@@ -77,7 +82,7 @@ export default function CartItemsList({
                     <Button
                         variant="outline"
                         onClick={onClearCart}
-                        disabled={isClearing || removingIds.length > 0}
+                        disabled={isClearing || movingId !== null || removingIds.length > 0}
                         className="h-8 rounded-sm px-3 text-[10px] font-normal cursor-pointer text-gray-600 hover:text-[#FF6636]"
                     >
                         {isClearing ? t("clearingCart") : t("clearCart")}

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Star, Users } from "lucide-react";
 import type { Course } from "../types/home.types";
 import { AddToCartButton } from "./add-to-cart-button";
+import { WishlistButton } from "@/features/student-wishlist/components/wishlist-button";
 
 interface CourseCardProps {
   course: Course;
@@ -24,6 +25,11 @@ if (!course) {
           fill
           sizes="(max-width: 768px) 100vw, 25vw"
           className="object-cover transition duration-300 group-hover:scale-105"
+        />
+        <WishlistButton
+          courseId={course.id}
+          iconOnly
+          className="absolute end-2 top-2 bg-white shadow-sm"
         />
       </div>
 

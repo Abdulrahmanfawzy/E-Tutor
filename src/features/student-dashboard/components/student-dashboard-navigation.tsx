@@ -1,6 +1,7 @@
 "use client";
 
 import { Link, usePathname } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 const navigationItems = [
   {
@@ -35,6 +36,7 @@ const navigationItems = [
 
 const StudentDashboardNavigation = () => {
   const pathname = usePathname();
+  const t = useTranslations("wishlist");
   const normalizedPathname =
     pathname !== "/" && pathname.endsWith("/")
       ? pathname.slice(0, -1)
@@ -44,6 +46,7 @@ const StudentDashboardNavigation = () => {
     <nav aria-label="Student dashboard navigation" className="w-full ">
       <div className="grid w-full grid-cols-2 sm:grid-cols-4 lg:grid-cols-7">
         {navigationItems.map((item) => {
+          const isWishlist = item.href === "/student/wishlist";
           const isActive =
             normalizedPathname === item.href ||
             (item.href !== "/dashboard" &&
@@ -53,6 +56,7 @@ const StudentDashboardNavigation = () => {
             <Link
               key={item.href}
               href={item.href}
+              prefetch={isWishlist ? false : undefined}
               aria-current={isActive ? "page" : undefined}
               className={`
                 relative flex min-h-12 items-center justify-center
@@ -65,7 +69,7 @@ const StudentDashboardNavigation = () => {
                 }
               `}
             >
-              {item.label}
+              {isWishlist ? t("title") : item.label}
 
               {isActive && (
                 <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[#FF6636]" />

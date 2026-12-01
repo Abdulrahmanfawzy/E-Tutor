@@ -7,12 +7,12 @@ import {
   BarChart3,
   Check,
   Clock3,
-  Heart,
   Star,
   Users,
 } from "lucide-react";
 
 import type { Course } from "../types/home.types";
+import { WishlistButton } from "@/features/student-wishlist/components/wishlist-button";
 import { AddToCartButton } from "./add-to-cart-button";
 import { CourseCard } from "./course-card";
 import { SectionTitle } from "./section-title";
@@ -199,12 +199,11 @@ export function RecentlyAddedSection({
                       </>
                     )}
 
-                  <button
-                    aria-label="Add to wishlist"
-                    className="ml-auto bg-[#FFF0EB] p-3 text-[#FF6636] transition hover:bg-[#FFE2D9]"
-                  >
-                    <Heart className="h-5 w-5" />
-                  </button>
+                  <WishlistButton
+                    courseId={hoveredCourse.id}
+                    iconOnly
+                    className="ms-auto size-11 bg-[#FFF0EB] text-[#FF6636] hover:bg-[#FFE2D9]"
+                  />
                 </div>
               </div>
 

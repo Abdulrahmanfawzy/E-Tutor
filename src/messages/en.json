@@ -1,4 +1,34 @@
 {
+  "wishlist": {
+    "title": "Wishlist",
+    "add": "Add to wishlist",
+    "remove": "Remove from wishlist",
+    "added": "Course added to your wishlist.",
+    "removed": "Course removed from your wishlist.",
+    "removeCourse": "Remove {title} from wishlist",
+    "loading": "Loading your wishlist…",
+    "loadError": "We couldn't load your wishlist.",
+    "updateError": "We couldn't update your wishlist. Please try again.",
+    "empty": "Your wishlist is empty.",
+    "retry": "Try again",
+    "course": "Course",
+    "price": "Price",
+    "actions": "Actions",
+    "courseBy": "Course by {names}",
+    "reviews": "{count, plural, one {# review} other {# reviews}}",
+    "buyNow": "Buy now",
+    "addToCart": "Add to cart",
+    "goToCart": "Go to cart",
+    "myCourses": "My courses",
+    "addedToCart": "Course added to your cart.",
+    "cartError": "We couldn't add this course to your cart.",
+    "moved": "Course moved to your wishlist.",
+    "cartRemovalError": "The course was saved to your wishlist. It is still in your cart.",
+    "pagination": "Wishlist pages",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {page, number} of {total, number}"
+  },
   "NotFound": {
     "title": "Page not found",
     "description": "Sorry, the page you are looking for does not exist or may have been moved.",
@@ -996,6 +1026,39 @@
       "signIn": "Sign In"
     }
   },
+
+"instructorDashboard": {
+  "enrolledCourses": "Enrolled Courses",
+  "activeCourses": "Active Courses",
+  "courseInstructors": "Course Instructors",
+  "completedCourses": "Completed Courses",
+  "students": "Students",
+  "onlineCourses": "Online Courses",
+  "totalEarning": "USD Total Earning",
+  "courseSold": "Courses Sold",
+  "overallCourseRating": "Overall Course Rating",
+"overallRating": "Overall Rating",
+"reviews": "Reviews",
+"star": "Star",
+"courseOverview": "Course Overview",
+"comments": "Comments",
+"sales": "Sales",
+"revenue": "Revenue",
+"week": "Week",
+"month": "Month",
+"year": "Year",
+"views": "Views",
+"maximum": "Maximum",
+"profileView": "Profile Views",
+"totalProfileViews": "Total Profile Views",
+"loadingProfileViews": "Loading profile views...",
+"failedProfileViews": "Failed to load profile views.",
+"loadingActivities": "Loading activities...",
+"failedActivities": "Failed to load activities.",
+"recentActivity": "Recent Activity",
+"viewAll": "View All"
+},
+
   "instructorEarning": {
     "stats": {
       "totalRevenue": "Total Revenue",
@@ -1141,7 +1204,10 @@
     "uploadPhoto": "Upload Photo",
     "imageHint": "Image size should be under 1MB and image ratio needs to be 1:1",
     "saveChanges": "Save Changes",
-    "deleteAccount": "Delete Account"
+    "deleteAccount": "Delete Account",
+    "changesSaved": "Changes saved.",
+    "saving": "Saving...",
+    "profilePhoto": "Profile photo"
   },
   "socialProfile": {
     "title": "Social Profile",
@@ -1370,5 +1436,46 @@
     "recipientEmailInvalid": "Enter a valid email address.",
     "messageTooLong": "Gift message must be 500 characters or fewer.",
     "fixErrors": "Please check the highlighted fields."
+  },
+  "purchaseHistory": {
+    "title": "Purchase History",
+    "loading": "Loading your purchases…",
+    "signIn": "Sign in to view your purchase history.",
+    "unavailable": "Purchase history is not available for your account.",
+    "loadError": "We couldn't load your purchase history.",
+    "retry": "Try again",
+    "empty": "You have no purchases yet.",
+    "pagination": "Purchase history pages",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {current, number} of {total, number}",
+    "loadingDetails": "Loading order details…",
+    "detailsError": "We couldn't load this order's details.",
+    "courseUnavailable": "Course unavailable",
+    "courseBy": "Course by {name}",
+    "giftFor": "Gift for {recipient}",
+    "recipient": "recipient",
+    "giftStatus": {
+      "sent": "Sent",
+      "redeemed": "Redeemed",
+      "pending": "Pending"
+    },
+    "methods": {
+      "card": "Card",
+      "paypal": "PayPal"
+    },
+    "status": {
+      "paid": "Paid",
+      "pending": "Pending",
+      "failed": "Failed",
+      "refunded": "Refunded"
+    },
+    "gift": "Gift",
+    "orderDetails": "Order details",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "tax": "Tax",
+    "total": "Total",
+    "courses": "{count, plural, one {# course} other {# courses}}"
   }
 }

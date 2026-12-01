@@ -14,6 +14,7 @@ function isPathUnder(pathname: string, prefix: string) {
 function redirectTo(request: NextRequest, locale: string, pathname: string) {
   return NextResponse.redirect(
     new URL(`/${locale}${pathname}`, request.url),
+    { headers: { "Cache-Control": "private, no-store" } },
   );
 }
 
@@ -30,7 +31,8 @@ export async function proxy(request: NextRequest) {
     : pathname;
   const isAdminRoute = isPathUnder(localizedPath, "/admin");
   const isInstructorRoute =
-    isPathUnder(localizedPath, "/instructor") ||
+    (isPathUnder(localizedPath, "/instructor") &&
+      localizedPath !== "/instructor") ||
     isPathUnder(localizedPath, "/instructor-message");
   const isStudentRoute = isPathUnder(localizedPath, "/student");
   const isLoginRoute = localizedPath === "/login";

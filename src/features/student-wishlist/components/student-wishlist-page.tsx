@@ -1,56 +1,58 @@
-
 "use client";
 
+import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
+import { useWishlist } from "../hooks/use-wishlist";
 import { WishlistCoursesTable } from "./wishlist-courses-table";
-import {
-  useWishlist,
-  useRemoveWishlistCourse,
-} from "../hooks/use-wishlist";
 
 export function StudentWishlistPage() {
-  const { data, isLoading, isError } = useWishlist();
-  const removeWishlistCourse = useRemoveWishlistCourse();
-
-  if (isLoading) {
-    return (
-      <div className="flex min-h-[400px] items-center justify-center">
-        <p className="text-sm text-gray-500">
-          Loading wishlist...
-        </p>
-      </div>
-    );
-  }
-
-  if (isError || !data) {
-    return (
-      <div className="flex min-h-[400px] items-center justify-center">
-        <p className="text-sm text-red-500">
-          Something went wrong while loading your wishlist.
-        </p>
-      </div>
-    );
-  }
-
-  const courses = data.data.data;
-  const totalCourses = data.data.meta.total;
+  const t = useTranslations("wishlist");
+  const [page, setPage] = useState(1);
+  const { data, isPending, isError, isFetching, refetch } = useWishlist(page);
 
   return (
-    <main className="min-h-screen bg-white pb-14">
-      <div className="mx-auto max-w-7xl px-6">
-        <section className="mt-7">
-          <h2 className="mb-4 ml-25 text-base font-semibold text-gray-900">
-            Wishlist{" "}
-            <span className="font-normal">
-              ({totalCourses})
-            </span>
-          </h2>
+    <section aria-busy={isFetching} className="mx-auto max-w-5xl pb-14">
+      <h2 className="mb-4 text-base font-semibold text-gray-900">
+        {t("title")} {data && <span className="font-normal">({data.total})</span>}
+      </h2>
 
-          <WishlistCoursesTable
-            courses={courses}
-            onRemove={(id) => removeWishlistCourse.mutate(id)}
-          />
-        </section>
-      </div>
-    </main>
+      {isError && (
+        <div role="alert" className="mb-4 space-y-3 text-center text-sm text-red-600">
+          <p>{t("loadError")}</p>
+          <Button type="button" variant="outline" size="sm" onClick={() => void refetch()}>
+            {t("retry")}
+          </Button>
+        </div>
+      )}
+
+      {isPending && <p role="status" className="py-12 text-center text-sm text-gray-500">{t("loading")}</p>}
+      {data && <WishlistCoursesTable courses={data.courses} />}
+      {data && data.lastPage > 1 && (
+        <nav aria-label={t("pagination")} className="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={isFetching || data.page <= 1}
+            onClick={() => setPage(data.page - 1)}
+          >
+            {t("previous")}
+          </Button>
+          <span className="text-sm text-gray-600">
+            {t("page", { page: data.page, total: data.lastPage })}
+          </span>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={isFetching || data.page >= data.lastPage}
+            onClick={() => setPage(data.page + 1)}
+          >
+            {t("next")}
+          </Button>
+        </nav>
+      )}
+    </section>
   );
 }

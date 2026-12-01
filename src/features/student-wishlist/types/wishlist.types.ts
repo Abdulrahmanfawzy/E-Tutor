@@ -1,23 +1,19 @@
-
-export interface StudentProfile {
-  name: string;
-  role: string;
-  avatar: string;
-}
-
 export interface WishlistCourse {
   id: number;
   title: string;
-  image: string;
+  slug?: string;
+  image: string | null;
   rating: number;
   reviewsCount: number;
   price: number;
   originalPrice?: number;
   instructors: string[];
+  isEnrolled?: boolean;
 }
 
-
-export interface WishlistData {
-  student: StudentProfile;
+export interface WishlistPage {
   courses: WishlistCourse[];
+  page: number;
+  lastPage: number;
+  total: number;
 }

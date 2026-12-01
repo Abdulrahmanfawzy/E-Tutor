@@ -1,4 +1,34 @@
 {
+  "wishlist": {
+    "title": "المفضلة",
+    "add": "أضف إلى المفضلة",
+    "remove": "أزل من المفضلة",
+    "added": "تمت إضافة الكورس للمفضلة.",
+    "removed": "تم حذف الكورس من المفضلة.",
+    "removeCourse": "أزل {title} من المفضلة",
+    "loading": "جارٍ تحميل المفضلة…",
+    "loadError": "تعذّر تحميل المفضلة.",
+    "updateError": "تعذّر تحديث المفضلة. حاول مرة أخرى.",
+    "empty": "قائمة المفضلة فارغة.",
+    "retry": "حاول مرة أخرى",
+    "course": "الدورة",
+    "price": "السعر",
+    "actions": "الإجراءات",
+    "courseBy": "تقديم {names}",
+    "reviews": "{count, plural, zero {لا تقييمات} one {تقييم واحد} two {تقييمان} few {# تقييمات} other {# تقييمًا}}",
+    "buyNow": "اشترِ الآن",
+    "addToCart": "أضف إلى السلة",
+    "goToCart": "انتقل إلى السلة",
+    "myCourses": "دوراتي",
+    "addedToCart": "تمت إضافة الدورة إلى السلة.",
+    "cartError": "تعذّرت إضافة الدورة إلى السلة.",
+    "moved": "تم نقل الدورة إلى المفضلة.",
+    "cartRemovalError": "تم حفظ الدورة في المفضلة وما زالت في السلة.",
+    "pagination": "صفحات المفضلة",
+    "previous": "السابق",
+    "next": "التالي",
+    "page": "الصفحة {page, number} من {total, number}"
+  },
   "NotFound": {
     "title": "الصفحة غير موجودة",
     "description": "عذراً، الصفحة التي تبحث عنها غير موجودة أو ربما تم نقلها.",
@@ -951,6 +981,39 @@
       "comments": "إجمالي التعليقات"
     }
   },
+
+"instructorDashboard": {
+  "enrolledCourses": "الكورسات المسجل بها",
+  "activeCourses": "الكورسات النشطة",
+  "courseInstructors": "مدربو الكورسات",
+  "completedCourses": "الكورسات المكتملة",
+  "students": "الطلاب",
+  "onlineCourses": "الكورسات أونلاين",
+  "totalEarning": "إجمالي الأرباح بالدولار",
+  "courseSold": "الكورسات المباعة",
+  "overallCourseRating": "تقييم الكورسات",
+"overallRating": "التقييم العام",
+"reviews": "تقييمات",
+"star": "نجوم",
+"courseOverview": "نظرة عامة على الكورسات",
+"comments": "التعليقات",
+"sales": "المبيعات",
+"revenue": "الإيرادات",
+"week": "أسبوع",
+"month": "شهر",
+"year": "سنة",
+"views": "المشاهدات",
+"maximum": "الحد الأقصى",
+"profileView": "مشاهدات الملف الشخصي",
+"totalProfileViews": "إجمالي مشاهدات الملف الشخصي",
+"loadingProfileViews": "جاري تحميل المشاهدات...",
+"failedProfileViews": "فشل تحميل مشاهدات الملف الشخصي.",
+"loadingActivities": "جاري تحميل الأنشطة...",
+"failedActivities": "فشل تحميل الأنشطة.",
+"recentActivity": "أحدث الأنشطة",
+"viewAll": "عرض الكل"
+},
+
   "instructorEarning": {
     "stats": {
       "totalRevenue": "إجمالي الإيرادات",
@@ -1096,7 +1159,10 @@
     "uploadPhoto": "رفع صورة",
     "imageHint": "يجب ألا يزيد حجم الصورة عن 1 ميجابايت، ويجب أن تكون نسبتها 1:1",
     "saveChanges": "حفظ التغييرات",
-    "deleteAccount": "حذف الحساب"
+    "deleteAccount": "حذف الحساب",
+    "changesSaved": "تم حفظ التغييرات.",
+    "saving": "جارٍ الحفظ...",
+    "profilePhoto": "صورة الملف الشخصي"
   },
   "socialProfile": {
     "title": "الحسابات الاجتماعية",
@@ -1378,5 +1444,46 @@
     "recipientEmailInvalid": "أدخل بريدًا إلكترونيًا صالحًا.",
     "messageTooLong": "يجب ألا تتجاوز رسالة الإهداء 500 حرف.",
     "fixErrors": "يرجى مراجعة الحقول المحددة."
+  },
+  "purchaseHistory": {
+    "title": "سجل المشتريات",
+    "loading": "جارٍ تحميل مشترياتك…",
+    "signIn": "سجّل الدخول لعرض سجل مشترياتك.",
+    "unavailable": "سجل المشتريات غير متاح لحسابك.",
+    "loadError": "تعذّر تحميل سجل المشتريات.",
+    "retry": "إعادة المحاولة",
+    "empty": "لا توجد مشتريات بعد.",
+    "pagination": "صفحات سجل المشتريات",
+    "previous": "السابق",
+    "next": "التالي",
+    "page": "صفحة {current, number} من {total, number}",
+    "loadingDetails": "جارٍ تحميل تفاصيل الطلب…",
+    "detailsError": "تعذّر تحميل تفاصيل هذا الطلب.",
+    "courseUnavailable": "الدورة غير متاحة",
+    "courseBy": "دورة من {name}",
+    "giftFor": "هدية لـ {recipient}",
+    "recipient": "المستلم",
+    "giftStatus": {
+      "sent": "تم الإرسال",
+      "redeemed": "تم الاسترداد",
+      "pending": "قيد الانتظار"
+    },
+    "methods": {
+      "card": "بطاقة",
+      "paypal": "PayPal"
+    },
+    "status": {
+      "paid": "مدفوع",
+      "pending": "قيد الانتظار",
+      "failed": "فشل",
+      "refunded": "مسترد"
+    },
+    "gift": "هدية",
+    "orderDetails": "تفاصيل الطلب",
+    "subtotal": "المجموع الفرعي",
+    "discount": "الخصم",
+    "tax": "الضريبة",
+    "total": "الإجمالي",
+    "courses": "{count, plural, one {# دورة} other {# دورات}}"
   }
 }

@@ -10,7 +10,7 @@ interface FilterSelectProps {
 export function FilterSelect({ options, ariaLabel, defaultValue = options[0]?.value }: FilterSelectProps) {
   return (
     <Select defaultValue={defaultValue}>
-      <SelectTrigger aria-label={ariaLabel} className="h-10 w-full rounded-sm border-slate-200 text-xs text-slate-600">
+      <SelectTrigger aria-label={ariaLabel} className="h-10 data-[size=default]:h-10 w-full rounded-sm border-slate-200 text-xs text-slate-600">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

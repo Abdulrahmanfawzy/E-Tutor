@@ -15,11 +15,11 @@ export function StatsSection() {
           </h2>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <button className="bg-[#FF6636] px-5 py-3 text-xs font-semibold">
+            <button className="rounded-sm bg-[#FF6636] px-5 py-3 text-xs font-semibold">
               Join The Family
             </button>
 
-            <button className="bg-[#30343B] px-5 py-3 text-xs">
+            <button className="rounded-sm bg-[#30343B] px-5 py-3 text-xs">
               Browse All Courses
             </button>
           </div>

@@ -17,8 +17,8 @@ if (!course) {
   }
 
   return (
-    <article className="group overflow-hidden border border-gray-100 bg-white transition hover:-translate-y-1 hover:shadow-lg">
-      <div className="relative h-44 overflow-hidden">
+    <article className="group overflow-hidden rounded-sm border border-gray-100 bg-white transition hover:-translate-y-1 hover:shadow-lg">
+      <div className="relative h-44 overflow-hidden rounded-t-sm">
         <Image
           src={course.image}
           alt={course.title}
@@ -35,7 +35,7 @@ if (!course) {
 
       <div className="p-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex border border-[#564FFD]/20 bg-[#564FFD]/5 px-2 py-1 text-[9px] font-bold uppercase text-[#564FFD]">
+          <span className="inline-flex rounded-sm border border-[#564FFD]/20 bg-[#564FFD]/5 px-2 py-1 text-[9px] font-bold uppercase text-[#564FFD]">
             {course.tag}
           </span>
 

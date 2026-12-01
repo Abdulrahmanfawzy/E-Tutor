@@ -1,7 +1,7 @@
 
 import Image from "next/image";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-
+import instructorPromo from '@/assets/images/home/instructor-promo.png'
 export function InstructorPromoSection() {
   const steps = [
     "Apply to become instructor",
@@ -15,7 +15,7 @@ export function InstructorPromoSection() {
   <div className="mx-auto grid w-full max-w-6xl gap-4 px-6 md:grid-cols-2">
 
         {/* Become an Instructor */}
-        <div className="relative flex min-h-[190px] overflow-hidden bg-[#FF6636]">
+        <div className="relative flex min-h-47.5 overflow-hidden bg-[#FF6636] rounded-sm">
           <div className="relative z-10 w-[58%] p-5 text-white">
             <h2 className="text-xl font-bold">
               Become an instructor
@@ -27,7 +27,7 @@ export function InstructorPromoSection() {
               and skills to teach what you love.
             </p>
 
-            <button className="mt-4 inline-flex items-center gap-2 bg-white px-3 py-2 text-xs font-semibold text-[#FF6636] transition hover:bg-orange-50">
+            <button className="mt-4 inline-flex items-center gap-2 bg-white  rounded-sm px-3 py-2 text-xs font-semibold text-[#FF6636] transition hover:bg-orange-50">
               Start Teaching
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
@@ -35,7 +35,7 @@ export function InstructorPromoSection() {
 
           <div className="absolute bottom-0 right-0 h-full w-[48%]">
             <Image
-              src="/images/instructor-promo.png"
+              src={instructorPromo}
               alt="Become an instructor"
               fill
               sizes="(max-width: 768px) 48vw, 240px"
@@ -45,8 +45,8 @@ export function InstructorPromoSection() {
         </div>
 
         {/* Teaching Steps */}
-        <div className="bg-white p-5">
-          <h2 className="text-lg font-bold text-gray-900">
+        <div className="bg-white p-5  rounded-sm">
+          <h2 className="text-lg font-bold text-gray-900 ">
             Your teaching & earning steps
           </h2>
 

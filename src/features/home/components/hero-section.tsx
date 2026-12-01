@@ -2,14 +2,14 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 
-import heroStudentsImage from "@/assets/images(1)/home/hero-students.png";
+import heroStudentsImage from "@/assets/images/home/hero-students.png";
 
 export function HeroSection() {
   const t = useTranslations("home.hero");
 
   return (
     <section className="bg-[#F8F9FA]">
-      <div className="mx-auto grid max-w-6xl items-center md:min-h-[370px] md:grid-cols-2">
+      <div className="mx-auto grid max-w-6xl items-center md:min-h-92.5 md:grid-cols-2">
         <div className="px-6 py-14 md:py-16">
           <h1 className="max-w-lg text-4xl font-bold leading-tight text-[#20242C] md:text-5xl">
             {t("titleLine1")}
@@ -21,12 +21,12 @@ export function HeroSection() {
             {t("description")}
           </p>
 
-          <button className="mt-7 bg-[#FF6636] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#e95327]">
+          <button className="mt-7 rounded-sm bg-[#FF6636] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#e95327]">
             {t("createAccount")}
           </button>
         </div>
 
-<div className="relative h-[280px] overflow-hidden md:h-full w-full md:w-[49.5vw] [clip-path:polygon(7%_0,100%_0,100%_100%,0_100%)]">
+<div className="relative h-70 overflow-hidden md:h-full w-full md:w-[49.5vw] [clip-path:polygon(7%_0,100%_0,100%_100%,0_100%)]">
       <Image
             src={heroStudentsImage}
             alt={t("imageAlt")}

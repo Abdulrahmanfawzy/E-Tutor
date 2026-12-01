@@ -10,6 +10,15 @@ import CourseSearchInput from "@/components/common/course-search-input";
 import CourseSearchMeta from "@/components/common/course-search-meta";
 import CustomPagination from "@/components/common/custom-pagination";
 import { Button } from "@/components/ui/button";
+import {
+    Dialog,
+    DialogClose,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import useGetCourses from "../hooks/use-get-courses";
 import useCourseSearchSuggestions from "../hooks/use-course-search-suggestions";
@@ -39,8 +48,8 @@ const API_DURATIONS = {
     "1-7 Days": "1-7-days",
 } as const;
 
-const PAGE_SIZE = 20;
 const SUGGESTIONS_DEBOUNCE_MS = 1_050;
+const COURSES_PER_PAGE = 6;
 
 function getCourseParams(
     searchParamsString: string,
@@ -93,7 +102,7 @@ function getCourseParams(
             Number.isInteger(requestedPage) && requestedPage > 0
                 ? requestedPage
                 : 1,
-        per_page: PAGE_SIZE,
+        per_page: COURSES_PER_PAGE,
     };
 }
 
@@ -111,14 +120,20 @@ function mapCourse(course: CourseApiItem) {
     };
 }
 
-function CourseResultsSkeleton({ columns }: { columns: 3 | 4 }) {
+function CourseResultsSkeleton({
+    columns,
+    count,
+}: {
+    columns: 3 | 4;
+    count: number;
+}) {
     return (
         <div
             className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${columns === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"
                 }`}
             aria-busy="true"
         >
-            {Array.from({ length: 6 }, (_, index) => (
+            {Array.from({ length: count }, (_, index) => (
                 <div
                     key={index}
                     className="overflow-hidden rounded-sm border border-gray-100"
@@ -154,7 +169,7 @@ export function CourseListingSkeleton() {
             </div>
             <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
                 <Skeleton className="hidden h-155 w-64 shrink-0 rounded-sm lg:block" />
-                <CourseResultsSkeleton columns={3} />
+                <CourseResultsSkeleton columns={3} count={6} />
             </div>
         </section>
     );
@@ -167,6 +182,8 @@ export default function CourseListingCatalog() {
     const pathname = usePathname();
     const router = useRouter();
     const [isFilterOpen, setIsFilterOpen] = useState(true);
+    const [isFilterDialogOpen, setIsFilterDialogOpen] = useState(false);
+    const columns: 3 | 4 = isFilterOpen ? 3 : 4;
     const search = new URLSearchParams(searchParamsString).get("q") ?? "";
     const [searchInput, setSearchInput] = useState(search);
     const [suggestionsSearch, setSuggestionsSearch] = useState(search.trim());
@@ -217,6 +234,11 @@ export default function CourseListingCatalog() {
     const activeFilterCount = data?.success
         ? data.data.active_filters_count
         : 0;
+    const isPageOutOfRange = Boolean(
+        data?.success &&
+            data.data.meta.last_page > 0 &&
+            data.data.meta.current_page > data.data.meta.last_page,
+    );
     const sortOptions = filterFacets
         ? COURSE_SORT_OPTIONS.filter((option) =>
             filterFacets.sorts.includes(option.value),
@@ -251,20 +273,24 @@ export default function CourseListingCatalog() {
     );
 
     useEffect(() => {
-        setSearchInput(search);
+        const timeout = window.setTimeout(() => setSearchInput(search), 0);
+        return () => window.clearTimeout(timeout);
     }, [search]);
 
     useEffect(() => {
-        const query = searchInput.trim().slice(0, 100);
-
-        if (query.length < 2) {
-            setSuggestionsSearch(query);
+        if (!isPageOutOfRange) {
             return;
         }
 
+        const lastPage = data?.success ? data.data.meta.last_page : 1;
+        updateSearchParams({ page: String(lastPage) });
+    }, [data, isPageOutOfRange, updateSearchParams]);
+
+    useEffect(() => {
+        const query = searchInput.trim().slice(0, 100);
         const timeout = window.setTimeout(
             () => setSuggestionsSearch(query),
-            SUGGESTIONS_DEBOUNCE_MS,
+            query.length < 2 ? 0 : SUGGESTIONS_DEBOUNCE_MS,
         );
 
         return () => window.clearTimeout(timeout);
@@ -315,6 +341,21 @@ export default function CourseListingCatalog() {
         });
     };
 
+    const clearFilters = () => {
+        updateSearchParams({
+            category: null,
+            subcategory: null,
+            tools: null,
+            rating: null,
+            level: null,
+            price_min: null,
+            price_max: null,
+            price_type: null,
+            duration: null,
+            page: "1",
+        });
+    };
+
     const clearAllFilters = () => {
         updateSearchParams({
             q: null,
@@ -347,41 +388,68 @@ export default function CourseListingCatalog() {
     };
 
     return (
-        <section className="flex flex-col gap-6">
-            <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <section className="flex flex-col gap-4 sm:gap-6">
+            <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 sm:flex">
+                <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => setIsFilterDialogOpen(true)}
+                    aria-haspopup="dialog"
+                    aria-expanded={isFilterDialogOpen}
+                    aria-label={
+                        activeFilterCount > 0
+                            ? `${t("filtersButton")} (${activeFilterCount})`
+                            : t("filtersButton")
+                    }
+                    className="relative h-10 w-10 shrink-0 rounded-sm border-gray-100 p-0 sm:w-auto sm:px-3 lg:hidden"
+                >
+                    <SlidersHorizontal aria-hidden="true" />
+                    <span className="sr-only sm:not-sr-only">
+                        {t("filtersButton")}
+                    </span>
+                    {activeFilterCount > 0 && (
+                        <span className="absolute -end-1 -top-1 min-w-5 rounded-full bg-orange-50 px-1.5 py-0.5 text-center text-xs text-[#FF6636] sm:static sm:ms-1 sm:px-2">
+                            {activeFilterCount}
+                        </span>
+                    )}
+                </Button>
                 <Button
                     type="button"
                     variant="outline"
                     onClick={() => setIsFilterOpen((previous) => !previous)}
                     aria-expanded={isFilterOpen}
-                    className="h-10 rounded-sm border-gray-100"
+                    aria-controls="course-filters"
+                    className="hidden h-10 rounded-sm border-gray-100 lg:inline-flex"
                 >
                     <SlidersHorizontal aria-hidden="true" />
                     {t("filtersButton")}
                     {activeFilterCount > 0 && (
-                        <span className="ml-1 rounded-full bg-orange-50 px-2 py-0.5 text-xs text-[#FF6636]">
+                        <span className="ms-1 rounded-full bg-orange-50 px-2 py-0.5 text-xs text-[#FF6636]">
                             {activeFilterCount}
                         </span>
                     )}
                 </Button>
-                <CourseSearchInput
-                    value={searchInput}
-                    onChange={(value) => setSearchInput(value.slice(0, 100))}
-                />
-                <div className="flex items-center justify-between gap-3">
-                    <label className="flex items-center gap-2 text-sm text-gray-600">
-                        <span className="shrink-0">{t("sortBy")}</span>
-                        <ReusableSelect
-                            options={sortOptions.map((option) => ({
-                                ...option,
-                                label: t(`sortOptions.${option.value}`),
-                            }))}
-                            value={params.sort}
-                            onValueChange={handleSortChange}
-                            triggerClassName="h-10!"
-                        />
-                    </label>
+                <div className="min-w-0 sm:flex-1">
+                    <CourseSearchInput
+                        value={searchInput}
+                        onChange={(value) =>
+                            setSearchInput(value.slice(0, 100))
+                        }
+                    />
                 </div>
+                <label className="col-span-2 flex w-full items-center gap-2 text-sm text-gray-600 sm:ms-auto sm:w-auto">
+                    <span className="shrink-0">{t("sortBy")}</span>
+                    <ReusableSelect
+                        options={sortOptions.map((option) => ({
+                            ...option,
+                            label: t(`sortOptions.${option.value}`),
+                        }))}
+                        value={params.sort}
+                        onValueChange={handleSortChange}
+                        wrapperClassName="min-w-0 flex-1 sm:flex-none"
+                        triggerClassName="h-10! w-full min-w-0 sm:min-w-36"
+                    />
+                </label>
             </div>
             <CourseSearchMeta
                 suggestions={suggestions}
@@ -405,7 +473,10 @@ export default function CourseListingCatalog() {
             />
             <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
                 {isFilterOpen && (
-                    <div className="w-full shrink-0 lg:w-64">
+                    <div
+                        id="course-filters"
+                        className="hidden w-full shrink-0 lg:block lg:w-64"
+                    >
                         <CourseFilterSidebar
                             filters={filters}
                             facets={filterFacets}
@@ -413,14 +484,17 @@ export default function CourseListingCatalog() {
                             isError={filterFacetsQuery.isError}
                             onRetry={() => void filterFacetsQuery.refetch()}
                             onFiltersChange={handleFiltersChange}
+                            activeFilterCount={activeFilterCount}
+                            onClearFilters={clearFilters}
                         />
                     </div>
                 )}
 
                 <div className="min-w-0 flex-1">
-                    {isPending ? (
+                    {isPending || isPageOutOfRange ? (
                         <CourseResultsSkeleton
-                            columns={isFilterOpen ? 3 : 4}
+                            columns={columns}
+                            count={COURSES_PER_PAGE}
                         />
                     ) : isError || !data?.success ? (
                         <div className="py-16 text-center">
@@ -443,15 +517,19 @@ export default function CourseListingCatalog() {
                         <>
                             <CourseGrid
                                 courses={courses}
-                                columns={isFilterOpen ? 3 : 4}
+                                columns={columns}
                             />
-                            <CustomPagination
-                                currentPage={currentPage}
-                                totalPages={totalPages}
-                                onPageChange={(page) =>
-                                    updateSearchParams({ page: String(page) })
-                                }
-                            />
+                            <div className="mt-8">
+                                <CustomPagination
+                                    currentPage={currentPage}
+                                    totalPages={totalPages}
+                                    onPageChange={(page) =>
+                                        updateSearchParams({
+                                            page: String(page),
+                                        })
+                                    }
+                                />
+                            </div>
                         </>
                     ) : (
                         <CourseEmptyState
@@ -463,6 +541,56 @@ export default function CourseListingCatalog() {
                     )}
                 </div>
             </div>
+
+            <Dialog
+                open={isFilterDialogOpen}
+                onOpenChange={setIsFilterDialogOpen}
+            >
+                <DialogContent
+                    className="fixed inset-x-0 bottom-0 top-auto left-0 flex max-h-[85dvh] w-full max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-t-2xl rounded-b-none p-0 sm:max-w-none"
+                >
+                    <DialogHeader className="shrink-0 border-b border-gray-100 px-5 py-4 pe-12 text-start">
+                        <DialogTitle className="text-base font-semibold">
+                            {t("filtersButton")}
+                        </DialogTitle>
+                        <DialogDescription className="text-xs text-gray-500">
+                            {t("filtersDialogDescription")}
+                        </DialogDescription>
+                    </DialogHeader>
+                    <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5">
+                        <CourseFilterSidebar
+                            filters={filters}
+                            facets={filterFacets}
+                            isLoading={filterFacetsQuery.isPending}
+                            isError={filterFacetsQuery.isError}
+                            onRetry={() => void filterFacetsQuery.refetch()}
+                            onFiltersChange={handleFiltersChange}
+                            embedded
+                        />
+                    </div>
+                    <DialogFooter className="mx-0 mb-0 shrink-0 flex-row gap-2 rounded-none border-t border-gray-100 bg-white p-4">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            onClick={clearFilters}
+                            disabled={activeFilterCount === 0}
+                            className="h-11 flex-1 rounded-sm border-gray-200"
+                        >
+                            {t("clearFilters")}
+                        </Button>
+                        <DialogClose
+                            render={
+                                <Button
+                                    type="button"
+                                    className="h-11 flex-1 rounded-sm bg-[#FF6636] text-white hover:bg-[#E85528]"
+                                />
+                            }
+                        >
+                            {t("showResults")}
+                        </DialogClose>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
         </section>
     );
 }

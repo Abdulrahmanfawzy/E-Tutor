@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
-import defaultCourseImage from "@/assets/images/Course Thumbnail.svg";
+import defaultCourseImage from "@/assets/images/course-thumbnail.svg";
 import { CheckCircle2, Gift, Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 

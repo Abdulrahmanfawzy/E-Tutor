@@ -2,8 +2,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Card } from "@/components/ui/card";
+import { ChevronLeft, ChevronRight, Code2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { PopularTool } from "../types/course-category.types";
 
@@ -22,65 +21,78 @@ export default function PopularTools({ tools }: PopularToolsProps) {
   );
 
   const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % tools.length);
+    setActiveIndex((previous) => (previous + 1) % tools.length);
   };
 
   const handlePrevious = () => {
-    setActiveIndex((prev) => (prev - 1 + tools.length) % tools.length);
+    setActiveIndex((previous) => (previous - 1 + tools.length) % tools.length);
   };
 
   return (
     <section className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold text-gray-900">
+      <div className="flex items-center justify-between gap-4">
+        <h2 className="text-xl font-semibold text-gray-900">
           {t("popularTools.title")}
         </h2>
 
         {tools.length > 6 && (
-          <div className="flex items-center gap-2 ">
+          <div className="flex items-center gap-1 rounded-full border border-gray-200 bg-white p-1 shadow-sm">
             <button
+              type="button"
               onClick={handlePrevious}
               aria-label={t("previousTools")}
-              className="text-red-400 transition-colors hover:text-red-600"
+              className="flex size-8 items-center justify-center rounded-full text-gray-500 transition-colors hover:bg-orange-50 hover:text-[#FF6636] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6636]"
             >
-              <ChevronLeft size={16} />
+              <ChevronLeft aria-hidden="true" className="size-4 rtl:rotate-180" />
             </button>
 
             <button
+              type="button"
               onClick={handleNext}
               aria-label={t("nextTools")}
-              className="text-gray-400 transition-colors hover:text-gray-700"
+              className="flex size-8 items-center justify-center rounded-full text-gray-500 transition-colors hover:bg-orange-50 hover:text-[#FF6636] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6636]"
             >
-              <ChevronRight size={16} />
+              <ChevronRight aria-hidden="true" className="size-4 rtl:rotate-180" />
             </button>
           </div>
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {visibleTools.map((tool) => (
-          <Card
+          <button
             key={tool.id}
-            onClick={() => setActiveTool(tool.name)}
-            className={`flex cursor-pointer flex-col items-center justify-center gap-1 rounded-sm  px-2 py-4 shadow-none transition-all hover:-translate-y-1 hover:shadow-md ${activeTool === tool.name
-              ? "border-transparent shadow-md"
-              : ""
+            type="button"
+            aria-pressed={activeTool === tool.name}
+            onClick={() =>
+              setActiveTool((previous) =>
+                previous === tool.name ? null : tool.name,
+              )
+            }
+            className={`group flex min-h-20 min-w-0 items-center gap-3 rounded-xl border p-3 text-start transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6636] ${
+              activeTool === tool.name
+                ? "border-orange-300 bg-orange-50 shadow-sm"
+                : "border-gray-200 bg-white hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-sm"
               }`}
           >
-            <h3
-              className={`text-base leading-5.5 ${activeTool === tool.name
-                ? "text-orange-400"
-                : "text-gray-900"
-                }
-              `}
+            <span
+              className={`flex size-10 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                activeTool === tool.name
+                  ? "bg-white text-[#FF6636]"
+                  : "bg-orange-50 text-[#FF6636] group-hover:bg-orange-100"
+              }`}
             >
-              {tool.name}
-            </h3>
-
-            <span className="text-xs text-gray-500 leading-4">
-              {t("courseCount", { count: tool.courses_count })}
+              <Code2 aria-hidden="true" className="size-5" />
             </span>
-          </Card>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-sm font-semibold text-gray-900">
+                {tool.name}
+              </span>
+              <span className="mt-1 block text-xs text-gray-500">
+                {t("courseCount", { count: tool.courses_count })}
+              </span>
+            </span>
+          </button>
         ))}
       </div>
     </section>

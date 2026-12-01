@@ -78,10 +78,10 @@ export function CategoriesSection({
               <Link
                 key={category.id}
                 href={`/categories/${category.slug}`}
-                className={`flex min-h-22.5 items-center gap-4 border p-4 text-left transition hover:-translate-y-1 hover:shadow-md ${style.background} ${style.border}`}
+                className={`flex min-h-22.5 items-center gap-4 rounded-sm border p-4 text-left transition hover:-translate-y-1 hover:shadow-md ${style.background} ${style.border}`}
               >
                 <span
-                  className={`flex h-15 w-15 shrink-0 items-center justify-center ${
+                  className={`flex h-15 w-15 shrink-0 items-center justify-center rounded-sm ${
                     style.iconBackground ?? "bg-white"
                   } ${style.iconColor}`}
                 >

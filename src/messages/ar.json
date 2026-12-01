@@ -364,7 +364,9 @@
       "title": "المدربون المشهورون"
     },
     "bestSelling": {
-      "title": "الدورات الأكثر مبيعاً"
+      "title": "الدورات الأكثر مبيعاً",
+      "viewAll": "عرض الكل",
+      "viewLess": "عرض أقل"
     }
   },
   "giftCourse": {
@@ -1223,6 +1225,12 @@
     "filtersButton": "الفلاتر",
     "filtersLoading": "جارٍ تحميل فلاتر الدورات...",
     "facetLoadError": "تعذّر تحميل فلاتر الدورات.",
+    "filtersDialogDescription": "خصّص الدورات حسب التصنيف والمستوى والسعر والمزيد.",
+    "showResults": "عرض النتائج",
+    "paginationLabel": "ترقيم صفحات نتائج الدورات",
+    "previousPage": "الصفحة السابقة",
+    "nextPage": "الصفحة التالية",
+    "goToPage": "الانتقال إلى الصفحة {page}",
     "filters": {
       "category": "التصنيف",
       "categories": {

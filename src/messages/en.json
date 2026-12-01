@@ -364,7 +364,9 @@
       "title": "Popular instructors"
     },
     "bestSelling": {
-      "title": "Best selling courses"
+      "title": "Best selling courses",
+      "viewAll": "Show all",
+      "viewLess": "Show less"
     }
   },
   "giftCourse": {
@@ -1268,6 +1270,12 @@
     "filtersButton": "Filters",
     "filtersLoading": "Loading course filters...",
     "facetLoadError": "Course filters couldn't be loaded.",
+    "filtersDialogDescription": "Refine courses by category, level, price, and more.",
+    "showResults": "Show results",
+    "paginationLabel": "Course results pagination",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "goToPage": "Go to page {page}",
     "filters": {
       "category": "Category",
       "categories": {

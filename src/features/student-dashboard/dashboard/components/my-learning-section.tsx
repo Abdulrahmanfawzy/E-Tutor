@@ -67,7 +67,7 @@ export default function MyLearningSection({
                     {courses.map((course) => (
                         <CarouselItem
                             key={`${course.id}-${course.lectureId ?? "course"}`}
-                            className="pl-4 basis-[85%] sm:basis-1/2 lg:basis-1/3 xl:basis-1/4"
+                            className="pl-4 basis-[85%] sm:basis-1/2 lg:basis-1/4 xl:basis-1/4"
                         >
                             <DashboardCourseCard course={course} />
                         </CarouselItem>

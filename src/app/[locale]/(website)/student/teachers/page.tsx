@@ -5,21 +5,39 @@ import { InstructorsFilters } from "@/features/student-teachers/components/instr
 import { courseFilterOptions } from "@/features/student-teachers/constants/instructors";
 import type { SelectOption } from "@/features/student-teachers/types/instructors";
 import { SectionHeading } from "@/features/watch-course/components/heading-comments";
+import { InstructorsPagination } from "@/features/student-teachers/components/instructors-pagination";
 
-export default function InstructorsPage() {
+interface InstructorsPageProps {
+  searchParams: Promise<{ page?: string | string[] }>;
+}
+
+export default function InstructorsPage({ searchParams }: InstructorsPageProps) {
   return (
     <main className="min-h-screen bg-white">
       <div className="mx-auto max-w-5xl space-y-6 px-4 py-8">
         <Suspense fallback={<TeachersLoading />}>
-          <StudentTeachersContent />
+          <StudentTeachersContent searchParams={searchParams} />
         </Suspense>
       </div>
     </main>
   );
 }
 
-async function StudentTeachersContent() {
-  const teachersPage = await requestStudentTeachers("name");
+async function StudentTeachersContent({ searchParams }: InstructorsPageProps) {
+  const params = await searchParams;
+  const requestedPage = Number(
+    Array.isArray(params.page) ? params.page[0] : params.page,
+  );
+  const page =
+    Number.isSafeInteger(requestedPage) && requestedPage > 0
+      ? requestedPage
+      : 1;
+
+  const teachersPage = await requestStudentTeachers({
+    sort: "name",
+    page,
+    perPage: 8,
+  });
 
   if (!teachersPage) {
     return (
@@ -42,6 +60,10 @@ async function StudentTeachersContent() {
         teacherOptions={teacherFilterOptions}
       />
       <InstructorsGrid instructors={teachersPage.instructors} />
+      <InstructorsPagination
+        currentPage={teachersPage.currentPage}
+        totalPages={teachersPage.totalPages}
+      />
     </>
   );
 }

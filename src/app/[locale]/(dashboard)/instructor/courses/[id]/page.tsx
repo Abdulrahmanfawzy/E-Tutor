@@ -25,7 +25,7 @@ export default function CourseDetailsPage() {
 if (isLoading) return <LoadingSkeleton/>;
 
 if (isError || !data?.success) {
-  return <ErrorState onRetry={refetch}  />
+  return <ErrorState onRetry={()=>refetch()}  />
 }
 
 

@@ -4,12 +4,12 @@ import type { SocialLink, SocialPlatform } from "../types/instructor-types";
 import Link from "next/link";
 import Image from "next/image";
 import Linkedin, { ArrowBigDown } from "lucide-react";
-import youtube from "@/assets/images(1)/icons/youtubeicon.svg"
-import Facebook from "@/assets/images(1)/icons/Facebook.svg"
-import twitter from "@/assets/images(1)/icons/twitter.svg"
-import instagram from "@/assets/images(1)/icons/instagram.svg"
-import whatsapp from "@/assets/images(1)/icons/whatsapp.svg"
-import linkedin from "@/assets/images(1)/icons/linkedin.svg"
+import youtube from "@/assets/images/icons/youtubeicon.svg"
+import Facebook from "@/assets/images/icons/Facebook.svg"
+import twitter from "@/assets/images/icons/twitter.svg"
+import instagram from "@/assets/images/icons/instagram.svg"
+import whatsapp from "@/assets/images/icons/whatsapp.svg"
+import linkedin from "@/assets/images/icons/linkedin.svg"
 
 const ICONS: Partial<Record<SocialPlatform, string>> = {
   facebook: Facebook,

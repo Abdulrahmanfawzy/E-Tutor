@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { Star } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import instructorImage from "@/assets/images/instructor.svg";
+import instructorImage from "@/assets/images/courses/instructor.svg";
 import type { PopularInstructor as PopularInstructorData } from "../types/course-category.types";
 
 interface PopularInstructorsProps {
@@ -20,7 +20,7 @@ export default function PopularInstructors({
 
   return (
     <section className="bg-[#F5F7FA] py-8 sm:py-10">
-      <div className="mx-auto w-full max-w-285 ">
+      <div className="mx-auto w-full max-w-285 px-4 sm:px-6 lg:px-8">
         <h2 className="mb-6 text-center text-xl font-semibold text-[#1D2026]">
           {t("popularInstructors.title", { category: categoryName })}
         </h2>

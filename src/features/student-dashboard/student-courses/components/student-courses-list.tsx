@@ -59,12 +59,14 @@ export default function StudentCoursesList() {
   const courses: DashboardCourse[] = (data?.data.data ?? []).map(
     (enrollment) => ({
       id: String(enrollment.course.id),
+      slug: enrollment.course.slug,
       title: enrollment.course.title,
       instructor: enrollment.course.instructor.name,
       instructorId: enrollment.course.instructor.id,
       image: enrollment.course.thumbnail_url,
       progress: enrollment.progress_percent,
       currentLecture: enrollment.current_lecture?.title,
+      completed: enrollment.completed,
     })
   );
 
@@ -103,6 +105,10 @@ export default function StudentCoursesList() {
 
   return (
     <div className="flex flex-col gap-6">
+      <h2 className="text-lg font-semibold">
+        {t("title", { count: data?.data.meta.total ?? 0 })}
+      </h2>
+
       {/* Filters */}
       <div className="flex flex-wrap items-end gap-4">
         {/* Search */}

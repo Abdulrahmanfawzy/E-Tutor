@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import visa from "@/assets/images/subtract.svg";
+import visa from "@/assets/images/courses/subtract.svg";
 import { Copy, MoreHorizontal } from 'lucide-react';
 import { BankCardData } from '../types/earning.types';
 import { useTranslations } from 'next-intl';

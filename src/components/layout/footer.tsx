@@ -1,6 +1,15 @@
 
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
+import facebook from "@/assets/images/social/facebook.svg";
+import instagram from "@/assets/images/social/instagram.svg";
+import twitter from "@/assets/images/social/twitter.svg";
+import linkedin from "@/assets/images/social/linkedin.svg";
+import youtube from "@/assets/images/social/youtube.svg";
+import appleWhite from "@/assets/images/social/apple-white.svg";
+import playStore from "@/assets/images/social/play-store.svg";
+
+
 import {
     ArrowRight,
     GraduationCap,
@@ -17,7 +26,7 @@ const categories = [
 
 const quickLinks = [
     { label: "About", href: "/about" },
-    { label: "Become Instructor", href: "/become-instructor" },
+    { label: "Become Instructor", href: "/instructor" },
     { label: "Contact", href: "/contact-us" },
     { label: "Career", href: "/career" },
 ];
@@ -30,11 +39,11 @@ const supportLinks = [
 ];
 
 const socialLinks = [
-    { label: "Facebook", src: "/images/social/facebook.png" },
-    { label: "Instagram", src: "/images/social/instagram.png" },
-    { label: "LinkedIn", src: "/images/social/linkedin.png" },
-    { label: "Twitter", src: "/images/social/twitter.png" },
-    { label: "YouTube", src: "/images/social/youtube.png" },
+    { label: "Facebook", src: facebook },
+    { label: "Instagram", src: instagram },
+    { label: "LinkedIn", src: linkedin },
+    { label: "Twitter", src: twitter },
+    { label: "YouTube", src: youtube },
 ];
 
 export default function Footer() {
@@ -154,7 +163,7 @@ export default function Footer() {
                             className="flex h-[62px] items-center gap-4 bg-[#272B34] px-5 transition-colors hover:bg-[#343945]"
                         >
                             <Image
-  src="/images/social/apple.png"
+  src={appleWhite}
   alt="App Store"
   width={34}
   height={34}
@@ -173,7 +182,7 @@ export default function Footer() {
                             className="flex h-[62px] items-center gap-4 bg-[#272B34] px-5 transition-colors hover:bg-[#343945]"
                         >
                            <Image
-  src="/images/social/googleplay.png"
+  src={playStore}
   alt="Play Store"
   width={34}
   height={34}

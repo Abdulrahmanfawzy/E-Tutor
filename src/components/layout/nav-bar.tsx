@@ -15,7 +15,7 @@ import {
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 
-import GraduationCap from "@/assets/images(1)/GraduationCap.svg";
+import GraduationCap from "@/assets/images/graduation-cap.svg";
 import { useCurrentUser } from "@/features/auth/hooks/use-current-user";
 import { UserAccountMenu } from "@/features/auth/components/user-account-menu";
 import { useCart } from "@/features/shopping-cart/hooks/use-cart";

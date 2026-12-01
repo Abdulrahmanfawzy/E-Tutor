@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { Star } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import instructorImage from "@/assets/images/instructor.svg";
+import instructorImage from "@/assets/images/courses/instructor.svg";
 import type { PopularInstructor as PopularInstructorData } from "../types/course-category.types";
 
 interface PopularInstructorsProps {

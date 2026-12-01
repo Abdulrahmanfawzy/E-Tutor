@@ -28,7 +28,7 @@ export default function HomePage() {
 
   if (isError || !data?.success) {
     return (
-      <main className="flex min-h-[400px] flex-col items-center justify-center gap-4">
+      <main className="flex min-h-100 flex-col items-center justify-center gap-4">
         <p>Something went wrong while loading the homepage.</p>
 
         <button

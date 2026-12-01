@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import CourseCard from "../../../components/common/course-card";
 import { Button } from "@/components/ui/button";
 import { BestSellingCourse } from "../types/course-category.types";
-import courseImage from "@/assets/images/Course Images.svg";
+import courseImage from "@/assets/images/courses/course-images.svg";
 
 interface BestSellingCoursesProps {
   courses: BestSellingCourse[];

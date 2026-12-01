@@ -364,7 +364,9 @@
       "title": "Popular instructors"
     },
     "bestSelling": {
-      "title": "Best selling courses"
+      "title": "Best selling courses",
+      "viewAll": "Show all",
+      "viewLess": "Show less"
     }
   },
   "giftCourse": {

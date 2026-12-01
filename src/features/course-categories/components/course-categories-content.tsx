@@ -34,7 +34,7 @@ const CourseCateogoriesContent = ({ categorySlug }: IProps) => {
 
   return (
     <main className="min-h-screen bg-white">
-      <div className="mx-auto flex w-full max-w-285 flex-col gap-10 py-10">
+      <div className="mx-auto flex w-full max-w-285 flex-col gap-10 px-4 py-8 sm:gap-12 sm:px-6 sm:py-10 lg:px-8">
         <BestSellingCourses
           categoryName={category.name}
           courses={best_selling}

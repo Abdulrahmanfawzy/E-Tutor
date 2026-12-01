@@ -35,7 +35,7 @@ export default function RelatedCourses({
         : courses.slice(0, 5);
 
     return (
-        <section className="space-y-6  my-6 mx-auto  w-full max-w-320 border-t border-t-gray-100">
+        <section className="mx-4 my-6 max-w-7xl space-y-6 border-t border-t-gray-100 sm:mx-6 lg:mx-8 xl:mx-auto">
             {/*================ Section Header============ */}
             <div className="flex items-center justify-between gap-4 mt-4">
                 <h2 className="text-xl font-semibold text-gray-900">

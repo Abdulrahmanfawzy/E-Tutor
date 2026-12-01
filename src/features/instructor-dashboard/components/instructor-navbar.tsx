@@ -182,7 +182,7 @@ const { logout } = useCurrentUser();
   <DropdownMenuContent align="end" className="w-48">
     <DropdownMenuItem>
       <UserRound size={16} />
-       <Link href={`/${locale}/instructor/profile-instructor`}>
+       <Link href={`/${locale}/profile-instructor`}>
            Profile
        </Link>
     </DropdownMenuItem>

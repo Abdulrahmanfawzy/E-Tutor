@@ -3,11 +3,11 @@ import { Skeleton } from "@/components/ui/skeleton";
 const CourseCategoriesSkeleton = () => {
     return (
         <main className="min-h-screen bg-white" aria-busy="true">
-            <div className="mx-auto flex w-full max-w-285 flex-col gap-10 px-4 py-10">
+            <div className="mx-auto flex w-full max-w-285 flex-col gap-10 px-4 py-8 sm:gap-12 sm:px-6 sm:py-10 lg:px-8">
                 <section className="space-y-7">
                     <Skeleton className="mx-auto h-10 w-3/4 max-w-xl rounded-sm" />
-                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-                        {Array.from({ length: 5 }, (_, index) => (
+                    <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-5">
+                        {Array.from({ length: 10 }, (_, index) => (
                             <div
                                 key={index}
                                 className="overflow-hidden rounded-sm border border-gray-100"

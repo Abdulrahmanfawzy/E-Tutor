@@ -1,6 +1,15 @@
 
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
+import facebook from "@/assets/images/social/facebook.svg";
+import instagram from "@/assets/images/social/instagram.svg";
+import twitter from "@/assets/images/social/twitter.svg";
+import linkedin from "@/assets/images/social/linkedin.svg";
+import youtube from "@/assets/images/social/youtube.svg";
+import appleWhite from "@/assets/images/social/apple-white.svg";
+import playStore from "@/assets/images/social/play-store.svg";
+
+
 import {
     ArrowRight,
     GraduationCap,
@@ -17,7 +26,7 @@ const categories = [
 
 const quickLinks = [
     { label: "About", href: "/about" },
-    { label: "Become Instructor", href: "/become-instructor" },
+    { label: "Become Instructor", href: "/instructor" },
     { label: "Contact", href: "/contact-us" },
     { label: "Career", href: "/career" },
 ];
@@ -30,17 +39,17 @@ const supportLinks = [
 ];
 
 const socialLinks = [
-    { label: "Facebook", src: "/images/social/facebook.png" },
-    { label: "Instagram", src: "/images/social/instagram.png" },
-    { label: "LinkedIn", src: "/images/social/linkedin.png" },
-    { label: "Twitter", src: "/images/social/twitter.png" },
-    { label: "YouTube", src: "/images/social/youtube.png" },
+    { label: "Facebook", src: facebook },
+    { label: "Instagram", src: instagram },
+    { label: "LinkedIn", src: linkedin },
+    { label: "Twitter", src: twitter },
+    { label: "YouTube", src: youtube },
 ];
 
 export default function Footer() {
     return (
         <footer className="bg-[#1D2026] text-white">
-<div className="website-container grid grid-cols-1 gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[2.2fr_1fr_1fr_1fr_1fr] lg:gap-12">                {/* Brand */}
+            <div className="website-container grid grid-cols-1 gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[2.2fr_1fr_1fr_1fr_1fr] lg:gap-12">                {/* Brand */}
                 <div>
                     <Link href="/" className="mb-6 flex items-center gap-2">
                         <GraduationCap
@@ -53,7 +62,7 @@ export default function Footer() {
                         </span>
                     </Link>
 
-                    <p className="mb-7 max-w-[300px] text-sm leading-6 text-[#8C94A3]">
+                    <p className="mb-7 max-w-75 text-sm leading-6 text-[#8C94A3]">
                         Aliquam rhoncus ligula est, non pulvinar elit convallis nec.
                         Donec mattis odio at.
                     </p>
@@ -64,9 +73,9 @@ export default function Footer() {
                                 key={social.label}
                                 aria-label={social.label}
                                 title={social.label}
-                                className={`flex size-12 items-center justify-center bg-[#272B34] text-lg font-semibold transition-colors ${social.label === "LinkedIn"
-                                        ? "bg-[#FF6636] text-white shadow-lg shadow-orange-500/20"
-                                        : "text-white hover:bg-[#FF6636]"
+                                className={`flex size-12 items-center justify-center  rounded-sm bg-[#272B34] text-lg font-semibold transition-colors ${social.label === "LinkedIn"
+                                    ? "bg-[#FF6636] text-white shadow-lg shadow-orange-500/20"
+                                    : "text-white hover:bg-[#FF6636]"
                                     }`}
                             >
                                 <Image
@@ -148,37 +157,37 @@ export default function Footer() {
                         Download Our App
                     </h3>
 
-                    <div className="flex flex-col gap-3">
-                        <a
+                    <div className="flex flex-col gap-3 ">
+                        <Link
                             href="#"
-                            className="flex h-[62px] items-center gap-4 bg-[#272B34] px-5 transition-colors hover:bg-[#343945]"
+                            className="flex py-4 h-15.5  rounded-sm items-center gap-4 bg-[#272B34] px-5 transition-colors hover:bg-[#343945]"
                         >
                             <Image
-  src="/images/social/apple.png"
-  alt="App Store"
-  width={34}
-  height={34}
-  className="object-contain"
-/>
+                                src={appleWhite}
+                                alt="App Store"
+                                width={34}
+                                height={34}
+                                className="object-contain"
+                            />
                             <span>
                                 <span className="block text-[10px] text-[#A1A7B2]">
                                     Download now
                                 </span>
                                 <span className="text-base font-medium">App Store</span>
                             </span>
-                        </a>
+                        </Link>
 
                         <a
                             href="#"
-                            className="flex h-[62px] items-center gap-4 bg-[#272B34] px-5 transition-colors hover:bg-[#343945]"
+                            className="flex h-15.5  rounded-sm items-center gap-4 bg-[#272B34] px-5 transition-colors hover:bg-[#343945]"
                         >
-                           <Image
-  src="/images/social/googleplay.png"
-  alt="Play Store"
-  width={34}
-  height={34}
-  className="object-contain"
-/>
+                            <Image
+                                src={playStore}
+                                alt="Play Store"
+                                width={34}
+                                height={34}
+                                className="object-contain"
+                            />
                             <span>
                                 <span className="block text-[10px] text-[#A1A7B2]">
                                     Download now
@@ -192,14 +201,14 @@ export default function Footer() {
 
             {/* Bottom Footer */}
             <div className="border-t border-[#2B303A]">
-                <div className="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-5 px-6 py-6 sm:flex-row lg:px-8">
+                <div className="mx-auto flex max-w-350 flex-col items-center justify-between gap-5 px-6 py-6 sm:flex-row lg:px-8">
                     <p className="text-center text-sm text-[#8C94A3]">
                         © 2021 - Eduflex. Designed by{" "}
                         <span className="text-white">Templatecookie.</span>{" "}
                         All rights reserved
                     </p>
 
-                    <div className="w-[180px]">
+                    <div className="w-45">
                         <LanguageSwitcher />
                     </div>
                 </div>

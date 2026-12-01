@@ -54,7 +54,7 @@ export default async function DashboardStats({ stats }: DashboardStatsProps) {
                 {t("title")}
             </h2>
 
-            <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 sm:grid-cols-4">
                 {tiles.map((stat) => (
                     <DashboardStatCard key={stat.id} stat={stat} />
                 ))}

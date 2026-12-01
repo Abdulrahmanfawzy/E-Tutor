@@ -3,11 +3,12 @@ import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight } from "lucide-react";
 import StudentDashboardNavigation from "./student-dashboard-navigation";
-import unknown from "@/assets/images/default-avatar.webp";
+import unknown from "@/assets/images/courses/default-avatar.webp";
 
 interface StudentDashboardHeaderProps {
     name: string;
     subtitle: string;
+    image: string | null;
     actionLabel: string;
     actionHref: string;
 }
@@ -15,6 +16,7 @@ interface StudentDashboardHeaderProps {
 export default function StudentDashboardHeader({
     name,
     subtitle,
+    image,
     actionLabel,
     actionHref,
 }: StudentDashboardHeaderProps) {
@@ -25,10 +27,11 @@ export default function StudentDashboardHeader({
                 <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                     <div className="relative size-14 shrink-0 overflow-hidden rounded-full bg-gray-100 sm:size-16">
                         <Image
-                            src={unknown}
+                            src={image || unknown}
                             alt={name}
                             fill
                             sizes="64px"
+                           
                             className="object-cover"
                         />
                     </div>
@@ -38,9 +41,11 @@ export default function StudentDashboardHeader({
                             {name}
                         </h2>
 
-                        <p className="mt-1 text-xs text-gray-500">
-                            {subtitle}
-                        </p>
+                        {subtitle && (
+                            <p className="mt-1 text-xs text-gray-500">
+                                {subtitle}
+                            </p>
+                        )}
                     </div>
                 </div>
 

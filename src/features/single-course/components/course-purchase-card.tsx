@@ -2,9 +2,9 @@
 
 import { useTransition } from "react";
 import { Course } from "../types/course";
-import faceIcon from "@/assets/images/facebook.svg"
-import twiterIcon from "@/assets/images/twitter.svg"
-import whatsappIcon from "@/assets/images/whatsapp.svg"
+import faceIcon from "@/assets/images/courses/facebook.svg"
+import twiterIcon from "@/assets/images/courses/twitter.svg"
+import whatsappIcon from "@/assets/images/courses/whatsapp.svg"
 import {
   Clock,
   BarChart3,
